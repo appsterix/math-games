@@ -1,2 +1,23 @@
-# math-practice
-math practice app
+# Math Practice
+
+A phone-friendly web app for practicing math, from first-grade arithmetic to high-school topics.
+
+**Open the app:** https://YOUR-USERNAME.github.io/REPOSITORY-NAME/
+
+## What it does
+
+- **Three tracks, five levels each.** Pick a track (A, B or C) and a difficulty level (Very easy to Very hard), then tap Start. Each level loads a set of default options.
+- **Options you can change with one tap.** Exercise types, digits or number types, how many numbers or terms, operations and topics, answer mode and round length all appear as tags under the level picker.
+- **Exercises, equations, word problems and geometry.** Geometry questions come with a drawing.
+- **Three answer modes.** Choose from 3 answers, choose from 5 answers, or type the answer on the built-in keypad (whole numbers, decimals and fractions).
+- **Feedback.** Each answer is marked correct or incorrect, and a wrong answer shows the correct one. A score counter runs during the round. After a correct answer the app moves to the next question after 2 seconds. Rounds of 10, 20 or 30 questions end with a summary.
+- **Five languages.** English, Hebrew, French, Italian and Russian. Switch with the globe button at the top of the settings screen. Hebrew uses a right-to-left layout.
+- **Settings return at any time.** The gear button on the practice screen goes back to the settings, and you can resume the round from there.
+
+## Privacy
+
+There are no accounts, no tracking and no server. Settings and the chosen language are saved in the browser on each person's own device. The only outside request is for fonts from Google Fonts.
+
+## How it is built
+
+The whole app is one file, `index.html`, with no build step and no dependencies to install. To run it locally, open `index.html` in a browser.

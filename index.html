@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תרגול מתמטיקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<style>
+/* VOICE everyday learning: calm, friendly, quick to use with one thumb
+   IDEA an Israeli squared maths notebook: blue cover with a name label, grid pages, red margin on the right
+   PICTURE the exercise itself, large on the grid page; shapes drawn in blue pen
+   COLOUR cover pen-blue #1f3fc4, white grid paper, highlighter yellow #ffd84d for start, red margin #d93a3f; night navy
+   TYPE Secular One for titles and big numbers + Rubik for text and maths
+   LAYOUT one column up to 560px; settings: label, track, level, options, sticky start; practice: bar, page, answers at thumb */
+:root{--cover:#1f3fc4;--covInk:#fff;--covSoft:#d3dcff;--covLine:rgba(255,255,255,.5);--chipOn:#fff;--chipOnInk:#1f3fc4;--hi:#ffd84d;--hiInk:#14205a;--paper:#fff;--grid:#dde6f6;--ink:#14205a;--soft:#56618f;--pen:#1f3fc4;--penInk:#fff;--line:#c6d1ea;--red:#d93a3f;--ok:#13804a;--okBg:#e2f5ea;--badBg:#fde5e6;--key:#f3f6fd;--fill:rgba(31,63,196,.1)}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--cover:light-dark(#1f3fc4,#0b1235);--covSoft:light-dark(#d3dcff,#a9b4e6);--covLine:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.28));--chipOn:light-dark(#fff,#dfe5ff);--chipOnInk:light-dark(#1f3fc4,#0b1235);--paper:light-dark(#fff,#10173a);--grid:light-dark(#dde6f6,#1b2552);--ink:light-dark(#14205a,#e9edff);--soft:light-dark(#56618f,#a6b0da);--pen:light-dark(#1f3fc4,#9bb0ff);--penInk:light-dark(#fff,#0b1235);--line:light-dark(#c6d1ea,#343e74);--red:light-dark(#d93a3f,#ff7a7f);--ok:light-dark(#13804a,#5ad99a);--okBg:light-dark(#e2f5ea,#113526);--badBg:light-dark(#fde5e6,#3d1419);--key:light-dark(#f3f6fd,#18204a);--fill:light-dark(rgba(31,63,196,.1),rgba(155,176,255,.14))}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--cover);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.scr{min-height:100%}
+.in{max-width:560px;margin:0 auto}
+#set{background:var(--cover);color:var(--covInk);padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.stk{background:var(--paper);color:var(--ink);border-radius:14px;padding:16px 18px 12px;margin:6px 0 4px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.stk h1{font:400 34px/1.05 'Secular One',Rubik,sans-serif;margin:0;color:var(--pen);letter-spacing:-.01em}
+.stk p{margin:10px 0 0;padding-top:8px;border-top:1.5px dashed var(--line);font-size:17px;font-weight:500;color:var(--ink)}
+.top{display:flex;justify-content:flex-end;margin-bottom:8px}
+.lgw{position:relative}
+.lgb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 12px;border:1.5px solid var(--covLine);border-radius:999px;color:var(--covInk);font-size:15px;font-weight:500}
+.lgb .car{transition:transform .2s}
+.lgb[aria-expanded=true]{background:var(--chipOn);color:var(--chipOnInk);border-color:var(--chipOn)}
+.lgb[aria-expanded=true] .car{transform:rotate(180deg)}
+.lgm{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:20;min-width:200px;display:flex;flex-direction:column;padding:6px;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.28),0 2px 0 rgba(0,0,0,.12)}
+.lgo{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:0 14px;border-radius:10px;font-size:17px}
+.lgo:hover{background:var(--key)}
+.lgo:focus-visible{outline:3px solid var(--pen);outline-offset:-3px}
+.lgo[aria-current=true]{color:var(--pen);font-weight:700}
+.lbl{font-size:15px;font-weight:500;color:var(--covSoft);margin:20px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tb,.lv,.chip{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--covLine);color:var(--covInk);text-align:center}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;border-radius:14px;padding:8px 4px}
+.tb b{font:400 32px/1 'Secular One',Rubik,sans-serif}
+.lvls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.lv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:76px;border-radius:12px;padding:8px 2px;font-size:14px;line-height:1.15}
+.bars{display:flex;direction:ltr;gap:2px;align-items:flex-end;height:16px}
+.bars i{width:4px;border-radius:2px;background:currentColor;opacity:.3}
+.bars i.f{opacity:1}
+.tb[aria-pressed=true],.lv[aria-pressed=true],.chip[aria-pressed=true]{background:var(--chipOn);color:var(--chipOnInk);border-color:var(--chipOn)}
+.opts{margin-top:28px}
+.oh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;border-top:1.5px solid var(--covLine);padding-top:18px}
+.oh h2{font:400 26px/1.1 'Secular One',Rubik,sans-serif;margin:0}
+.grp h3{font-size:15px;font-weight:500;color:var(--covSoft);margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border-width:1.5px;border-radius:999px;font-size:15px}
+.chip[aria-pressed=true]{font-weight:500}
+.bar{position:sticky;bottom:0;margin-top:24px;padding:18px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--cover) 34%)}
+.barin{display:flex;flex-wrap:wrap;gap:10px}
+#warn{flex-basis:100%;margin:0;font-size:15px;color:var(--hi)}
+.btn,.btn2{all:unset;box-sizing:border-box;cursor:pointer;min-height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;font:400 22px/1 'Secular One',Rubik,sans-serif}
+.btn{flex:2 1 60%;background:var(--hi);color:var(--hiInk);box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn2{flex:1 1 30%;border:2px solid var(--covLine);color:var(--covInk)}
+.btnP{background:var(--pen);color:var(--penInk);box-shadow:none}
+#next{position:relative;overflow:hidden}
+#next.auto::after{content:'';position:absolute;right:0;bottom:0;left:0;height:5px;background:var(--penInk);opacity:.55;transform-origin:right;animation:fillx 2s linear forwards}
+[dir=ltr] #next.auto::after{transform-origin:left}
+@keyframes fillx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#play{display:flex;flex-direction:column;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.pbar{display:flex;align-items:center;gap:12px;max-width:560px;width:100%;margin:0 auto}
+.prog{flex:1}
+.pt{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--soft);margin-bottom:6px}
+.pt b{color:var(--ink)}
+.trk{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.trk i{display:block;height:100%;width:0;background:var(--pen);transition:width .35s ease}
+#gear{all:unset;box-sizing:border-box;cursor:pointer;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:13px;color:var(--pen);background:var(--paper);border:1.5px solid var(--line)}
+.sheet{position:relative;flex:1;max-width:560px;width:100%;margin:12px auto 0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-block:18px;padding-inline:46px 10px;min-height:180px}
+.sheet::before{content:'';position:absolute;top:0;bottom:0;inset-inline-start:30px;border-inline-start:2px solid var(--red);opacity:.55}
+.qt{font-size:19px;line-height:1.55;text-align:center;color:var(--ink)}
+.qt.big{font-size:20px;line-height:1.65;text-align:start}
+.qm{width:100%;text-align:center;white-space:nowrap;font-size:clamp(30px,9vw,44px);font-weight:500;line-height:1.35;color:var(--ink)}
+.qm.wrap{white-space:normal}
+.qt:empty,.qm:empty,.qf:empty{display:none}
+.qk{color:var(--pen);font-weight:700}
+.m{unicode-bidi:isolate;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.64em;line-height:1.15;margin:0 .12em}
+.fr>span:first-child{border-bottom:max(1.5px,.07em) solid currentColor;padding:0 .2em}
+sup,sub{font-size:.6em;line-height:0}
+.rad{border-top:max(1.5px,.07em) solid currentColor;padding:0 .1em}
+.sys{display:inline-block;font-size:.82em;line-height:1.6;text-align:left}
+.int{display:inline-flex;align-items:center;margin-inline-end:.15em}
+.lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.45em;line-height:1;height:2.6em;margin-inline-start:.05em}
+.qf{display:flex;justify-content:center}
+.qf svg{direction:ltr;width:100%;max-width:340px;height:auto;max-height:240px;overflow:visible;font:500 15px Rubik,sans-serif}
+.qf svg.pl{max-height:290px}
+.qf text{fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.qf text.qk{fill:var(--pen);font-size:18px}
+.qf text.tk{font-size:13px;fill:var(--soft)}
+.qf .shp{fill:var(--fill);stroke:var(--pen);stroke-width:2.5;stroke-linejoin:round}
+.qf .thin{fill:none;stroke:var(--pen);stroke-width:1.5}
+.qf .dash{fill:none;stroke:var(--pen);stroke-width:1.5;stroke-dasharray:5 4}
+.qf .gl{stroke:var(--grid);stroke-width:1}
+.qf .ax{stroke:var(--soft);stroke-width:1.5}
+.qf .seg,.qf .vec{stroke:var(--pen);stroke-width:3;stroke-linecap:round}
+.qf .ah{fill:var(--pen)}
+.qf .pt{fill:var(--red)}
+.ans{max-width:560px;width:100%;margin:10px auto 0;display:flex;flex-direction:column;gap:10px}
+#choices{display:grid;gap:10px}
+#choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#choices.two .ch:last-child:nth-child(odd){grid-column:1/-1}
+.ch{all:unset;box-sizing:border-box;cursor:pointer;min-height:56px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font-size:22px;font-weight:500;display:flex;align-items:center;justify-content:center;text-align:center}
+.ch .fr{font-size:.75em}
+.ch:hover:not(:disabled){border-color:var(--pen)}
+.ch:disabled{cursor:default}
+.ch.ok{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.ch.bad{border-color:var(--red);background:var(--badBg);color:var(--red)}
+.frow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;font-size:26px;font-weight:500;min-height:62px;color:var(--ink)}
+.frow .gap{width:14px}
+.fld{all:unset;box-sizing:border-box;cursor:pointer;min-width:2.6em;min-height:54px;padding:4px 10px;border-bottom:3px solid var(--line);background:var(--paper);text-align:center;font-size:30px;font-weight:500;color:var(--ink);white-space:nowrap}
+.fld.act{border-color:var(--pen)}
+.fld.act::after{content:'';display:inline-block;width:2px;height:1em;background:var(--pen);vertical-align:-.12em;margin-inline-start:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.fld.ok{border-color:var(--ok);color:var(--ok)}
+.fld.bad{border-color:var(--red);color:var(--red)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.k{all:unset;box-sizing:border-box;cursor:pointer;min-height:54px;border-radius:12px;background:var(--key);border:1.5px solid var(--line);color:var(--ink);font-size:24px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.k:active{transform:translateY(1px)}
+.k.go{grid-column:span 2;background:var(--pen);border-color:var(--pen);color:var(--penInk);font:400 21px/1 'Secular One',Rubik,sans-serif}
+.fb{border-radius:14px;padding:12px 14px;font-size:18px;text-align:center;background:var(--key);color:var(--ink)}
+.fb.ok{background:var(--okBg);color:var(--ok);font-weight:500}
+.fb.bad{background:var(--badBg);color:var(--red)}
+.fb .m{font-weight:700}
+#sum{display:grid;place-items:center;background:var(--cover);color:var(--covInk);padding:max(24px,env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+.sumbox{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.big{font:400 clamp(84px,26vw,128px)/1 'Secular One',Rubik,sans-serif;margin-top:18px}
+.big small{display:block;font:500 20px/1.4 Rubik,sans-serif;color:var(--covSoft);margin-top:6px}
+#spct{margin:0 0 14px;font-size:18px;color:var(--covSoft)}
+.sumbox .btn,.sumbox .btn2{flex:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#next.auto::after{display:none}}
+</style>
+</head>
+<body>
+<main id="set" class="scr">
+  <div class="in">
+    <div class="top"><div class="lgw"><button type="button" id="lgb" class="lgb" aria-expanded="false" aria-controls="lgm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="lgn">עברית</span><svg class="car" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="lgm" class="lgm" hidden></div></div></div>
+    <div class="stk"><h1 data-i="title">תרגול מתמטיקה</h1></div>
+    <h2 class="lbl" data-i="trk">מסלול</h2>
+    <div class="seg" id="trk"></div>
+    <h2 class="lbl" data-i="lvl">רמת קושי</h2>
+    <div class="lvls" id="lvl"></div>
+    <section class="opts">
+      <div class="oh"><h2 data-i="opts">אפשרויות</h2></div>
+      <div id="groups"></div>
+    </section>
+  </div>
+  <div class="bar"><div class="in barin">
+    <p id="warn" data-i="warn" hidden>אין תרגילים שמתאימים לאפשרויות שבחרת. כדאי להוסיף סוג או נושא.</p>
+    <button type="button" id="resume" class="btn2" data-i="resume" hidden>חזרה לסבב</button>
+    <button type="button" id="go" class="btn" data-i="start">התחלה</button>
+  </div></div>
+</main>
+
+<main id="play" class="scr" hidden>
+  <div class="pbar">
+    <div class="prog"><div class="pt"><span id="pnum"></span><span id="pscore"></span></div><div class="trk"><i id="pfill"></i></div></div>
+    <button type="button" id="gear" aria-label="הגדרות" data-ia="settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+  <div class="sheet"><div id="qt" class="qt"></div><div id="qm" class="qm" dir="ltr"></div><div id="qf" class="qf"></div></div>
+  <div class="ans">
+    <div id="choices"></div>
+    <div id="free"></div>
+    <div id="fb" class="fb" role="status" hidden></div>
+    <button type="button" id="next" class="btn btnP" hidden>הבא</button>
+  </div>
+</main>
+
+<main id="sum" class="scr" hidden>
+  <div class="sumbox">
+    <div class="stk"><h1 data-i="done">סיימת את הסבב</h1><p id="sstk"></p></div>
+    <div class="big"><span id="sok"></span><small id="sof"></small></div>
+    <p id="spct"></p>
+    <button type="button" id="again" class="btn" data-i="again">סבב נוסף</button>
+    <button type="button" id="toset" class="btn2" data-i="settings">הגדרות</button>
+  </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const MI='−',Q='<span class="qk">?</span>';
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const coin=(p=.5)=>Math.random()<p;
+const nz=(a,b)=>{let v;do{v=R(a,b)}while(!v);return v};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+
+/* exact fractions */
+const F=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}};
+const add=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>F(a.n*b.n,a.d*b.d),dvd=(a,b)=>F(a.n*b.d,a.d*b.n);
+const eq=(a,b)=>a.n===b.n&&a.d===b.d,isInt=a=>a.d===1,fk=a=>a.n+'/'+a.d;
+const places=a=>{for(let k=0;k<=4;k++)if((10**k)%a.d===0)return k;return -1};
+
+/* maths markup */
+const sN=n=>n<0?MI+(-n):''+n;
+const fr=(t,b)=>`<span class="fr"><span>${t}</span><span>${b}</span></span>`;
+const m=s=>`<span class="m" dir="ltr">${s}</span>`;
+const sup=s=>`<sup>${s}</sup>`;
+const rt=s=>`√<span class="rad">${s}</span>`;
+const intg=(a,b)=>`<span class="int">∫<span class="lim"><span>${sN(b)}</span><span>${sN(a)}</span></span></span>`;
+const numH=(a,dec)=>{if(isInt(a))return sN(a.n);const k=places(a);if(dec&&k>0)return(a.n<0?MI:'')+(Math.abs(a.n)/a.d).toFixed(k);return(a.n<0?MI:'')+fr(Math.abs(a.n),a.d)};
+const poly=(ts,v='x')=>{let s='';ts.filter(t=>t[0]).forEach(([c,p],i)=>{const a=Math.abs(c),b=p===0?''+a:(a===1?'':a)+v+(p>1?sup(p):'');s+=i?(c<0?` ${MI} `:' + ')+b:(c<0?MI:'')+b});return s||'0'};
+const lin2=(a,b)=>{const t=(c,v,i)=>{const s=(Math.abs(c)===1?'':Math.abs(c))+v;return i?(c<0?` ${MI} `:' + ')+s:(c<0?MI:'')+s};return t(a,'x',0)+t(b,'y',1)};
+const cx=(a,b)=>{if(!b)return sN(a);const bi=(Math.abs(b)===1?'':Math.abs(b))+'i';if(!a)return(b<0?MI:'')+bi;return sN(a)+(b<0?` ${MI} `:' + ')+bi};
+const kx=k=>k===1?'':k===-1?MI:sN(k);
+
+/* answers */
+const fmtA=(A,v)=>{
+  if(A.k==='s')return v;
+  if(A.k==='n')return(A.pre||'')+numH(v,A.dec)+(A.suf||'');
+  let[a,b]=v;const n=x=>numH(x,A.dec);
+  if(A.un&&a.n/a.d>b.n/b.d)[a,b]=[b,a];
+  switch(A.f){
+    case 'xy':return`x = ${n(a)},&nbsp; y = ${n(b)}`;
+    case 'roots':return`x<sub>1</sub> = ${n(a)},&nbsp; x<sub>2</sub> = ${n(b)}`;
+    case 'cx':return isInt(a)&&isInt(b)?cx(a.n,b.n):`${n(a)} + ${n(b)}i`;
+    case 'lin':return isInt(a)&&isInt(b)?poly([[a.n,1],[b.n,0]]):`${n(a)}x + ${n(b)}`;
+    default:return`(${n(a)}, ${n(b)})`;
+  }
+};
+const srt=x=>[...x].sort((p,q)=>p.n/p.d-q.n/q.d);
+const same=(A,u,v)=>{if(A.k==='s')return u===v;if(A.k==='n')return eq(u,v);if(A.un){const[a,b]=srt(u),[c,d]=srt(v);return eq(a,c)&&eq(b,d)}return eq(u[0],v[0])&&eq(u[1],v[1])};
+const ck=(A,x)=>A.k==='s'?x:A.k==='n'?fk(x):A.un?srt(x).map(fk).join():fk(x[0])+','+fk(x[1]);
+const numWrong=(v,A)=>{const c=[];
+  if(isInt(v)){const b=v.n;[b+1,b-1,b+2,b-2,b+10,b-10,-b,b*2,b+R(3,9),b-R(3,9),Math.round(b/2),b+5,b-5].forEach(x=>c.push(F(x)))}
+  else{c.push(F(v.n+1,v.d),F(v.n-1,v.d),F(v.n,v.d+1),F(v.n*2,v.d),F(-v.n,v.d),add(v,F(1)),sub(v,F(1)));if(v.n)c.push(F(v.d,v.n));if(v.d>2)c.push(F(v.n,v.d-1))}
+  if(A.dec)c.push(add(v,F(1,10)),sub(v,F(1,10)),mul(v,F(10)),dvd(v,F(10)));
+  return c};
+const pairWrong=([a,b])=>{const o=F(1),t=F(2),ng=x=>F(-x.n,x.d);return[[b,a],[add(a,o),b],[a,sub(b,o)],[ng(a),b],[a,ng(b)],[sub(a,o),add(b,o)],[add(a,t),b],[a,add(b,t)],[ng(a),ng(b)],[sub(a,t),sub(b,o)]]};
+const makeChoices=(A,k)=>{
+  const out=[A.v],seen=new Set([ck(A,A.v)]);
+  const okc=x=>{if(A.k!=='n')return true;if(!x.d||!Number.isFinite(x.n))return false;if(A.pos&&x.n<0)return false;if(isInt(A.v)&&!A.mix&&!isInt(x))return false;return Math.abs(x.n)<1e9};
+  const pool=[...shuffle([...(A.wrong||[])]),...shuffle(A.k==='s'?[]:A.k==='n'?numWrong(A.v,A):pairWrong(A.v))];
+  for(const x of pool){if(out.length>=k)break;const c=ck(A,x);if(!seen.has(c)&&okc(x)){seen.add(c);out.push(x)}}
+  let t=0;while(out.length<k&&A.k==='n'&&t++<60){const x=add(A.v,F(nz(-25,25)));const c=fk(x);if(!seen.has(c)&&okc(x)){seen.add(c);out.push(x)}}
+  return shuffle(out)};
+
+/* arithmetic expressions */
+const prec=o=>o==='+'||o==='−'?1:2;
+const disp=(nd,p=null,right=false,lead=true)=>{
+  if(!nd.op)return{h:nd.neg&&!lead?'('+nd.h+')':nd.h,p:false};
+  const L=disp(nd.l,nd.op,false,lead),Rr=disp(nd.r,nd.op,true,false);
+  let h=`${L.h} ${nd.op} ${Rr.h}`,pp=L.p||Rr.p;
+  if(p){const q=prec(p),me=prec(nd.op);if(me<q||(me===q&&right&&(p==='−'||p==='÷'))){h='('+h+')';pp=true}}
+  return{h,p:pp}};
+const flat=(n,ops)=>{const L=Array.from({length:n},()=>({})),O=Array.from({length:n-1},()=>pick(ops));const terms=[],aops=[];let cur=L[0];
+  O.forEach((o,i)=>{if(prec(o)===2)cur={op:o,l:cur,r:L[i+1]};else{terms.push(cur);aops.push(o);cur=L[i+1]}});terms.push(cur);
+  let t=terms[0];aops.forEach((o,j)=>{t={op:o,l:t,r:terms[j+1]}});t.seq={L,O};return t};
+const rtree=(n,ops)=>{if(n===1)return{};const k=R(1,n-1);return{op:pick(ops),l:rtree(k,ops),r:rtree(n-k,ops)}};
+const leaves=t=>t.op?[...leaves(t.l),...leaves(t.r)]:[t];
+const ap=(o,a,b)=>o==='+'?add(a,b):o==='−'?sub(a,b):o==='×'?mul(a,b):dvd(a,b);
+const assign=(nd,c)=>{
+  if(!nd.op){if(!nd.v)Object.assign(nd,c.leaf());return nd.v}
+  const L=assign(nd.l,c);
+  if(!nd.r.op&&!nd.r.v){
+    if(nd.op==='÷'&&c.int){if(!isInt(L))throw 0;const x=Math.abs(L.n),ds=[];for(let d=2;d<=Math.min(c.dl,x||c.dl);d++)if(x%d===0)ds.push(d);if(!ds.length)throw 0;let pool=ds.filter(d=>d!==x);if(!pool.length)pool=ds;const sm=pool.filter(d=>d<=99);let d=pick(sm.length?sm:pool);if(c.neg&&coin(.3))d=-d;Object.assign(nd.r,c.mk(d))}
+    else if(nd.op==='−'&&c.pos&&c.int){const x=L.n;if(x<1)throw 0;Object.assign(nd.r,c.mk(R(1,Math.min(x,c.dl))))}
+    else Object.assign(nd.r,c.leaf());
+  }
+  const Rv=assign(nd.r,c);
+  if(nd.op==='÷'&&!Rv.n)throw 0;
+  const v=ap(nd.op,L,Rv);
+  if(c.int&&!isInt(v))throw 0;
+  if(c.pos&&v.n<0)throw 0;
+  if(Math.abs(v.n)>c.max||v.d>c.md)throw 0;
+  return v};
+const ltr=t=>{if(!t.seq)return[];const{L,O}=t.seq;try{let v=L[0].v;O.forEach((o,i)=>{if(o==='÷'&&!L[i+1].v.n)throw 0;v=ap(o,v,L[i+1].v)});return[v]}catch(e){return[]}};
+const OPM=[['חיבור','+'],['חיסור','−'],['כפל','×'],['חילוק','÷']];
+const opsOf=S=>OPM.filter(([t])=>S.ops.has(t)).map(x=>x[1]);
+const rdD=D=>{const k=R(1,D);return R(k===1?1:10**(k-1),10**k-1)};
+
+/* drawings */
+const f1=v=>Math.round(v*10)/10;
+const VB=(w,h,b,c='')=>`<svg viewBox="0 0 ${w} ${h}"${c?` class="${c}"`:''} aria-hidden="true">${b}</svg>`;
+const tx=(x,y,s,a='middle',c='')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" dominant-baseline="central"${s==='?'?' class="qk"':c?` class="${c}"`:''}>${s}</text>`;
+const figPoly=(pts,labs,o={})=>{
+  const W=300,H=200,P=42,xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0||1,h=Math.max(...ys)-y0||1;
+  const r=Math.min(3,Math.max(1/3,w/h)),BW=W-2*P,BH=H-2*P,DW=r>BW/BH?BW:BH*r,DH=DW/r,sx=DW/w,sy=DH/h,ox=(W-DW)/2,oy=(H-DH)/2;
+  const T=([x,y])=>[ox+(x-x0)*sx,H-oy-(y-y0)*sy],q=pts.map(T),N=q.length;
+  const cx0=q.reduce((s,p)=>s+p[0],0)/N,cy0=q.reduce((s,p)=>s+p[1],0)/N;
+  const unit=(p,v,l)=>{const dx=v[0]-p[0],dy=v[1]-p[1],d=Math.hypot(dx,dy)||1;return[dx/d*l,dy/d*l]};
+  let b=`<polygon class="shp" points="${q.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}"/>`;
+  if(o.right!=null){const p=q[o.right],[ux,uy]=unit(p,q[(o.right+1)%N],13),[vx,vy]=unit(p,q[(o.right+N-1)%N],13);b+=`<path class="thin" d="M${f1(p[0]+ux)} ${f1(p[1]+uy)}L${f1(p[0]+ux+vx)} ${f1(p[1]+uy+vy)}L${f1(p[0]+vx)} ${f1(p[1]+vy)}"/>`}
+  if(o.h){const t=T([o.h.x,o.h.y]),u=T([o.h.x,0]);b+=`<line class="dash" x1="${f1(t[0])}" y1="${f1(t[1])}" x2="${f1(u[0])}" y2="${f1(u[1])}"/><path class="thin" d="M${f1(u[0])} ${f1(u[1]-10)}h10v10"/>`+tx(t[0]+8,(t[1]+u[1])/2,o.h.l,'start')}
+  if(o.ang){const p=q[o.ang.v],a=q[(o.ang.v+1)%N],c=q[(o.ang.v+N-1)%N],a1=Math.atan2(a[1]-p[1],a[0]-p[0]),a2=Math.atan2(c[1]-p[1],c[0]-p[0]);let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const r=26,e=a1+d,mid=a1+d/2;
+    b+=`<path class="thin" d="M${f1(p[0]+r*Math.cos(a1))} ${f1(p[1]+r*Math.sin(a1))}A${r} ${r} 0 0 ${d>0?1:0} ${f1(p[0]+r*Math.cos(e))} ${f1(p[1]+r*Math.sin(e))}"/>`+tx(p[0]+(r+20)*Math.cos(mid),p[1]+(r+20)*Math.sin(mid),o.ang.l)}
+  labs.forEach((l,i)=>{if(l==null)return;const p=q[i],n=q[(i+1)%N],mx=(p[0]+n[0])/2,my=(p[1]+n[1])/2;let dx=n[1]-p[1],dy=p[0]-n[0];const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;if((mx-cx0)*dx+(my-cy0)*dy<0){dx=-dx;dy=-dy}b+=tx(mx+dx*15,my+dy*15,l,Math.abs(dx)<.4?'middle':dx>0?'start':'end')});
+  return VB(W,H,b)};
+const figRect=(w,h,lw,lh)=>figPoly([[0,0],[w,0],[w,h],[0,h]],[lw,lh,null,null]);
+const figTri3=(a,b,c)=>{const x=(b*b+c*c-a*a)/(2*c),y=Math.sqrt(Math.max(b*b-x*x,1));return figPoly([[0,0],[c,0],[x,y]],[''+c,''+a,''+b])};
+const figCircle=l=>VB(300,200,`<circle class="shp" cx="150" cy="100" r="72"/><line class="seg" x1="150" y1="100" x2="222" y2="100"/><circle class="pt" cx="150" cy="100" r="4"/>`+tx(186,84,l));
+const figBox=(a,b,c)=>VB(300,200,`<path class="dash" d="M70 165L120 130H250M120 130V40"/><path class="shp" d="M70 75H200V165H70Z"/><path class="shp" d="M70 75L120 40H250L200 75Z"/><path class="shp" d="M200 75L250 40V130L200 165Z"/>`+tx(135,182,a)+tx(58,120,c,'end')+tx(238,160,b,'start'));
+const figCyl=(r,h)=>VB(300,200,`<path class="shp" d="M80 40V160A70 18 0 0 0 220 160V40"/><ellipse class="shp" cx="150" cy="40" rx="70" ry="18"/><path class="dash" d="M80 160A70 18 0 0 1 220 160"/><line class="seg" x1="150" y1="40" x2="220" y2="40"/><circle class="pt" cx="150" cy="40" r="3.5"/>`+tx(230,40,r,'start')+tx(232,100,h,'start'));
+const figPlane=(pts,o={})=>{const U=20,O=140,P=(x,y)=>[O+x*U,O-y*U];let b='';
+  for(let i=-6;i<=6;i++){const p=O+i*U;b+=`<line class="gl" x1="${p}" y1="20" x2="${p}" y2="260"/><line class="gl" x1="20" y1="${p}" x2="260" y2="${p}"/>`}
+  b+=`<line class="ax" x1="12" y1="${O}" x2="268" y2="${O}"/><line class="ax" x1="${O}" y1="268" x2="${O}" y2="12"/>`;
+  [-6,-4,-2,2,4,6].forEach(i=>{b+=tx(O+i*U,O+13,sN(i),'middle','tk')+tx(O-7,O-i*U,sN(i),'end','tk')});
+  if(o.seg){const[a,c]=pts.map(p=>P(p.x,p.y));b+=`<line class="seg" x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}"/>`}
+  if(o.vec){const[x,y]=P(o.vec[0],o.vec[1]),th=Math.atan2(y-O,x-O),hd=s=>`${f1(x-14*Math.cos(th+s))},${f1(y-14*Math.sin(th+s))}`;
+    b+=`<line class="vec" x1="${O}" y1="${O}" x2="${f1(x-8*Math.cos(th))}" y2="${f1(y-8*Math.sin(th))}"/><polygon class="ah" points="${x},${y} ${hd(.42)} ${hd(-.42)}"/>`+tx((O+x)/2-14*Math.sin(th),(O+y)/2+14*Math.cos(th),'v')}
+  pts.forEach(p=>{const[x,y]=P(p.x,p.y),a=p.x>2?'end':p.x<-2?'start':'middle';b+=`<circle class="pt" cx="${x}" cy="${y}" r="4.5"/>`+tx(x+(a==='end'?-8:a==='start'?8:0),y+(p.y>=4?17:-15),`${p.l}(${sN(p.x)}, ${sN(p.y)})`,a)});
+  return VB(280,280,b,'pl')};
+
+/* ---- languages ---- */
+const ORDER=['en','he','fr','it','ru'];
+const ruP=(n,a,b,c)=>{const t=n%10,h=n%100;return t===1&&h!==11?a:t>=2&&t<=4&&(h<12||h>14)?b:c};
+const enP=(n,a,b)=>n===1?a:b,frP=(n,a,b)=>n<2?a:b;
+const USD=n=>'$'+n,EUR=n=>n+' €',RUB=n=>n+' ₽';
+const itV=n=>/^(8\d?|1[18])$/.test(''+n),iD=n=>itV(n)?"dell'":'del ',iL=n=>itV(n)?"l'":'il ';
+const g=(w,a,b)=>w.f?b:a;
+const OK=['תרגילים','בעיות','גאומטריה','משוואות','חד-ספרתי','עד דו-ספרתי','עד תלת-ספרתי','ללא הגבלה','חיבור','חיסור','כפל','חילוק','סוגריים','אחוזים','חזקות','משוואה בנעלם אחד','יחס ופרופורציה','שתי משוואות בשני נעלמים','משוואה ריבועית','פיתגורס','שטחים ונפחים','שלמים','שליליים','שברים','עשרוניים','שורשים','חזקות שליליות ושבריות','לוגריתמים','מרוכבים','פישוט ביטויים','משוואה ממעלה ראשונה','חוקי חזקות','אי-שוויונות','פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות','נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית','אינטגרלים','חקירת פונקציות','וקטורים','בחירה מתוך 3','בחירה מתוך 5','חופשי','סוג','ספרות','כמות מספרים','סוגי מספרים','כמות איברים','פעולות','פעולות ונושאים','סוגי מספרים (בנוסף לממשיים)','אופן מענה','תרגילים בסבב'];
+const om=a=>Object.fromEntries(OK.map((k,i)=>[k,a[i]]));
+const HE_IT=[['חולצה',1],['משחק',0],['תיק',0],['ספר',0]];
+const EN_IT=[['A T-shirt','the T-shirt'],['A board game','the board game'],['A backpack','the backpack'],['A book','the book']];
+const FR_IT=[['Un t-shirt','le t-shirt'],['Un jeu de société','le jeu'],['Un sac à dos','le sac à dos'],['Un livre','le livre']];
+const IT_IT=[['Una maglietta','la maglietta'],['Un gioco da tavolo','il gioco'],['Uno zaino','lo zaino'],['Un libro','il libro']];
+const RU_IT=['Футболка','Настольная игра','Рюкзак','Книга'];
+const ruBalls=(r,b)=>`${r} ${ruP(r,'красный шар','красных шара','красных шаров')} и ${b} ${ruP(b,'синий шар','синих шара','синих шаров')}`;
+const LANGS={
+he:{name:'עברית',dir:'rtl',tn:{a:'א׳',b:'ב׳',c:'ג׳'},lv:['קל מאוד','קל','בינוני','קשה','קשה מאוד'],
+  names:[['איתי','יונתן','עומר','דניאל','אורי'],['נועה','מאיה','תמר','שירה','ליה']],
+  mon:{suf:' ₪'},u:{cm:'ס״מ',cm2:'סמ״ר',cm3:'סמ״ק',km:'ק״מ',m2:'מ״ר',g:'גרם'},o:null,
+  ui:{title:'תרגול מתמטיקה',lang:'שפה',trk:'מסלול',lvl:'רמת קושי',opts:'אפשרויות',warn:'אין תרגילים שמתאימים לאפשרויות שבחרת. כדאי להוסיף סוג או נושא.',resume:'חזרה לסבב',start:'התחלה',settings:'הגדרות',
+    ex:(i,n)=>`תרגיל <b>${i}</b> מתוך ${n}`,sc:k=>`נכונות: <b>${k}</b>`,next:'הבא',toSum:'לסיכום',ok:'נכון!',bad:'לא נכון. התשובה הנכונה:',need1:'יש להקליד מספר',need2:'יש להקליד מספר בכל אחת מהתיבות',
+    kbs:'מחיקה',kmi:'מינוס',ksl:'קו שבר',kdot:'נקודה עשרונית',check:'בדיקה',ans:'תשובה',
+    done:'סיימת את הסבב',outOf:(k,n)=>`מתוך ${n} תשובות נכונות`,pct:p=>`${p}% הצלחה`,again:'סבב נוסף',
+    trkA:t=>`תרגול ${t}`,stk:(t,l)=>`תרגול ${t} · ${l}`},
+  t:{
+    pctOf:({p,b})=>`כמה הם ${p} מתוך ${b}?`,
+    waAdd:({w,a,b})=>`ל${w.n} היו ${a} מדבקות, ו${g(w,'הוא קיבל','היא קיבלה')} עוד ${b}. כמה מדבקות יש ל${w.n} עכשיו?`,
+    waSub:({a,b})=>`בספרייה היו ${a} ספרים, ו-${b} מהם הושאלו. כמה ספרים נשארו בספרייה?`,
+    waMul:({a,b})=>`בכל קופסה יש ${a} עפרונות. כמה עפרונות יש ב-${b} קופסאות?`,
+    waDiv:({n,b})=>`${n} תלמידים התחלקו שווה בשווה ל-${b} קבוצות. כמה תלמידים יש בכל קבוצה?`,
+    waAddSub:({a,b,c})=>`בחניון חנו ${a} מכוניות. בבוקר יצאו ${b} מכוניות ונכנסו ${c}. כמה מכוניות יש עכשיו בחניון?`,
+    waSubMul:({w,a,b,c})=>`${w.n} ${g(w,'קנה','קנתה')} ${a} מחברות ב-${b} ₪ כל אחת, ו${g(w,'שילם','שילמה')} בשטר של ${c} ₪. כמה עודף ${g(w,'קיבל','קיבלה')}?`,
+    waAddMul:({a,b,c})=>`בכיתה יש ${a} שורות של ${b} כיסאות, ועוד ${c} כיסאות ליד הקיר. כמה כיסאות יש בכיתה?`,
+    waSubDiv:({w,n,b,c})=>`ל${w.n} יש ${n} ₪. ${g(w,'הוא נתן','היא נתנה')} ${b} ₪ ${g(w,'לאחיו','לאחיה')}, ואת השאר ${g(w,'חילק','חילקה')} שווה בשווה ל-${c} קופות חיסכון. כמה ₪ יש בכל קופה?`,
+    waPct1:({i,a,p})=>`מחיר ${HE_IT[i][0]} הוא ${a} ₪, ויש ${HE_IT[i][1]?'עליה':'עליו'} הנחה של ${p}%. כמה ₪ חוסכים בזכות ההנחה?`,
+    waPct2:({i,a,p})=>`מחיר ${HE_IT[i][0]} הוא ${a} ₪, ויש ${HE_IT[i][1]?'עליה':'עליו'} הנחה של ${p}%. כמה עולה ה${HE_IT[i][0]} אחרי ההנחה?`,
+    waPct3:({n,p})=>`בשכבה ${n} תלמידים, ו-${p}% מהם יצאו לטיול. כמה תלמידים יצאו לטיול?`,
+    rectP:'מה ההיקף של המלבן? המידות בס״מ.',rectA:'מה השטח של המלבן? המידות בס״מ.',
+    sqP:'מה ההיקף של הריבוע? המידות בס״מ.',sqA:'מה השטח של הריבוע? המידות בס״מ.',
+    rtA:'מה השטח של המשולש ישר הזווית? המידות בס״מ.',triP:'מה ההיקף של המשולש? המידות בס״מ.',
+    rectSide:({P})=>`היקף המלבן הוא ${P} ס״מ. מה האורך של הצלע המסומנת?`,
+    pctWhat:({x,b})=>`כמה אחוזים הם ${x} מתוך ${b}?`,
+    pctWhole:({p,x})=>`${p} ממספר מסוים הם ${x}. מה המספר?`,
+    propSolve:'פתרו את הפרופורציה:',
+    ratioSplit:({n,r})=>`מחלקים את ${n} ביחס ${r}. מה החלק הגדול?`,
+    solve:'פתרו:',solveSys:'פתרו את מערכת המשוואות:',
+    bPct0:({i,a,p})=>{const it=[['מעיל','והוא הוזל'],['שמלה','והיא הוזלה'],['מחשב','והוא הוזל'],['תנור','והוא הוזל']][i];return`מחיר ${it[0]} היה ${a} ₪, ${it[1]} ב-${p}%. מה המחיר החדש?`},
+    bPct1:({a,p})=>`משכורת של ${a} ₪ עלתה ב-${p}%. מה המשכורת החדשה?`,
+    bPct2:({n,p})=>`במגמה ${n} תלמידים, ו-${p}% מהם בנות. כמה בנות במגמה?`,
+    bPct3:({a,b})=>`מחיר של מוצר עלה מ-${a} ₪ ל-${b} ₪. בכמה אחוזים עלה המחיר?`,
+    bRat0:({r,n})=>`היחס בין מספר הבנים למספר הבנות בחוג הוא ${r}. בחוג ${n} בנים. כמה בנות בחוג?`,
+    bRat1:({a,c,b})=>`${a} מחברות עולות ${c} ₪. כמה יעלו ${b} מחברות?`,
+    bRat2:({a,x,n})=>`במתכון ל-${a} סועדים צריך ${x} ביצים. כמה ביצים צריך ל-${n} סועדים?`,
+    bRat3:({s,c})=>`במפה בקנה מידה ${s} המרחק בין שתי ערים הוא ${c} ס״מ. מה המרחק במציאות, בקילומטרים?`,
+    bLin0:({w,a,b,r})=>`${w.n} ${g(w,'חשב','חשבה')} על מספר, ${g(w,'הכפיל','הכפילה')} אותו ב-${a} ${g(w,'והוסיף','והוסיפה')} ${b}. התוצאה הייתה ${r}. על איזה מספר ${g(w,'חשב','חשבה')}?`,
+    bLin1:({k,s})=>`גיל האב גדול פי ${k} מגיל בנו, ויחד הם בני ${s}. בן כמה הבן?`,
+    bLin2:({w,n,d})=>`במשך שלושה ימים ${w.n} ${g(w,'קרא','קראה')} ${n} עמודים. בכל יום ${g(w,'הוא קרא','היא קראה')} ${d} עמודים יותר מביום הקודם. כמה עמודים ${g(w,'קרא','קראה')} ביום הראשון?`,
+    bSys0:({h,l})=>`בחווה יש תרנגולות ופרות. יש להן יחד ${h} ראשים ו-${l} רגליים. כמה פרות יש בחווה?`,
+    bSys1:({n,pa,pk,r})=>`להצגה נמכרו ${n} כרטיסים. כרטיס למבוגר עולה ${pa} ₪ וכרטיס לילד ${pk} ₪, וסך ההכנסות היה ${r} ₪. כמה כרטיסים למבוגרים נמכרו?`,
+    bQ0:({A,d})=>`השטח של מלבן הוא ${A} סמ״ר, והאורך שלו גדול מהרוחב ב-${d} ס״מ. מה הרוחב של המלבן?`,
+    bQ1:({P})=>`המכפלה של שני מספרים טבעיים עוקבים היא ${P}. מה המספר הקטן מביניהם?`,
+    pyth:'במשולש ישר זווית, מה האורך של הצלע המסומנת ב-?',
+    triA:'מה השטח של המשולש? המידות בס״מ.',trapA:'מה השטח של הטרפז? המידות בס״מ.',
+    circA:'מה השטח של העיגול? כתבו את התשובה ביחידות של π.',boxV:'מה הנפח של התיבה? המידות בס״מ.',
+    cylV:'מה הנפח של הגליל? כתבו את התשובה ביחידות של π.',
+    simplify:'פשטו את הביטוי:',exp:'מה המעריך?',calc:'חשבו:',
+    ineqInt:({big})=>`מה המספר השלם ${big?'הגדול':'הקטן'} ביותר שמקיים את אי-השוויון?`,
+    ineqSolve:'פתרו את אי-השוויון:',
+    given:({f})=>`נתונה הפונקציה ${f}`,
+    slope2:({A,B})=>`ישר עובר בנקודות ${A} ו-${B}. מה השיפוע שלו?`,
+    xint:'באיזו נקודה הישר חותך את ציר x?',yint:'באיזו נקודה הישר חותך את ציר y?',
+    vertexX:'מה שיעור ה-x של קודקוד הפרבולה?',
+    extVal:({min})=>`מה הערך ה${min?'מינימלי':'מקסימלי'} של הפונקציה?`,
+    sinCos:({s,c})=>`בזווית חדה α מתקיים ${s}. מה ${c}?`,
+    marked:'מה האורך של הצלע המסומנת ב-?',
+    whatIs:({x})=>`מה ${x}?`,
+    die:({i})=>`מטילים קובייה רגילה פעם אחת. מה ההסתברות לקבל ${['מספר זוגי','מספר אי-זוגי','מספר גדול מ-4','מספר קטן מ-3','מספר ראשוני','מספר שמתחלק ב-3','את המספר 6'][i]}?`,
+    dice2:({s})=>`מטילים שתי קוביות. מה ההסתברות שסכום המספרים יהיה ${s}?`,
+    coins:({n,k})=>`מטילים ${n} מטבעות. מה ההסתברות לקבל "עץ" בדיוק ${k===1?'פעם אחת':k+' פעמים'}?`,
+    bag1:({r,b})=>`בשקית ${r} כדורים אדומים ו-${b} כדורים כחולים. מוציאים כדור אחד באקראי. מה ההסתברות שהוא אדום?`,
+    bag2:({r,b})=>`בשקית ${r} כדורים אדומים ו-${b} כדורים כחולים. מוציאים שני כדורים בזה אחר זה, בלי להחזיר. מה ההסתברות ששניהם אדומים?`,
+    arith:({a1,d,an})=>`בסדרה חשבונית ${a1}, ${d}. מה ${an}?`,
+    geom:({a1,q,an})=>`בסדרה הנדסית ${a1}, ${q}. מה ${an}?`,
+    arSum:({a1,d,n})=>`בסדרה חשבונית ${a1}, ${d}. מה הסכום של ${n} האיברים הראשונים?`,
+    rows:({a,d,n})=>`באולם יש ${a} כיסאות בשורה הראשונה, ובכל שורה יש ${d} כיסאות יותר מבשורה שלפניה. כמה כיסאות יש בשורה ה-${n}?`,
+    save:({w,a,d,n})=>`${w.n} ${g(w,'חוסך','חוסכת')} כסף: בחודש הראשון ${a} ₪, ובכל חודש ${d} ₪ יותר מבחודש הקודם. כמה ${g(w,'יחסוך','תחסוך')} בסך הכול ב-${n} חודשים?`,
+    bact:({a,t})=>`מספר החיידקים במושבה מוכפל בכל שעה. בהתחלה היו ${a} חיידקים. כמה חיידקים יהיו אחרי ${t} שעות?`,
+    car:({V})=>`ערכה של מכונית הוא ${V} ₪, והוא יורד ב-10% בכל שנה. מה יהיה ערכה אחרי שנתיים?`,
+    half:({h,mm,t})=>`חומר רדיואקטיבי מאבד מחצית מהמסה שלו בכל ${h} שנים. כמה גרם יישארו מ-${mm} גרם אחרי ${t} שנים?`,
+    interest:({P,r})=>`מפקידים ${P} ₪ בתוכנית חיסכון עם ריבית שנתית של ${r}%. כמה כסף יהיה בתוכנית אחרי שנתיים?`,
+    dist:({A,B})=>`מה המרחק בין הנקודות ${A} ו-${B}?`,
+    mid:({A,B})=>`מהי נקודת האמצע של הקטע שקצותיו בנקודות ${A} ו-${B}?`,
+    slope:({A,B})=>`מה השיפוע של הישר שעובר בנקודות ${A} ו-${B}?`,
+    distAB:'מה המרחק בין הנקודות A ו-B?',midAB:'מהי נקודת האמצע של הקטע AB?',
+    area:({f,a,b})=>`מה השטח הכלוא בין הגרף של ${f} לבין ציר x, בין ${a} ל-${b}?`,
+    extX:({min})=>`מה שיעור ה-x של נקודת ה${min?'מינימום':'מקסימום'} המקומית?`,
+    maxProd:({s})=>`הסכום של שני מספרים חיוביים הוא ${s}. מה המכפלה הגדולה ביותר האפשרית שלהם?`,
+    fence:({P})=>`רוצים לגדר שטח בצורת מלבן בגדר שאורכה ${P} מטר. מה השטח הגדול ביותר שאפשר לגדר?`,
+    fenceWall:({P})=>`גדר שאורכה ${P} מטר סוגרת שטח מלבני ליד קיר משלושה צדדים, והקיר הוא הצד הרביעי. מה השטח הגדול ביותר שאפשר לסגור?`,
+    vecs:({u,v})=>`נתונים הווקטורים ${u} ו-${v}.`,
+    vec1:({u})=>`נתון הווקטור ${u}.`,
+    vecLen:'מה האורך של הווקטור v?',vecComp:'מהם הרכיבים של הווקטור v?',
+    missing:'איזה מספר חסר?'}},
+en:{name:'English',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Very easy','Easy','Medium','Hard','Very hard'],
+  names:[['Noah','Liam','Ethan','Jack','Ben'],['Emma','Olivia','Ava','Mia','Lily']],
+  mon:{pre:'$'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
+  o:om(['Exercises','Word problems','Geometry','Equations','1 digit','Up to 2 digits','Up to 3 digits','No limit','Addition','Subtraction','Multiplication','Division','Parentheses','Percentages','Powers','Equations in one unknown','Ratio & proportion','Two equations, two unknowns','Quadratic equations','Pythagoras','Areas & volumes','Whole numbers','Negatives','Fractions','Decimals','Roots','Negative & fractional powers','Logarithms','Complex numbers','Simplifying expressions','Linear equations','Laws of exponents','Inequalities','Linear functions','Quadratic functions','Trigonometry','Probability','Derivatives','Sequences','Growth & decay','Analytic geometry','Integrals','Function analysis','Vectors','Choose from 3','Choose from 5','Type the answer','Type','Digits','How many numbers','Number types','Number of terms','Operations','Operations & topics','Number types (beyond the reals)','Answer mode','Exercises per round']),
+  ui:{title:'Math Practice',lang:'Language',trk:'Track',lvl:'Difficulty',opts:'Options',warn:'No exercises match the options you chose. Try adding a type or a topic.',resume:'Back to round',start:'Start',settings:'Settings',
+    ex:(i,n)=>`Exercise <b>${i}</b> of ${n}`,sc:k=>`Correct: <b>${k}</b>`,next:'Next',toSum:'See results',ok:'Correct!',bad:'Incorrect. The correct answer:',need1:'Type a number',need2:'Type a number in each box',
+    kbs:'Delete',kmi:'Minus',ksl:'Fraction bar',kdot:'Decimal point',check:'Check',ans:'Answer',
+    done:'Round complete',outOf:(k,n)=>`out of ${n} correct`,pct:p=>`${p}% correct`,again:'Another round',
+    trkA:t=>`Track ${t}`,stk:(t,l)=>`Track ${t} · ${l}`},
+  t:{
+    pctOf:({p,b})=>`What is ${p} of ${b}?`,
+    waAdd:({w,a,b})=>`${w.n} had ${a} ${enP(a,'sticker','stickers')}, and then ${g(w,'he','she')} got ${b} more. How many stickers does ${w.n} have now?`,
+    waSub:({a,b})=>`A library had ${a} books. Readers borrowed ${b} of them. How many books are left in the library?`,
+    waMul:({a,b})=>`Each box holds ${a} pencils. How many pencils are in ${b} ${enP(b,'box','boxes')}?`,
+    waDiv:({n,b})=>`${n} students split into ${b} equal groups. How many students are in each group?`,
+    waAddSub:({a,b,c})=>`There were ${a} cars in a parking lot. In the morning, ${b} left and ${c} arrived. How many cars are in the parking lot now?`,
+    waSubMul:({w,a,b,c})=>`${w.n} bought ${a} notebooks for ${USD(b)} each and paid with a ${USD(c)} bill. How much change did ${g(w,'he','she')} get?`,
+    waAddMul:({a,b,c})=>`A classroom has ${a} rows of ${b} chairs, plus ${c} more ${enP(c,'chair','chairs')} by the wall. How many chairs are in the classroom?`,
+    waSubDiv:({w,n,b,c})=>`${w.n} has ${USD(n)}. ${g(w,'He','She')} gives ${USD(b)} to ${g(w,'his','her')} brother and splits the rest equally among ${c} piggy banks. How much money is in each piggy bank?`,
+    waPct1:({i,a,p})=>`${EN_IT[i][0]} costs ${USD(a)} and is ${p}% off. How much money does the discount save?`,
+    waPct2:({i,a,p})=>`${EN_IT[i][0]} costs ${USD(a)} and is ${p}% off. How much does ${EN_IT[i][1]} cost after the discount?`,
+    waPct3:({n,p})=>`A school has ${n} students, and ${p}% of them went on a field trip. How many students went on the trip?`,
+    rectP:'What is the perimeter of the rectangle? Measurements are in cm.',rectA:'What is the area of the rectangle? Measurements are in cm.',
+    sqP:'What is the perimeter of the square? Measurements are in cm.',sqA:'What is the area of the square? Measurements are in cm.',
+    rtA:'What is the area of the right triangle? Measurements are in cm.',triP:'What is the perimeter of the triangle? Measurements are in cm.',
+    rectSide:({P})=>`The perimeter of the rectangle is ${P} cm. What is the length of the marked side?`,
+    pctWhat:({x,b})=>`What percent of ${b} is ${x}?`,
+    pctWhole:({p,x})=>`${p} of a number is ${x}. What is the number?`,
+    propSolve:'Solve the proportion:',
+    ratioSplit:({n,r})=>`${n} is divided in the ratio ${r}. What is the larger part?`,
+    solve:'Solve:',solveSys:'Solve the system of equations:',
+    bPct0:({i,a,p})=>`The price of ${['a coat','a dress','a computer','an oven'][i]} was ${USD(a)}, and it was reduced by ${p}%. What is the new price?`,
+    bPct1:({a,p})=>`A salary of ${USD(a)} was raised by ${p}%. What is the new salary?`,
+    bPct2:({n,p})=>`A class has ${n} students, and ${p}% of them are girls. How many girls are in the class?`,
+    bPct3:({a,b})=>`The price of a product rose from ${USD(a)} to ${USD(b)}. By what percent did the price rise?`,
+    bRat0:({r,n})=>`In a club, the ratio of boys to girls is ${r}. There are ${n} boys in the club. How many girls are there?`,
+    bRat1:({a,c,b})=>`${a} notebooks cost ${USD(c)}. How much do ${b} notebooks cost?`,
+    bRat2:({a,x,n})=>`A recipe for ${a} people needs ${x} eggs. How many eggs are needed for ${n} people?`,
+    bRat3:({s,c})=>`On a map with a scale of ${s}, the distance between two cities is ${c} cm. What is the real distance in kilometers?`,
+    bLin0:({w,a,b,r})=>`${w.n} thought of a number, multiplied it by ${a} and added ${b}. The result was ${r}. What number did ${g(w,'he','she')} think of?`,
+    bLin1:({k,s})=>`A father is ${k} times as old as his son. Together they are ${s} years old. How old is the son?`,
+    bLin2:({w,n,d})=>`Over three days, ${w.n} read ${n} pages. Each day ${g(w,'he','she')} read ${d} more pages than the day before. How many pages did ${g(w,'he','she')} read on the first day?`,
+    bSys0:({h,l})=>`A farm has chickens and cows. Together they have ${h} heads and ${l} legs. How many cows are on the farm?`,
+    bSys1:({n,pa,pk,r})=>`${n} tickets were sold for a show. An adult ticket costs ${USD(pa)} and a child ticket costs ${USD(pk)}. Total sales were ${USD(r)}. How many adult tickets were sold?`,
+    bQ0:({A,d})=>`The area of a rectangle is ${A} cm², and its length is ${d} cm more than its width. What is the width of the rectangle?`,
+    bQ1:({P})=>`The product of two consecutive natural numbers is ${P}. What is the smaller number?`,
+    pyth:'In this right triangle, what is the length of the side marked “?”',
+    triA:'What is the area of the triangle? Measurements are in cm.',trapA:'What is the area of the trapezoid? Measurements are in cm.',
+    circA:'What is the area of the circle? Give the answer in terms of π.',boxV:'What is the volume of the box? Measurements are in cm.',
+    cylV:'What is the volume of the cylinder? Give the answer in terms of π.',
+    simplify:'Simplify the expression:',exp:'What is the exponent?',calc:'Calculate:',
+    ineqInt:({big})=>`What is the ${big?'largest':'smallest'} integer that satisfies the inequality?`,
+    ineqSolve:'Solve the inequality:',
+    given:({f})=>`Given the function ${f}`,
+    slope2:({A,B})=>`A line passes through the points ${A} and ${B}. What is its slope?`,
+    xint:'Where does the line cross the x-axis?',yint:'Where does the line cross the y-axis?',
+    vertexX:'What is the x-coordinate of the vertex of the parabola?',
+    extVal:({min})=>`What is the ${min?'minimum':'maximum'} value of the function?`,
+    sinCos:({s,c})=>`For an acute angle α, ${s}. What is ${c}?`,
+    marked:'What is the length of the side marked “?”',
+    whatIs:({x})=>`What is ${x}?`,
+    die:({i})=>`A standard die is rolled once. What is the probability of rolling ${['an even number','an odd number','a number greater than 4','a number less than 3','a prime number','a number divisible by 3','a 6'][i]}?`,
+    dice2:({s})=>`Two dice are rolled. What is the probability that the sum is ${s}?`,
+    coins:({n,k})=>`${n} coins are tossed. What is the probability of getting exactly ${k===1?'one head':k+' heads'}?`,
+    bag1:({r,b})=>`A bag holds ${r} red balls and ${b} blue balls. One ball is drawn at random. What is the probability that it is red?`,
+    bag2:({r,b})=>`A bag holds ${r} red balls and ${b} blue balls. Two balls are drawn one after the other, without replacement. What is the probability that both are red?`,
+    arith:({a1,d,an})=>`In an arithmetic sequence, ${a1} and ${d}. What is ${an}?`,
+    geom:({a1,q,an})=>`In a geometric sequence, ${a1} and ${q}. What is ${an}?`,
+    arSum:({a1,d,n})=>`In an arithmetic sequence, ${a1} and ${d}. What is the sum of the first ${n} terms?`,
+    rows:({a,d,n})=>`A hall has ${a} seats in the first row, and each row has ${d} more ${enP(d,'seat','seats')} than the row before. How many seats are in row ${n}?`,
+    save:({w,a,d,n})=>`${w.n} saves money: ${USD(a)} in the first month, and each month ${USD(d)} more than the month before. How much will ${g(w,'he','she')} save in total over ${n} months?`,
+    bact:({a,t})=>`The number of bacteria in a colony doubles every hour. At first there were ${a} bacteria. How many bacteria will there be after ${t} hours?`,
+    car:({V})=>`A car is worth ${USD(V)}, and its value drops by 10% every year. What will it be worth after two years?`,
+    half:({h,mm,t})=>`A radioactive substance loses half of its mass every ${h} years. How many grams will be left of ${mm} grams after ${t} years?`,
+    interest:({P,r})=>`${USD(P)} is deposited in a savings plan with ${r}% annual interest. How much money will be in the plan after two years?`,
+    dist:({A,B})=>`What is the distance between the points ${A} and ${B}?`,
+    mid:({A,B})=>`What is the midpoint of the segment with endpoints ${A} and ${B}?`,
+    slope:({A,B})=>`What is the slope of the line through the points ${A} and ${B}?`,
+    distAB:'What is the distance between points A and B?',midAB:'What is the midpoint of segment AB?',
+    area:({f,a,b})=>`What is the area enclosed between the graph of ${f} and the x-axis, from ${a} to ${b}?`,
+    extX:({min})=>`What is the x-coordinate of the local ${min?'minimum':'maximum'} point?`,
+    maxProd:({s})=>`The sum of two positive numbers is ${s}. What is the largest possible product of the two numbers?`,
+    fence:({P})=>`A rectangular area is to be fenced with a fence ${P} meters long. What is the largest area that can be fenced?`,
+    fenceWall:({P})=>`A fence ${P} meters long closes off a rectangular area next to a wall on three sides; the wall is the fourth side. What is the largest area that can be enclosed?`,
+    vecs:({u,v})=>`Given the vectors ${u} and ${v}.`,
+    vec1:({u})=>`Given the vector ${u}.`,
+    vecLen:'What is the length of vector v?',vecComp:'What are the components of vector v?',
+    missing:'What number is missing?'}},
+fr:{name:'Français',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Très facile','Facile','Moyen','Difficile','Très difficile'],
+  names:[['Hugo','Lucas','Louis','Jules','Gabriel'],['Léa','Chloé','Manon','Camille','Inès']],
+  mon:{suf:' €'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
+  o:om(['Exercices','Problèmes','Géométrie','Équations','1 chiffre','Jusqu\'à 2 chiffres','Jusqu\'à 3 chiffres','Sans limite','Addition','Soustraction','Multiplication','Division','Parenthèses','Pourcentages','Puissances','Équations à une inconnue','Rapports et proportions','Systèmes de deux équations','Équations du second degré','Pythagore','Aires et volumes','Entiers','Négatifs','Fractions','Décimaux','Racines','Puissances négatives et fractionnaires','Logarithmes','Nombres complexes','Simplification d\'expressions','Équations du premier degré','Règles des puissances','Inéquations','Fonctions affines','Fonctions du second degré','Trigonométrie','Probabilités','Dérivées','Suites','Croissance et décroissance','Géométrie analytique','Intégrales','Étude de fonctions','Vecteurs','Choix parmi 3','Choix parmi 5','Réponse libre','Type','Chiffres','Combien de nombres','Types de nombres','Nombre de termes','Opérations','Opérations et thèmes','Types de nombres (en plus des réels)','Mode de réponse','Exercices par série']),
+  ui:{title:'Exercices de maths',lang:'Langue',trk:'Parcours',lvl:'Difficulté',opts:'Options',warn:'Aucun exercice ne correspond à tes choix. Ajoute un type ou un thème.',resume:'Reprendre la série',start:'Commencer',settings:'Réglages',
+    ex:(i,n)=>`Exercice <b>${i}</b> sur ${n}`,sc:k=>`Bonnes réponses : <b>${k}</b>`,next:'Suivant',toSum:'Voir le bilan',ok:'Juste !',bad:'Faux. La bonne réponse :',need1:'Tape un nombre',need2:'Tape un nombre dans chaque case',
+    kbs:'Effacer',kmi:'Moins',ksl:'Barre de fraction',kdot:'Point décimal',check:'Vérifier',ans:'Réponse',
+    done:'Série terminée',outOf:(k,n)=>`${frP(k,'bonne réponse','bonnes réponses')} sur ${n}`,pct:p=>`${p} % de bonnes réponses`,again:'Nouvelle série',
+    trkA:t=>`Parcours ${t}`,stk:(t,l)=>`Parcours ${t} · ${l}`},
+  t:{
+    pctOf:({p,b})=>`Combien font ${p} de ${b} ?`,
+    waAdd:({w,a,b})=>`${w.n} avait ${a} ${frP(a,'autocollant','autocollants')}, puis ${g(w,'il','elle')} en a reçu ${b} de plus. Combien d'autocollants ${w.n} a-t-${g(w,'il','elle')} maintenant ?`,
+    waSub:({a,b})=>`Une bibliothèque avait ${a} livres. Les lecteurs en ont emprunté ${b}. Combien de livres reste-t-il à la bibliothèque ?`,
+    waMul:({a,b})=>`Chaque boîte contient ${a} crayons. Combien de crayons y a-t-il dans ${b} ${frP(b,'boîte','boîtes')} ?`,
+    waDiv:({n,b})=>`${n} élèves se répartissent en ${b} groupes égaux. Combien d'élèves y a-t-il dans chaque groupe ?`,
+    waAddSub:({a,b,c})=>`Il y avait ${a} voitures dans un parking. Le matin, ${b} ${frP(b,'est sortie','sont sorties')} et ${c} ${frP(c,'est entrée','sont entrées')}. Combien de voitures y a-t-il maintenant dans le parking ?`,
+    waSubMul:({w,a,b,c})=>`${w.n} a acheté ${a} cahiers à ${EUR(b)} pièce et a payé avec un billet de ${EUR(c)}. Combien ${g(w,'a-t-il','a-t-elle')} reçu de monnaie ?`,
+    waAddMul:({a,b,c})=>`Dans une classe, il y a ${a} rangées de ${b} chaises, plus ${c} ${frP(c,'chaise','chaises')} contre le mur. Combien de chaises y a-t-il dans la classe ?`,
+    waSubDiv:({w,n,b,c})=>`${w.n} a ${EUR(n)}. ${g(w,'Il','Elle')} donne ${EUR(b)} à son frère et partage le reste à parts égales entre ${c} tirelires. Combien d'argent y a-t-il dans chaque tirelire ?`,
+    waPct1:({i,a,p})=>`${FR_IT[i][0]} coûte ${EUR(a)}, avec une remise de ${p} %. Combien d'argent la remise fait-elle économiser ?`,
+    waPct2:({i,a,p})=>`${FR_IT[i][0]} coûte ${EUR(a)}, avec une remise de ${p} %. Combien coûte ${FR_IT[i][1]} après la remise ?`,
+    waPct3:({n,p})=>`Une école compte ${n} élèves, et ${p} % d'entre eux sont partis en sortie scolaire. Combien d'élèves sont partis en sortie ?`,
+    rectP:'Quel est le périmètre du rectangle ? Les mesures sont en cm.',rectA:'Quelle est l\'aire du rectangle ? Les mesures sont en cm.',
+    sqP:'Quel est le périmètre du carré ? Les mesures sont en cm.',sqA:'Quelle est l\'aire du carré ? Les mesures sont en cm.',
+    rtA:'Quelle est l\'aire du triangle rectangle ? Les mesures sont en cm.',triP:'Quel est le périmètre du triangle ? Les mesures sont en cm.',
+    rectSide:({P})=>`Le périmètre du rectangle est de ${P} cm. Quelle est la longueur du côté marqué ?`,
+    pctWhat:({x,b})=>`Quel pourcentage de ${b} représente ${x} ?`,
+    pctWhole:({p,x})=>`${p} d'un nombre font ${x}. Quel est ce nombre ?`,
+    propSolve:'Résous la proportion :',
+    ratioSplit:({n,r})=>`On partage ${n} selon le rapport ${r}. Quelle est la plus grande part ?`,
+    solve:'Résous :',solveSys:'Résous le système d\'équations :',
+    bPct0:({i,a,p})=>`Le prix d'${['un manteau','une robe','un ordinateur','un four'][i]} était de ${EUR(a)}, puis il a baissé de ${p} %. Quel est le nouveau prix ?`,
+    bPct1:({a,p})=>`Un salaire de ${EUR(a)} a augmenté de ${p} %. Quel est le nouveau salaire ?`,
+    bPct2:({n,p})=>`Une classe compte ${n} élèves, dont ${p} % de filles. Combien y a-t-il de filles dans la classe ?`,
+    bPct3:({a,b})=>`Le prix d'un produit est passé de ${EUR(a)} à ${EUR(b)}. De quel pourcentage a-t-il augmenté ?`,
+    bRat0:({r,n})=>`Dans un club, le rapport entre le nombre de garçons et le nombre de filles est de ${r}. Il y a ${n} garçons. Combien y a-t-il de filles dans le club ?`,
+    bRat1:({a,c,b})=>`${a} cahiers coûtent ${EUR(c)}. Combien coûtent ${b} cahiers ?`,
+    bRat2:({a,x,n})=>`Une recette pour ${a} personnes demande ${x} œufs. Combien d'œufs faut-il pour ${n} personnes ?`,
+    bRat3:({s,c})=>`Sur une carte à l'échelle ${s}, la distance entre deux villes est de ${c} cm. Quelle est la distance réelle, en kilomètres ?`,
+    bLin0:({w,a,b,r})=>`${w.n} a pensé à un nombre, l'a multiplié par ${a}, puis a ajouté ${b}. ${g(w,'Il','Elle')} a obtenu ${r}. À quel nombre ${g(w,'a-t-il','a-t-elle')} pensé ?`,
+    bLin1:({k,s})=>`Un père a ${k} fois l'âge de son fils. Ensemble, ils ont ${s} ans. Quel âge a le fils ?`,
+    bLin2:({w,n,d})=>`En trois jours, ${w.n} a lu ${n} pages. Chaque jour, ${g(w,'il','elle')} a lu ${d} pages de plus que la veille. Combien de pages ${g(w,'a-t-il','a-t-elle')} lues le premier jour ?`,
+    bSys0:({h,l})=>`Dans une ferme, il y a des poules et des vaches. Ensemble, elles ont ${h} têtes et ${l} pattes. Combien y a-t-il de vaches dans la ferme ?`,
+    bSys1:({n,pa,pk,r})=>`Pour un spectacle, ${n} billets ont été vendus. Un billet adulte coûte ${EUR(pa)} et un billet enfant ${EUR(pk)}. La recette totale est de ${EUR(r)}. Combien de billets adultes ont été vendus ?`,
+    bQ0:({A,d})=>`L'aire d'un rectangle est de ${A} cm², et sa longueur dépasse sa largeur de ${d} cm. Quelle est la largeur du rectangle ?`,
+    bQ1:({P})=>`Le produit de deux entiers naturels consécutifs est ${P}. Quel est le plus petit des deux ?`,
+    pyth:'Dans ce triangle rectangle, quelle est la longueur du côté marqué « ? »',
+    triA:'Quelle est l\'aire du triangle ? Les mesures sont en cm.',trapA:'Quelle est l\'aire du trapèze ? Les mesures sont en cm.',
+    circA:'Quelle est l\'aire du disque ? Donne la réponse en fonction de π.',boxV:'Quel est le volume du pavé droit ? Les mesures sont en cm.',
+    cylV:'Quel est le volume du cylindre ? Donne la réponse en fonction de π.',
+    simplify:'Simplifie l\'expression :',exp:'Quel est l\'exposant ?',calc:'Calcule :',
+    ineqInt:({big})=>`Quel est le plus ${big?'grand':'petit'} entier qui vérifie l'inéquation ?`,
+    ineqSolve:'Résous l\'inéquation :',
+    given:({f})=>`Soit la fonction ${f}`,
+    slope2:({A,B})=>`Une droite passe par les points ${A} et ${B}. Quel est son coefficient directeur ?`,
+    xint:'En quel point la droite coupe-t-elle l\'axe des x ?',yint:'En quel point la droite coupe-t-elle l\'axe des y ?',
+    vertexX:'Quelle est l\'abscisse du sommet de la parabole ?',
+    extVal:({min})=>`Quelle est la valeur ${min?'minimale':'maximale'} de la fonction ?`,
+    sinCos:({s,c})=>`Pour un angle aigu α, on a ${s}. Combien vaut ${c} ?`,
+    marked:'Quelle est la longueur du côté marqué « ? »',
+    whatIs:({x})=>`Combien vaut ${x} ?`,
+    die:({i})=>`On lance une fois un dé ordinaire. Quelle est la probabilité d'obtenir ${['un nombre pair','un nombre impair','un nombre supérieur à 4','un nombre inférieur à 3','un nombre premier','un multiple de 3','un 6'][i]} ?`,
+    dice2:({s})=>`On lance deux dés. Quelle est la probabilité que la somme soit égale à ${s} ?`,
+    coins:({n,k})=>`On lance ${n} pièces. Quelle est la probabilité d'obtenir « face » exactement ${k===1?'une fois':k+' fois'} ?`,
+    bag1:({r,b})=>`Un sac contient ${r} boules rouges et ${b} boules bleues. On tire une boule au hasard. Quelle est la probabilité qu'elle soit rouge ?`,
+    bag2:({r,b})=>`Un sac contient ${r} boules rouges et ${b} boules bleues. On tire deux boules l'une après l'autre, sans remise. Quelle est la probabilité qu'elles soient rouges toutes les deux ?`,
+    arith:({a1,d,an})=>`Dans une suite arithmétique, ${a1} et ${d}. Combien vaut ${an} ?`,
+    geom:({a1,q,an})=>`Dans une suite géométrique, ${a1} et ${q}. Combien vaut ${an} ?`,
+    arSum:({a1,d,n})=>`Dans une suite arithmétique, ${a1} et ${d}. Quelle est la somme des ${n} premiers termes ?`,
+    rows:({a,d,n})=>`Une salle compte ${a} sièges au premier rang, et chaque rang a ${d} ${frP(d,'siège','sièges')} de plus que le précédent. Combien de sièges y a-t-il au ${n}<sup>e</sup> rang ?`,
+    save:({w,a,d,n})=>`${w.n} met de l'argent de côté : ${EUR(a)} le premier mois, puis chaque mois ${EUR(d)} de plus que le mois précédent. Combien ${g(w,'aura-t-il','aura-t-elle')} économisé au total en ${n} mois ?`,
+    bact:({a,t})=>`Le nombre de bactéries d'une colonie double toutes les heures. Au départ, il y en avait ${a}. Combien y en aura-t-il au bout de ${t} heures ?`,
+    car:({V})=>`Une voiture vaut ${EUR(V)}, et sa valeur baisse de 10 % chaque année. Combien vaudra-t-elle dans deux ans ?`,
+    half:({h,mm,t})=>`Une substance radioactive perd la moitié de sa masse tous les ${h} ans. Combien de grammes restera-t-il de ${mm} g au bout de ${t} ans ?`,
+    interest:({P,r})=>`On place ${EUR(P)} sur un plan d'épargne à ${r} % d'intérêts par an. Combien d'argent y aura-t-il au bout de deux ans ?`,
+    dist:({A,B})=>`Quelle est la distance entre les points ${A} et ${B} ?`,
+    mid:({A,B})=>`Quel est le milieu du segment d'extrémités ${A} et ${B} ?`,
+    slope:({A,B})=>`Quel est le coefficient directeur de la droite passant par les points ${A} et ${B} ?`,
+    distAB:'Quelle est la distance entre les points A et B ?',midAB:'Quel est le milieu du segment [AB] ?',
+    area:({f,a,b})=>`Quelle est l'aire comprise entre la courbe de ${f} et l'axe des x, entre ${a} et ${b} ?`,
+    extX:({min})=>`Quelle est l'abscisse du ${min?'minimum':'maximum'} local ?`,
+    maxProd:({s})=>`La somme de deux nombres positifs est ${s}. Quel est leur plus grand produit possible ?`,
+    fence:({P})=>`On veut clôturer un terrain rectangulaire avec une clôture de ${P} m. Quelle est la plus grande aire qu'on peut clôturer ?`,
+    fenceWall:({P})=>`Une clôture de ${P} m ferme trois côtés d'un terrain rectangulaire le long d'un mur, qui forme le quatrième côté. Quelle est la plus grande aire qu'on peut enclore ?`,
+    vecs:({u,v})=>`Soient les vecteurs ${u} et ${v}.`,
+    vec1:({u})=>`Soit le vecteur ${u}.`,
+    vecLen:'Quelle est la norme du vecteur v ?',vecComp:'Quelles sont les coordonnées du vecteur v ?',
+    missing:'Quel nombre manque ?'}},
+it:{name:'Italiano',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Molto facile','Facile','Medio','Difficile','Molto difficile'],
+  names:[['Marco','Luca','Matteo','Andrea','Davide'],['Giulia','Sofia','Chiara','Sara','Alice']],
+  mon:{suf:' €'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
+  o:om(['Esercizi','Problemi','Geometria','Equazioni','1 cifra','Fino a 2 cifre','Fino a 3 cifre','Senza limiti','Addizione','Sottrazione','Moltiplicazione','Divisione','Parentesi','Percentuali','Potenze','Equazioni a un\'incognita','Rapporti e proporzioni','Sistemi di due equazioni','Equazioni di secondo grado','Pitagora','Aree e volumi','Interi','Negativi','Frazioni','Decimali','Radici','Potenze negative e frazionarie','Logaritmi','Numeri complessi','Semplificazione di espressioni','Equazioni di primo grado','Proprietà delle potenze','Disequazioni','Funzioni lineari','Funzioni quadratiche','Trigonometria','Probabilità','Derivate','Successioni','Crescita e decadimento','Geometria analitica','Integrali','Studio di funzione','Vettori','Scelta tra 3','Scelta tra 5','Risposta libera','Tipo','Cifre','Quanti numeri','Tipi di numeri','Numero di termini','Operazioni','Operazioni e argomenti','Tipi di numeri (oltre ai reali)','Modalità di risposta','Esercizi per giro']),
+  ui:{title:'Esercizi di matematica',lang:'Lingua',trk:'Percorso',lvl:'Difficoltà',opts:'Opzioni',warn:'Nessun esercizio corrisponde alle opzioni scelte. Aggiungi un tipo o un argomento.',resume:'Torna al giro',start:'Inizia',settings:'Impostazioni',
+    ex:(i,n)=>`Esercizio <b>${i}</b> di ${n}`,sc:k=>`Giuste: <b>${k}</b>`,next:'Avanti',toSum:'Vedi il riepilogo',ok:'Giusto!',bad:'Sbagliato. La risposta giusta:',need1:'Scrivi un numero',need2:'Scrivi un numero in ogni casella',
+    kbs:'Cancella',kmi:'Meno',ksl:'Linea di frazione',kdot:'Punto decimale',check:'Verifica',ans:'Risposta',
+    done:'Giro completato',outOf:(k,n)=>`${enP(k,'risposta giusta','risposte giuste')} su ${n}`,pct:p=>`${p}% di risposte giuste`,again:'Un altro giro',
+    trkA:t=>`Percorso ${t}`,stk:(t,l)=>`Percorso ${t} · ${l}`},
+  t:{
+    pctOf:({p,pn,b})=>`Quanto fa ${iL(pn)}${p} di ${b}?`,
+    waAdd:({w,a,b})=>`${w.n} aveva ${a} ${enP(a,'figurina','figurine')} e poi ${b===1?"ne ha ricevuta un'altra":`ne ha ricevute altre ${b}`}. Quante figurine ha adesso ${w.n}?`,
+    waSub:({a,b})=>`In biblioteca c'erano ${a} libri. I lettori hanno preso in prestito ${b} ${enP(b,'libro','libri')}. Quanti libri sono rimasti in biblioteca?`,
+    waMul:({a,b})=>`Ogni scatola contiene ${a} matite. Quante matite ci sono in ${b} ${enP(b,'scatola','scatole')}?`,
+    waDiv:({n,b})=>`${n} alunni si dividono in ${b} gruppi uguali. Quanti alunni ci sono in ogni gruppo?`,
+    waAddSub:({a,b,c})=>`In un parcheggio c'erano ${a} auto. Al mattino ${b===1?'ne è uscita 1':`ne sono uscite ${b}`} e ${c===1?'ne è entrata 1':`ne sono entrate ${c}`}. Quante auto ci sono adesso nel parcheggio?`,
+    waSubMul:({w,a,b,c})=>`${w.n} ha comprato ${a} quaderni a ${EUR(b)} l'uno e ha pagato con una banconota da ${EUR(c)}. Quanto resto ha ricevuto?`,
+    waAddMul:({a,b,c})=>`In un'aula ci sono ${a} file da ${b} sedie, più ${c} ${enP(c,'sedia','sedie')} vicino al muro. Quante sedie ci sono nell'aula?`,
+    waSubDiv:({w,n,b,c})=>`${w.n} ha ${EUR(n)}. Dà ${EUR(b)} a suo fratello e divide il resto in parti uguali tra ${c} salvadanai. Quanti soldi ci sono in ogni salvadanaio?`,
+    waPct1:({i,a,p})=>`${IT_IT[i][0]} costa ${EUR(a)} e c'è uno sconto ${iD(p)}${p}%. Quanto si risparmia con lo sconto?`,
+    waPct2:({i,a,p})=>`${IT_IT[i][0]} costa ${EUR(a)} e c'è uno sconto ${iD(p)}${p}%. Quanto costa ${IT_IT[i][1]} dopo lo sconto?`,
+    waPct3:({n,p})=>`In una scuola ci sono ${n} alunni e ${iL(p)}${p}% di loro è andato in gita. Quanti alunni sono andati in gita?`,
+    rectP:'Qual è il perimetro del rettangolo? Le misure sono in cm.',rectA:'Qual è l\'area del rettangolo? Le misure sono in cm.',
+    sqP:'Qual è il perimetro del quadrato? Le misure sono in cm.',sqA:'Qual è l\'area del quadrato? Le misure sono in cm.',
+    rtA:'Qual è l\'area del triangolo rettangolo? Le misure sono in cm.',triP:'Qual è il perimetro del triangolo? Le misure sono in cm.',
+    rectSide:({P})=>`Il perimetro del rettangolo è ${P} cm. Quanto è lungo il lato segnato?`,
+    pctWhat:({x,b})=>`Che percentuale di ${b} è ${x}?`,
+    pctWhole:({p,pn,x})=>`${itV(pn)?"L'":'Il '}${p} di un numero è ${x}. Qual è il numero?`,
+    propSolve:'Risolvi la proporzione:',
+    ratioSplit:({n,r})=>`Si divide ${n} nel rapporto ${r}. Qual è la parte maggiore?`,
+    solve:'Risolvi:',solveSys:'Risolvi il sistema di equazioni:',
+    bPct0:({i,a,p})=>`Il prezzo di ${['un cappotto','un vestito','un computer','un forno'][i]} era ${EUR(a)} ed è stato ridotto ${iD(p)}${p}%. Qual è il nuovo prezzo?`,
+    bPct1:({a,p})=>`Uno stipendio di ${EUR(a)} è aumentato ${iD(p)}${p}%. Qual è il nuovo stipendio?`,
+    bPct2:({n,p})=>`In una classe ci sono ${n} studenti e ${iL(p)}${p}% sono ragazze. Quante sono le ragazze?`,
+    bPct3:({a,b})=>`Il prezzo di un prodotto è salito da ${EUR(a)} a ${EUR(b)}. Di che percentuale è aumentato?`,
+    bRat0:({r,n})=>`In un club il rapporto tra maschi e femmine è ${r}. I maschi sono ${n}. Quante sono le femmine?`,
+    bRat1:({a,c,b})=>`${a} quaderni costano ${EUR(c)}. Quanto costano ${b} quaderni?`,
+    bRat2:({a,x,n})=>`Una ricetta per ${a} persone richiede ${x} uova. Quante uova servono per ${n} persone?`,
+    bRat3:({s,c})=>`Su una carta in scala ${s} la distanza tra due città è di ${c} cm. Qual è la distanza reale, in chilometri?`,
+    bLin0:({w,a,b,r})=>`${w.n} ha pensato a un numero, l'ha moltiplicato per ${a} e ha aggiunto ${b}. Il risultato è ${r}. A quale numero ha pensato?`,
+    bLin1:({k,s})=>`Un padre ha ${k} volte l'età del figlio. Insieme hanno ${s} anni. Quanti anni ha il figlio?`,
+    bLin2:({w,n,d})=>`In tre giorni ${w.n} ha letto ${n} pagine. Ogni giorno ha letto ${d} pagine in più del giorno prima. Quante pagine ha letto il primo giorno?`,
+    bSys0:({h,l})=>`In una fattoria ci sono galline e mucche. In tutto hanno ${h} teste e ${l} zampe. Quante mucche ci sono nella fattoria?`,
+    bSys1:({n,pa,pk,r})=>`Per uno spettacolo sono stati venduti ${n} biglietti. Un biglietto per adulti costa ${EUR(pa)} e uno per bambini ${EUR(pk)}. L'incasso totale è stato di ${EUR(r)}. Quanti biglietti per adulti sono stati venduti?`,
+    bQ0:({A,d})=>`L'area di un rettangolo è ${A} cm² e la lunghezza supera la larghezza di ${d} cm. Qual è la larghezza del rettangolo?`,
+    bQ1:({P})=>`Il prodotto di due numeri naturali consecutivi è ${P}. Qual è il più piccolo dei due?`,
+    pyth:'In questo triangolo rettangolo, quanto è lungo il lato segnato con «?»',
+    triA:'Qual è l\'area del triangolo? Le misure sono in cm.',trapA:'Qual è l\'area del trapezio? Le misure sono in cm.',
+    circA:'Qual è l\'area del cerchio? Scrivi la risposta in funzione di π.',boxV:'Qual è il volume del parallelepipedo? Le misure sono in cm.',
+    cylV:'Qual è il volume del cilindro? Scrivi la risposta in funzione di π.',
+    simplify:'Semplifica l\'espressione:',exp:'Qual è l\'esponente?',calc:'Calcola:',
+    ineqInt:({big})=>`Qual è il ${big?'più grande':'più piccolo'} numero intero che soddisfa la disequazione?`,
+    ineqSolve:'Risolvi la disequazione:',
+    given:({f})=>`Data la funzione ${f}`,
+    slope2:({A,B})=>`Una retta passa per i punti ${A} e ${B}. Qual è il suo coefficiente angolare?`,
+    xint:'In quale punto la retta interseca l\'asse x?',yint:'In quale punto la retta interseca l\'asse y?',
+    vertexX:'Qual è l\'ascissa del vertice della parabola?',
+    extVal:({min})=>`Qual è il valore ${min?'minimo':'massimo'} della funzione?`,
+    sinCos:({s,c})=>`Per un angolo acuto α si ha ${s}. Quanto vale ${c}?`,
+    marked:'Quanto è lungo il lato segnato con «?»',
+    whatIs:({x})=>`Quanto vale ${x}?`,
+    die:({i})=>`Si lancia una volta un dado normale. Qual è la probabilità di ottenere ${['un numero pari','un numero dispari','un numero maggiore di 4','un numero minore di 3','un numero primo','un multiplo di 3','il 6'][i]}?`,
+    dice2:({s})=>`Si lanciano due dadi. Qual è la probabilità che la somma sia ${s}?`,
+    coins:({n,k})=>`Si lanciano ${n} monete. Qual è la probabilità di ottenere «testa» esattamente ${k===1?'una volta':k+' volte'}?`,
+    bag1:({r,b})=>`In un sacchetto ci sono ${r} palline rosse e ${b} palline blu. Si estrae una pallina a caso. Qual è la probabilità che sia rossa?`,
+    bag2:({r,b})=>`In un sacchetto ci sono ${r} palline rosse e ${b} palline blu. Si estraggono due palline una dopo l'altra, senza reimmissione. Qual è la probabilità che siano entrambe rosse?`,
+    arith:({a1,d,an})=>`In una progressione aritmetica ${a1} e ${d}. Quanto vale ${an}?`,
+    geom:({a1,q,an})=>`In una progressione geometrica ${a1} e ${q}. Quanto vale ${an}?`,
+    arSum:({a1,d,n})=>`In una progressione aritmetica ${a1} e ${d}. Qual è la somma dei primi ${n} termini?`,
+    rows:({a,d,n})=>`In una sala ci sono ${a} posti nella prima fila e ogni fila ha ${d} ${enP(d,'posto','posti')} in più della precedente. Quanti posti ci sono nella fila numero ${n}?`,
+    save:({w,a,d,n})=>`${w.n} risparmia: ${EUR(a)} il primo mese e ogni mese ${EUR(d)} in più del mese precedente. Quanto avrà risparmiato in tutto in ${n} mesi?`,
+    bact:({a,t})=>`Il numero di batteri in una colonia raddoppia ogni ora. All'inizio ce n'erano ${a}. Quanti ce ne saranno dopo ${t} ore?`,
+    car:({V})=>`Un'auto vale ${EUR(V)} e il suo valore cala del 10% ogni anno. Quanto varrà dopo due anni?`,
+    half:({h,mm,t})=>`Una sostanza radioattiva perde metà della sua massa ogni ${h} anni. Quanti grammi resteranno di ${mm} grammi dopo ${t} anni?`,
+    interest:({P,r})=>`Si depositano ${EUR(P)} in un piano di risparmio con un interesse annuo ${iD(r)}${r}%. Quanti soldi ci saranno nel piano dopo due anni?`,
+    dist:({A,B})=>`Qual è la distanza tra i punti ${A} e ${B}?`,
+    mid:({A,B})=>`Qual è il punto medio del segmento di estremi ${A} e ${B}?`,
+    slope:({A,B})=>`Qual è il coefficiente angolare della retta passante per i punti ${A} e ${B}?`,
+    distAB:'Qual è la distanza tra i punti A e B?',midAB:'Qual è il punto medio del segmento AB?',
+    area:({f,a,b})=>`Qual è l'area compresa tra il grafico di ${f} e l'asse x, tra ${a} e ${b}?`,
+    extX:({min})=>`Qual è l'ascissa del punto di ${min?'minimo':'massimo'} relativo?`,
+    maxProd:({s})=>`La somma di due numeri positivi è ${s}. Qual è il loro prodotto massimo possibile?`,
+    fence:({P})=>`Si vuole recintare un terreno rettangolare con una recinzione lunga ${P} metri. Qual è l'area massima che si può recintare?`,
+    fenceWall:({P})=>`Una recinzione lunga ${P} metri chiude su tre lati un terreno rettangolare accanto a un muro, che fa da quarto lato. Qual è l'area massima che si può recintare?`,
+    vecs:({u,v})=>`Dati i vettori ${u} e ${v}.`,
+    vec1:({u})=>`Dato il vettore ${u}.`,
+    vecLen:'Qual è il modulo del vettore v?',vecComp:'Quali sono le componenti del vettore v?',
+    missing:'Quale numero manca?'}},
+ru:{name:'Русский',dir:'ltr',tn:{a:'А',b:'Б',c:'В'},lv:['Очень легко','Легко','Средне','Сложно','Очень сложно'],
+  names:[['Миша','Дима','Ваня','Петя','Антон'],['Маша','Катя','Оля','Лена','Аня']],
+  mon:{suf:' ₽'},u:{cm:'см',cm2:'см²',cm3:'см³',km:'км',m2:'м²',g:'г'},
+  o:om(['Примеры','Задачи','Геометрия','Уравнения','Однозначные','До двузначных','До трёхзначных','Без ограничений','Сложение','Вычитание','Умножение','Деление','Скобки','Проценты','Степени','Уравнения с одним неизвестным','Отношения и пропорции','Системы двух уравнений','Квадратные уравнения','Теорема Пифагора','Площади и объёмы','Целые','Отрицательные','Дроби','Десятичные','Корни','Отрицательные и дробные степени','Логарифмы','Комплексные числа','Упрощение выражений','Линейные уравнения','Свойства степеней','Неравенства','Линейная функция','Квадратичная функция','Тригонометрия','Вероятность','Производные','Прогрессии','Рост и убывание','Аналитическая геометрия','Интегралы','Исследование функций','Векторы','Выбор из 3','Выбор из 5','Свободный ответ','Тип','Разрядность','Сколько чисел','Виды чисел','Количество членов','Действия','Действия и темы','Виды чисел (помимо действительных)','Способ ответа','Заданий в раунде']),
+  ui:{title:'Тренировка по математике',lang:'Язык',trk:'Программа',lvl:'Сложность',opts:'Параметры',warn:'Нет заданий для выбранных параметров. Добавьте тип или тему.',resume:'Вернуться к раунду',start:'Начать',settings:'Настройки',
+    ex:(i,n)=>`Задание <b>${i}</b> из ${n}`,sc:k=>`Верно: <b>${k}</b>`,next:'Дальше',toSum:'К итогам',ok:'Верно!',bad:'Неверно. Правильный ответ:',need1:'Введите число',need2:'Введите число в каждое поле',
+    kbs:'Стереть',kmi:'Минус',ksl:'Дробная черта',kdot:'Десятичная точка',check:'Проверить',ans:'Ответ',
+    done:'Раунд завершён',outOf:(k,n)=>`${ruP(k,'правильный ответ','правильных ответа','правильных ответов')} из ${n}`,pct:p=>`${p}% правильных ответов`,again:'Ещё раунд',
+    trkA:t=>`Программа ${t}`,stk:(t,l)=>`Программа ${t} · ${l}`},
+  t:{
+    pctOf:({p,b})=>`Сколько составляет ${p} от ${b}?`,
+    waAdd:({w,a,b})=>`${w.n} ${g(w,'собрал','собрала')} ${a} ${ruP(a,'значок','значка','значков')}, а потом ${g(w,'получил','получила')} ещё ${b}. Сколько значков у ${g(w,'него','неё')} теперь?`,
+    waSub:({a,b})=>`В библиотеке ${a} ${ruP(a,'книга','книги','книг')}. Читатели взяли ${b} из них. Сколько книг осталось в библиотеке?`,
+    waMul:({a,b})=>`В каждой коробке ${a} ${ruP(a,'карандаш','карандаша','карандашей')}. Сколько карандашей в ${b} ${ruP(b,'коробке','коробках','коробках')}?`,
+    waDiv:({n,b})=>`Из ${n} ${ruP(n,'школьника','школьников','школьников')} составили ${b} ${ruP(b,'равную группу','равные группы','равных групп')}. Сколько школьников в каждой группе?`,
+    waAddSub:({a,b,c})=>`На стоянке ${a} ${ruP(a,'машина','машины','машин')}. Утром ${b} ${ruP(b,'машина уехала','машины уехали','машин уехали')}, а ${c} ${ruP(c,'приехала','приехали','приехали')}. Сколько машин теперь на стоянке?`,
+    waSubMul:({w,a,b,c})=>`${w.n} ${g(w,'купил','купила')} ${a} ${ruP(a,'тетрадь','тетради','тетрадей')} по ${RUB(b)} и ${g(w,'заплатил','заплатила')} купюрой в ${RUB(c)}. Сколько сдачи ${g(w,'он получил','она получила')}?`,
+    waAddMul:({a,b,c})=>`В классе ${a} ${ruP(a,'ряд','ряда','рядов')} по ${b} ${ruP(b,'стулу','стула','стульев')} и ещё ${c} ${ruP(c,'стул','стула','стульев')} у стены. Сколько всего стульев в классе?`,
+    waSubDiv:({w,n,b,c})=>`${w.n} ${g(w,'накопил','накопила')} ${RUB(n)}. ${g(w,'Он отдал','Она отдала')} ${RUB(b)} брату, а остальное ${g(w,'разложил','разложила')} поровну в ${c} ${ruP(c,'копилку','копилки','копилок')}. Сколько денег в каждой копилке?`,
+    waPct1:({i,a,p})=>`${RU_IT[i]} стоит ${RUB(a)}, скидка — ${p}%. Сколько денег можно сэкономить благодаря скидке?`,
+    waPct2:({i,a,p})=>`${RU_IT[i]} стоит ${RUB(a)}, скидка — ${p}%. Сколько стоит ${RU_IT[i].toLowerCase()} со скидкой?`,
+    waPct3:({n,p})=>`В школе ${n} ${ruP(n,'ученик','ученика','учеников')}, ${p}% из них поехали на экскурсию. Сколько учеников поехали на экскурсию?`,
+    rectP:'Найдите периметр прямоугольника. Размеры даны в см.',rectA:'Найдите площадь прямоугольника. Размеры даны в см.',
+    sqP:'Найдите периметр квадрата. Размеры даны в см.',sqA:'Найдите площадь квадрата. Размеры даны в см.',
+    rtA:'Найдите площадь прямоугольного треугольника. Размеры даны в см.',triP:'Найдите периметр треугольника. Размеры даны в см.',
+    rectSide:({P})=>`Периметр прямоугольника равен ${P} см. Найдите длину отмеченной стороны.`,
+    pctWhat:({x,b})=>`Сколько процентов составляет ${x} от ${b}?`,
+    pctWhole:({p,x})=>`${p} некоторого числа составляют ${x}. Найдите это число.`,
+    propSolve:'Решите пропорцию:',
+    ratioSplit:({n,r})=>`Число ${n} разделили в отношении ${r}. Чему равна большая часть?`,
+    solve:'Решите уравнение:',solveSys:'Решите систему уравнений:',
+    bPct0:({i,a,p})=>`${['Пальто стоило','Платье стоило','Компьютер стоил','Духовка стоила'][i]} ${RUB(a)}, затем цену снизили на ${p}%. Какова новая цена?`,
+    bPct1:({a,p})=>`Зарплату в ${RUB(a)} повысили на ${p}%. Какой стала зарплата?`,
+    bPct2:({n,p})=>`В классе ${n} ${ruP(n,'ученик','ученика','учеников')}, ${p}% из них — девочки. Сколько девочек в классе?`,
+    bPct3:({a,b})=>`Цена товара выросла с ${RUB(a)} до ${RUB(b)}. На сколько процентов выросла цена?`,
+    bRat0:({r,n})=>`В кружке мальчики и девочки относятся как ${r}. Мальчиков в кружке ${n}. Сколько в кружке девочек?`,
+    bRat1:({a,c,b})=>`${a} ${ruP(a,'тетрадь стоит','тетради стоят','тетрадей стоят')} ${RUB(c)}. Сколько стоят ${b} ${ruP(b,'тетрадь','тетради','тетрадей')}?`,
+    bRat2:({a,x,n})=>`По рецепту на ${a} ${ruP(a,'человека','человека','человек')} нужно ${x} ${ruP(x,'яйцо','яйца','яиц')}. Сколько яиц нужно на ${n} ${ruP(n,'человека','человека','человек')}?`,
+    bRat3:({s,c})=>`На карте масштаба ${s} расстояние между двумя городами равно ${c} см. Каково расстояние на местности в километрах?`,
+    bLin0:({w,a,b,r})=>`${w.n} ${g(w,'задумал','задумала')} число, ${g(w,'умножил','умножила')} его на ${a} и ${g(w,'прибавил','прибавила')} ${b}. Получилось ${r}. Какое число ${g(w,'он задумал','она задумала')}?`,
+    bLin1:({k,s})=>`Отец в ${k} ${ruP(k,'раз','раза','раз')} старше сына, а вместе им ${s} ${ruP(s,'год','года','лет')}. Сколько лет сыну?`,
+    bLin2:({w,n,d})=>`За три дня ${w.n} ${g(w,'прочитал','прочитала')} ${n} ${ruP(n,'страницу','страницы','страниц')}. Каждый день ${g(w,'он читал','она читала')} на ${d} ${ruP(d,'страницу','страницы','страниц')} больше, чем накануне. Сколько страниц ${g(w,'он прочитал','она прочитала')} в первый день?`,
+    bSys0:({h,l})=>`На ферме живут куры и коровы. У них вместе ${h} ${ruP(h,'голова','головы','голов')} и ${l} ${ruP(l,'нога','ноги','ног')}. Сколько коров на ферме?`,
+    bSys1:({n,pa,pk,r})=>`На спектакль продали ${n} ${ruP(n,'билет','билета','билетов')}. Взрослый билет стоит ${RUB(pa)}, детский — ${RUB(pk)}, а всего выручили ${RUB(r)}. Сколько взрослых билетов продали?`,
+    bQ0:({A,d})=>`Площадь прямоугольника равна ${A} см², а его длина на ${d} см больше ширины. Найдите ширину прямоугольника.`,
+    bQ1:({P})=>`Произведение двух последовательных натуральных чисел равно ${P}. Найдите меньшее из них.`,
+    pyth:'Найдите длину стороны прямоугольного треугольника, отмеченной знаком «?».',
+    triA:'Найдите площадь треугольника. Размеры даны в см.',trapA:'Найдите площадь трапеции. Размеры даны в см.',
+    circA:'Найдите площадь круга. Запишите ответ через π.',boxV:'Найдите объём прямоугольного параллелепипеда. Размеры даны в см.',
+    cylV:'Найдите объём цилиндра. Запишите ответ через π.',
+    simplify:'Упростите выражение:',exp:'Чему равен показатель степени?',calc:'Вычислите:',
+    ineqInt:({big})=>`Найдите ${big?'наибольшее':'наименьшее'} целое число, удовлетворяющее неравенству.`,
+    ineqSolve:'Решите неравенство:',
+    given:({f})=>`Дана функция ${f}`,
+    slope2:({A,B})=>`Прямая проходит через точки ${A} и ${B}. Найдите её угловой коэффициент.`,
+    xint:'В какой точке прямая пересекает ось x?',yint:'В какой точке прямая пересекает ось y?',
+    vertexX:'Найдите абсциссу вершины параболы.',
+    extVal:({min})=>`Найдите ${min?'наименьшее':'наибольшее'} значение функции.`,
+    sinCos:({s,c})=>`Для острого угла α известно, что ${s}. Найдите ${c}.`,
+    marked:'Найдите длину стороны, отмеченной знаком «?».',
+    whatIs:({x})=>`Чему равен ${x}?`,
+    die:({i})=>`Игральную кость бросают один раз. Какова вероятность того, что выпадет ${['чётное число','нечётное число','число больше 4','число меньше 3','простое число','число, кратное 3','шестёрка'][i]}?`,
+    dice2:({s})=>`Бросают две игральные кости. Какова вероятность того, что сумма очков будет равна ${s}?`,
+    coins:({n,k})=>`Бросают ${n} ${ruP(n,'монету','монеты','монет')}. Какова вероятность того, что орёл выпадет ровно ${k===1?'один раз':k+' '+ruP(k,'раз','раза','раз')}?`,
+    bag1:({r,b})=>`В мешке ${ruBalls(r,b)}. Наугад вынимают один шар. Какова вероятность того, что он красный?`,
+    bag2:({r,b})=>`В мешке ${ruBalls(r,b)}. Наугад вынимают два шара один за другим, не возвращая их. Какова вероятность того, что оба шара красные?`,
+    arith:({a1,d,an})=>`В арифметической прогрессии ${a1}, ${d}. Найдите ${an}.`,
+    geom:({a1,q,an})=>`В геометрической прогрессии ${a1}, ${q}. Найдите ${an}.`,
+    arSum:({a1,d,n})=>`В арифметической прогрессии ${a1}, ${d}. Найдите сумму первых ${n} членов.`,
+    rows:({a,d,n})=>`В первом ряду зала ${a} ${ruP(a,'кресло','кресла','кресел')}, а в каждом следующем ряду на ${d} ${ruP(d,'кресло','кресла','кресел')} больше, чем в предыдущем. Сколько кресел в ${n}-м ряду?`,
+    save:({w,a,d,n})=>`${w.n} копит деньги: в первый месяц ${RUB(a)}, а каждый следующий месяц на ${RUB(d)} больше, чем в предыдущий. Сколько ${g(w,'он накопит','она накопит')} за ${n} ${ruP(n,'месяц','месяца','месяцев')}?`,
+    bact:({a,t})=>`Число бактерий в колонии удваивается каждый час. Сначала было ${a} ${ruP(a,'бактерия','бактерии','бактерий')}. Сколько бактерий будет через ${t} ${ruP(t,'час','часа','часов')}?`,
+    car:({V})=>`Автомобиль стоит ${RUB(V)}, и каждый год его стоимость снижается на 10%. Сколько он будет стоить через два года?`,
+    half:({h,mm,t})=>`Радиоактивное вещество теряет половину массы каждые ${h} ${ruP(h,'год','года','лет')}. Сколько граммов останется от ${mm} г через ${t} ${ruP(t,'год','года','лет')}?`,
+    interest:({P,r})=>`В банк положили ${RUB(P)} под ${r}% годовых. Сколько денег будет на счёте через два года?`,
+    dist:({A,B})=>`Найдите расстояние между точками ${A} и ${B}.`,
+    mid:({A,B})=>`Найдите середину отрезка с концами ${A} и ${B}.`,
+    slope:({A,B})=>`Найдите угловой коэффициент прямой, проходящей через точки ${A} и ${B}.`,
+    distAB:'Найдите расстояние между точками A и B.',midAB:'Найдите середину отрезка AB.',
+    area:({f,a,b})=>`Найдите площадь фигуры, ограниченной графиком ${f}, осью x и прямыми ${a} и ${b}.`,
+    extX:({min})=>`Найдите абсциссу точки локального ${min?'минимума':'максимума'}.`,
+    maxProd:({s})=>`Сумма двух положительных чисел равна ${s}. Найдите наибольшее возможное значение их произведения.`,
+    fence:({P})=>`Прямоугольный участок огораживают забором длиной ${P} м. Какую наибольшую площадь можно огородить?`,
+    fenceWall:({P})=>`Забором длиной ${P} м огораживают прямоугольный участок с трёх сторон, а четвёртой стороной служит стена. Какую наибольшую площадь можно огородить?`,
+    vecs:({u,v})=>`Даны векторы ${u} и ${v}.`,
+    vec1:({u})=>`Дан вектор ${u}.`,
+    vecLen:'Найдите длину вектора v.',vecComp:'Найдите координаты вектора v.',
+    missing:'Какое число пропущено?'}}};
+let LG='he';
+const LD=()=>LANGS[LG];
+const T=(k,p={})=>{const f=LD().t[k]??LANGS.he.t[k];return typeof f==='function'?f(p):f};
+const UI=k=>LD().ui[k]??LANGS.he.ui[k];
+const O=s=>LD().o?.[s]??s;
+const who=()=>{const f=coin()?1:0;return{f,n:pick(LD().names[f])}};
+const MON=()=>LD().mon,uS=k=>' '+LD().u[k];
+
+/* word problem helpers */
+const TRI=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25]];
+const cmA=x=>({k:'n',v:F(x),suf:uS('cm'),pos:true}),cm2A=x=>({k:'n',v:F(x),suf:uS('cm2'),pos:true}),monA=x=>({k:'n',v:F(x),...MON(),pos:true});
+
+/* generators: track, type, need(S), make(S, free), weight */
+const G=[];
+const reg=(tr,type,need,make,w=1)=>G.push({tr,type,need,make,w});
+const top=t=>S=>S.ops.has(t),hasN=t=>S=>S.nums.has(t);
+
+/* ---- track a ---- */
+reg('a','תרגילים',S=>opsOf(S).length>0,S=>{
+  const D=S.D,lim=10**D-1,ops=opsOf(S),n=+pick([...S.counts]),par=S.ops.has('סוגריים')&&n>=3;
+  const c={int:true,pos:true,neg:false,dl:lim,max:1e6,md:1,leaf:()=>{const k=rdD(D);return{v:F(k),h:''+k}},mk:d=>({v:F(d),h:''+d})};
+  for(let i=0;i<400;i++){const tp=par&&i<300,t=tp?rtree(n,ops):flat(n,ops);
+    try{const v=assign(t,c),s=disp(t);if(tp&&!s.p)continue;return{m:s.h+' = '+Q,A:{k:'n',v,pos:true,wrong:ltr(t)}}}catch(e){if(e!==0)throw e}}
+  throw 0},2);
+reg('a','תרגילים',top('אחוזים'),S=>{const p=pick([10,20,25,50,75,5,15,30,40,60,80]),st=100/gcd(p,100),topV=Math.max(200,10**S.D-1),b=st*R(1,Math.max(1,Math.floor(topV/st)));
+  return{t:T('pctOf',{p:m(p+'%'),pn:p,b:m(b)}),A:{k:'n',v:F(b*p/100),pos:true}}});
+const WA=[
+  {ops:['חיבור'],n:2,mk:D=>{const w=who(),a=rdD(D),b=rdD(D);return{t:T('waAdd',{w,a,b}),v:a+b}}},
+  {ops:['חיסור'],n:2,mk:D=>{const a=Math.max(rdD(D),3),b=R(1,a-1);return{t:T('waSub',{a,b}),v:a-b}}},
+  {ops:['כפל'],n:2,mk:D=>{const a=R(2,Math.min(10**D-1,12)),b=rdD(D);return{t:T('waMul',{a,b}),v:a*b}}},
+  {ops:['חילוק'],n:2,mk:D=>{const b=R(2,Math.min(10**D-1,12)),q=R(2,Math.max(2,Math.min(10**D-1,40)));return{t:T('waDiv',{n:b*q,b}),v:q}}},
+  {ops:['חיבור','חיסור'],n:3,mk:D=>{const a=Math.max(rdD(D),5),b=R(1,a-1),c=rdD(D);return{t:T('waAddSub',{a,b,c}),v:a-b+c}}},
+  {ops:['חיסור','כפל'],n:3,mk:D=>{const w=who(),a=R(2,9),b=R(2,20),c=[20,50,100,200].find(x=>x>=a*b);return{t:T('waSubMul',{w,a,b,c}),v:c-a*b,mon:1}}},
+  {ops:['חיבור','כפל'],n:3,mk:D=>{const a=R(2,12),b=R(2,9),c=R(1,9);return{t:T('waAddMul',{a,b,c}),v:a*b+c}}},
+  {ops:['חיסור','חילוק'],n:3,mk:D=>{const w=who(),c=R(2,6),q=R(2,Math.max(2,Math.min(10**D-1,50))),b=R(1,Math.max(1,Math.min(10**D-1,50)));return{t:T('waSubDiv',{w,n:c*q+b,b,c}),v:q,mon:1}}},
+  {ops:['אחוזים'],n:2,mk:D=>{const i=R(0,3),p=pick([10,20,25,50]),st=100/gcd(p,100),a=st*R(2,Math.max(2,Math.floor(Math.max(10**D-1,99)/st))),ds=a*p/100;
+    return coin()?{t:T('waPct1',{i,a,p}),v:ds,mon:1}:{t:T('waPct2',{i,a,p}),v:a-ds,mon:1}}},
+  {ops:['אחוזים'],n:2,mk:D=>{const p=pick([10,20,25,50,75]),st=100/gcd(p,100),n=st*R(1,Math.max(1,Math.floor(Math.min(Math.max(10**D-1,40),400)/st)));return{t:T('waPct3',{n,p}),v:n*p/100}}}];
+reg('a','בעיות',S=>WA.some(w=>w.ops.every(o=>S.ops.has(o))),S=>{let ws=WA.filter(w=>w.ops.every(o=>S.ops.has(o)));const c=ws.filter(w=>S.counts.has(''+w.n));if(c.length)ws=c;const r=pick(ws).mk(S.D);return{t:r.t,A:r.mon?monA(r.v):{k:'n',v:F(r.v),pos:true}}},1.5);
+reg('a','גאומטריה',()=>true,S=>{const L=S.D===1?9:20,v=R(0,5);
+  if(v===0){const a=R(2,L),b=R(2,L);return coin()?{t:T('rectP'),fig:figRect(a,b,''+a,''+b),A:cmA(2*(a+b))}:{t:T('rectA'),fig:figRect(a,b,''+a,''+b),A:cm2A(a*b)}}
+  if(v===1){const s=R(2,L);return coin()?{t:T('sqP'),fig:figRect(1,1,''+s,''+s),A:cmA(4*s)}:{t:T('sqA'),fig:figRect(1,1,''+s,''+s),A:cm2A(s*s)}}
+  if(v===2){const a=R(2,L),b=2*R(1,Math.floor(L/2));return{t:T('rtA'),fig:figPoly([[0,0],[b,0],[0,a]],[''+b,null,''+a],{right:0}),A:cm2A(a*b/2)}}
+  if(v===3){const a=R(3,L),b=R(3,L),c=R(Math.abs(a-b)+1,a+b-1);return{t:T('triP'),fig:figTri3(a,b,c),A:cmA(a+b+c)}}
+  const a=R(2,L),b=R(2,L);return{t:T('rectSide',{P:2*(a+b)}),fig:figRect(a,b,''+a,'?'),A:cmA(b)}});
+
+/* ---- track b ---- */
+reg('b','תרגילים',S=>opsOf(S).length>0||S.ops.has('חזקות'),S=>{
+  const ops=opsOf(S),n=ops.length?+pick([...S.counts]):1,par=S.ops.has('סוגריים')&&n>=3,nums=S.nums.size?S.nums:new Set(['שלמים']),neg=nums.has('שליליים');
+  const f0=nums.has('שברים'),d0=nums.has('עשרוניים'),style=f0&&d0?(coin()?'f':'d'):f0?'f':d0?'d':null;
+  const kinds=[];if(nums.has('שלמים')||(!style&&!nums.has('שורשים')))kinds.push('i');if(style)kinds.push(style);if(nums.has('שורשים'))kinds.push('r');if(S.ops.has('חזקות'))kinds.push('p');if(!kinds.length)kinds.push('i');
+  const special=kinds.filter(k=>k!=='i');
+  const lf=k=>{let v,h;
+    if(k==='f'){const d=R(2,9);let a;do{a=R(1,d+4)}while(a%d===0);v=F(a,d);h=fr(v.n,v.d)}
+    else if(k==='d'){let a;do{a=R(1,99)}while(a%10===0);v=F(a,10);h=''+a/10}
+    else if(k==='r'){const b=R(2,12);v=F(b);h=rt(b*b)}
+    else if(k==='p'){const t=R(0,2),b=t===0?R(2,9):t===1?R(2,5):2,e=t===0?2:t===1?3:R(4,6);v=F(b**e);h=b+sup(e)}
+    else{const b=R(1,12);v=F(b);h=''+b}
+    const ng=neg&&(k==='i'||k==='f'||k==='d')&&coin(.4);if(ng){v=F(-v.n,v.d);h=MI+h}
+    return{v,h,neg:ng,k}};
+  const c={int:!style,pos:!neg,neg,dl:12,max:1000,md:style==='f'?60:style==='d'?1000:1,leaf:()=>lf(pick(kinds)),mk:d=>({v:F(d),h:sN(d),neg:d<0,k:'i'})};
+  for(let i=0;i<500;i++){const tp=par&&i<350,t=n===1?{}:tp?rtree(n,ops):flat(n,ops);
+    try{const v=assign(t,c),s=disp(t);if(tp&&!s.p)continue;if(special.length&&!leaves(t).some(l=>special.includes(l.k)))continue;if(style==='d'&&(places(v)<0||places(v)>3))continue;
+      return{m:s.h+' = '+Q,A:{k:'n',v,dec:style==='d',mix:!!style,wrong:ltr(t)}}}catch(e){if(e!==0)throw e}}
+  throw 0},2);
+reg('b','תרגילים',top('אחוזים'),()=>{const p=pick([5,10,12,15,20,25,30,40,60,75,80]),st=100/gcd(p,100),b=st*R(1,Math.max(1,Math.floor(600/st))),x=b*p/100,v=R(0,2);
+  if(v===0)return{t:T('pctOf',{p:m(p+'%'),pn:p,b:m(b)}),A:{k:'n',v:F(x),pos:true}};
+  if(v===1)return{t:T('pctWhat',{x:m(x),b:m(b)}),A:{k:'n',v:F(p),suf:'%',pos:true}};
+  return{t:T('pctWhole',{p:m(p+'%'),pn:p,x:m(x)}),A:{k:'n',v:F(b),pos:true}}});
+reg('b','תרגילים',top('יחס ופרופורציה'),()=>{
+  if(coin()){const x=R(2,12),a=R(2,12),k=R(2,6);if(x===a)throw 0;return{t:T('propSolve'),m:`${fr('x',a)} = ${fr(x*k,a*k)}`,A:{k:'n',v:F(x),pre:'x = '}}}
+  const p=R(1,5),q=R(1,5),k=R(2,15);if(p===q)throw 0;return{t:T('ratioSplit',{n:(p+q)*k,r:m(p+':'+q)}),A:{k:'n',v:F(Math.max(p,q)*k),pos:true}}});
+reg('b','משוואות',top('משוואה בנעלם אחד'),S=>{const neg=S.nums.has('שליליים'),par=S.ops.has('סוגריים');
+  if(S.nums.has('שברים')&&coin(.25)){const a=R(2,9);let c;do{c=R(1,30)}while(c%a===0);return{t:T('solve'),m:`${a}x = ${c}`,A:{k:'n',v:F(c,a),pre:'x = ',mix:true}}}
+  const x=neg?nz(-9,9):R(1,12),a=R(2,9),v=R(0,par?2:1);
+  if(v===0){const b=neg?nz(-20,20):R(1,20);return{t:T('solve'),m:`${poly([[a,1],[b,0]])} = ${sN(a*x+b)}`,A:{k:'n',v:F(x),pre:'x = ',pos:!neg}}}
+  if(v===1){const c=R(1,a-1),b=neg?R(-10,10):R(0,10),d=a*x+b-c*x;return{t:T('solve'),m:`${poly([[a,1],[b,0]])} = ${poly([[c,1],[d,0]])}`,A:{k:'n',v:F(x),pre:'x = ',pos:!neg}}}
+  const b=neg?nz(-9,9):R(1,9);return{t:T('solve'),m:`${a}(x ${b<0?MI:'+'} ${Math.abs(b)}) = ${sN(a*(x+b))}`,A:{k:'n',v:F(x),pre:'x = ',pos:!neg}}});
+reg('b','משוואות',top('שתי משוואות בשני נעלמים'),S=>{const neg=S.nums.has('שליליים'),x=neg?R(-6,9):R(1,9),y=neg?R(-6,9):R(1,9),c=()=>neg?nz(-5,5):R(1,5);let a1,b1,a2,b2;do{a1=c();b1=c();a2=c();b2=c()}while(a1*b2-a2*b1===0);
+  return{t:T('solveSys'),m:`<span class="sys">${lin2(a1,b1)} = ${sN(a1*x+b1*y)}<br>${lin2(a2,b2)} = ${sN(a2*x+b2*y)}</span>`,A:{k:'p',f:'xy',v:[F(x),F(y)]}}});
+reg('b','משוואות',top('משוואה ריבועית'),S=>{const neg=S.nums.has('שליליים');const r1=neg?R(-9,9):R(1,9);let r2;do{r2=neg?R(-9,9):R(1,9)}while(r2===r1);
+  return{t:T('solve'),m:`${poly([[1,2],[-(r1+r2),1],[r1*r2,0]])} = 0`,A:{k:'p',f:'roots',un:1,v:[F(r1),F(r2)]}}});
+reg('b','בעיות',top('אחוזים'),()=>{const p=pick([10,20,25,30,40,50]),st=100/gcd(p,100),v=R(0,3);
+  if(v===0){const i=R(0,3),a=st*R(2,Math.floor(2000/st));return{t:T('bPct0',{i,a,p}),A:monA(a*(100-p)/100)}}
+  if(v===1){const a=R(50,150)*100;return{t:T('bPct1',{a,p}),A:monA(a*(100+p)/100)}}
+  if(v===2){const n=st*R(1,Math.max(1,Math.floor(60/st)));return{t:T('bPct2',{n,p}),A:{k:'n',v:F(n*p/100),pos:true}}}
+  const a=st*R(1,Math.max(1,Math.floor(500/st)));return{t:T('bPct3',{a,b:a*(100+p)/100}),A:{k:'n',v:F(p),suf:'%',pos:true}}});
+reg('b','בעיות',top('יחס ופרופורציה'),()=>{const v=R(0,3);
+  if(v===0){const p=R(1,5),q=R(1,5),k=R(2,8);if(p===q)throw 0;return{t:T('bRat0',{r:m(p+':'+q),n:p*k}),A:{k:'n',v:F(q*k),pos:true}}}
+  if(v===1){const u=R(3,15),a=R(2,6),b=R(2,12);if(a===b)throw 0;return{t:T('bRat1',{a,c:a*u,b}),A:monA(b*u)}}
+  if(v===2){const x=R(2,6),a=R(2,6),k=R(2,4);return{t:T('bRat2',{a,x,n:a*k}),A:{k:'n',v:F(x*k),pos:true}}}
+  const s=pick([50000,100000,200000]),c=s===50000?2*R(1,15):R(2,30);return{t:T('bRat3',{s:m('1:'+s),c}),A:{k:'n',v:F(c*s/100000),suf:uS('km'),pos:true}}});
+reg('b','בעיות',top('משוואה בנעלם אחד'),()=>{const w=who(),v=R(0,2);
+  if(v===0){const x=R(2,20),a=R(2,6),b=R(1,20);return{t:T('bLin0',{w,a,b,r:a*x+b}),A:{k:'n',v:F(x),pos:true}}}
+  if(v===1){const y=R(5,15),k=R(3,5);return{t:T('bLin1',{k,s:y*(k+1)}),A:{k:'n',v:F(y),pos:true}}}
+  const x=R(5,30),d=R(2,10);return{t:T('bLin2',{w,n:3*x+3*d,d}),A:{k:'n',v:F(x),pos:true}}});
+reg('b','בעיות',top('שתי משוואות בשני נעלמים'),()=>{
+  if(coin()){const cw=R(2,15),hn=R(2,20);return{t:T('bSys0',{h:cw+hn,l:4*cw+2*hn}),A:{k:'n',v:F(cw),pos:true}}}
+  const ad=R(5,40),kd=R(5,40),pa=R(6,12)*5,pk=R(2,pa/5-1)*5;return{t:T('bSys1',{n:ad+kd,pa,pk,r:ad*pa+kd*pk}),A:{k:'n',v:F(ad),pos:true}}});
+reg('b','בעיות',top('משוואה ריבועית'),()=>{
+  if(coin()){const w=R(2,12),d=R(1,6);return{t:T('bQ0',{A:w*(w+d),d}),A:{k:'n',v:F(w),suf:uS('cm'),pos:true}}}
+  const n=R(3,20);return{t:T('bQ1',{P:n*(n+1)}),A:{k:'n',v:F(n),pos:true}}});
+reg('b','גאומטריה',top('פיתגורס'),()=>{const T3=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25]]),u=R(0,2),lab=T3.map((x,i)=>i===u?'?':''+x);
+  return{t:T('pyth'),fig:figPoly([[0,0],[T3[1],0],[0,T3[0]]],[lab[1],lab[2],lab[0]],{right:0}),A:{k:'n',v:F(T3[u]),pos:true}}});
+reg('b','גאומטריה',top('שטחים ונפחים'),()=>{const v=R(0,4);
+  if(v===0){const b=2*R(2,9),h=R(2,12),ax=R(1,b-1);return{t:T('triA'),fig:figPoly([[0,0],[b,0],[ax,h]],[''+b,null,null],{h:{x:ax,y:h,l:''+h}}),A:cm2A(b*h/2)}}
+  if(v===1){const a=R(2,8),b=a+2*R(1,4);let h=R(2,10);if((a+b)*h%2)h++;const o=(b-a)/2;return{t:T('trapA'),fig:figPoly([[0,0],[b,0],[o+a,h],[o,h]],[''+b,null,''+a,null],{h:{x:o,y:h,l:''+h}}),A:cm2A((a+b)*h/2)}}
+  if(v===2){const r=R(2,12);return{t:T('circA'),fig:figCircle(''+r),A:{k:'n',v:F(r*r),suf:'π',pos:true}}}
+  if(v===3){const a=R(2,10),b=R(2,10),c=R(2,10);return{t:T('boxV'),fig:figBox(''+a,''+b,''+c),A:{k:'n',v:F(a*b*c),suf:uS('cm3'),pos:true}}}
+  const r=R(2,6),h=R(2,10);return{t:T('cylV'),fig:figCyl(''+r,''+h),A:{k:'n',v:F(r*r*h),suf:'π',pos:true}}});
+
+/* ---- track c ---- */
+reg('c','תרגילים',top('פישוט ביטויים'),S=>{const n=+pick([...S.counts]),gN=Math.max(1,n-1);let A=0,B=0;const parts=[];
+  for(let i=0;i<gN;i++){const k=nz(-6,6),q=nz(-9,9);A+=k;B+=k*q;const inner=`(x ${q<0?MI:'+'} ${Math.abs(q)})`,kk=Math.abs(k)===1?'':Math.abs(k);parts.push(i?` ${k<0?MI:'+'} ${kk}${inner}`:`${k<0?MI:''}${kk}${inner}`)}
+  const lo=nz(-9,9),lx=coin();if(lx)A+=lo;else B+=lo;parts.push(` ${lo<0?MI:'+'} ${lx?(Math.abs(lo)===1?'':Math.abs(lo))+'x':Math.abs(lo)}`);
+  if(!A)throw 0;return{t:T('simplify'),m:parts.join(''),A:{k:'p',f:'lin',v:[F(A),F(B)]}}});
+reg('c','משוואות',top('משוואה ממעלה ראשונה'),()=>{const x=R(-10,10),v=R(0,2);
+  if(v===0){const a=nz(-9,9);let c;do{c=nz(-9,9)}while(c===a);const b=R(-15,15),d=a*x+b-c*x;return{t:T('solve'),m:`${poly([[a,1],[b,0]])} = ${poly([[c,1],[d,0]])}`,A:{k:'n',v:F(x),pre:'x = '}}}
+  if(v===1){const a=pick([2,3,4,5]),b=nz(-9,9),xx=a*R(-5,5);return{t:T('solve'),m:`${fr('x',a)} ${b<0?MI:'+'} ${Math.abs(b)} = ${sN(xx/a+b)}`,A:{k:'n',v:F(xx),pre:'x = '}}}
+  const a=nz(-6,6),b=nz(-9,9);return{t:T('solve'),m:`${kx(a)}(x ${b<0?'+':MI} ${Math.abs(b)}) = ${sN(a*(x-b))}`,A:{k:'n',v:F(x),pre:'x = '}}});
+reg('c','משוואות',top('משוואה ריבועית'),()=>{
+  if(coin(.25)){const r=R(2,12);return{t:T('solve'),m:`x${sup(2)} = ${r*r}`,A:{k:'p',f:'roots',un:1,v:[F(-r),F(r)]}}}
+  const a=pick([1,1,2,-1,3]),r1=R(-9,9);let r2;do{r2=R(-9,9)}while(r2===r1);
+  return{t:T('solve'),m:`${poly([[a,2],[-a*(r1+r2),1],[a*r1*r2,0]])} = 0`,A:{k:'p',f:'roots',un:1,v:[F(r1),F(r2)]}}});
+reg('c','תרגילים',top('חוקי חזקות'),S=>{const v=R(0,3),a=R(2,9),b=R(2,9);
+  if(v===0)return{t:T('exp'),m:`x${sup(a)} · x${sup(b)} = x${sup(Q)}`,A:{k:'n',v:F(a+b)}};
+  if(v===1)return{t:T('exp'),m:`(x${sup(a)})${sup(b)} = x${sup(Q)}`,A:{k:'n',v:F(a*b)}};
+  if(v===2)return{t:T('exp'),m:`x${sup(a)} ÷ x${sup(b)} = x${sup(Q)}`,A:{k:'n',v:F(a-b)}};
+  const n=Math.min(+pick([...S.counts]),4),base=pick([2,3]),e0=R(1,5);let e=e0,h=`${base}${sup(e0)}`;
+  for(let i=1;i<n;i++){const k=R(1,4);if(coin()&&e-k>=0){e-=k;h+=` ÷ ${base}${sup(k)}`}else{e+=k;h+=` · ${base}${sup(k)}`}}
+  if(e>(base===2?10:6))throw 0;return{t:T('calc'),m:h+' = '+Q,A:{k:'n',v:F(base**e)}}});
+reg('c','משוואות',top('אי-שוויונות'),(S,free)=>{const a=nz(-6,6),k=R(-8,8),b=R(-12,12),strict=coin(.6),op=coin()?'>':'<';
+  const sym=o=>strict?o:(o==='>'?'≥':'≤'),flip=o=>o==='>'?'<':'>',res=a>0?op:flip(op),qm=`${poly([[a,1],[b,0]])} ${sym(op)} ${sN(a*k+b)}`;
+  if(free){const big=res==='<';return{t:T('ineqInt',{big}),m:qm,A:{k:'n',v:F(strict?(big?k-1:k+1):k)}}}
+  const f=(o,v)=>`x ${sym(o)} ${sN(v)}`,right=f(res,k);
+  return{t:T('ineqSolve'),m:qm,A:{k:'s',v:right,wrong:[f(flip(res),k),f(res,-k),f(flip(res),-k),f(res,k+1),f(res,k-1),f(flip(res),k+1)].filter((x,i,arr)=>x!==right&&arr.indexOf(x)===i)}}});
+reg('c','תרגילים',top('פונקציה קווית'),()=>{const v=R(0,3),a=nz(-5,5),b=R(-9,9);
+  if(v===0){const k=R(-5,5);return{t:T('given',{f:m('f(x) = '+poly([[a,1],[b,0]]))}),m:`f(${sN(k)}) = ${Q}`,A:{k:'n',v:F(a*k+b)}}}
+  if(v===1){const x1=R(-5,3),x2=x1+R(1,4),y1=R(-6,6),y2=y1+a*(x2-x1);return{t:T('slope2',{A:m(`(${sN(x1)}, ${sN(y1)})`),B:m(`(${sN(x2)}, ${sN(y2)})`)}),A:{k:'n',v:F(a),pre:'m = '}}}
+  if(v===2){const r=R(-6,6);return{t:T('xint'),m:`y = ${poly([[a,1],[-a*r,0]])}`,A:{k:'n',v:F(r),pre:'x = '}}}
+  return{t:T('yint'),m:`y = ${poly([[a,1],[b,0]])}`,A:{k:'n',v:F(b),pre:'y = '}}});
+reg('c','תרגילים',top('פונקציה ריבועית'),()=>{const a=pick([1,-1,2]),h=R(-5,5),k=R(-9,9),b=-2*a*h,c=a*h*h+k,f=`f(x) = ${poly([[a,2],[b,1],[c,0]])}`,v=R(0,2);
+  if(v===0)return{t:T('vertexX'),m:f,A:{k:'n',v:F(h),pre:'x = '}};
+  if(v===1)return{t:T('extVal',{min:a>0}),m:f,A:{k:'n',v:F(k)}};
+  const t=R(-4,4);return{t:T('given',{f:m(f)}),m:`f(${sN(t)}) = ${Q}`,A:{k:'n',v:F(a*t*t+b*t+c)}}});
+const TV=[['sin',30,F(1,2)],['cos',60,F(1,2)],['sin',90,F(1)],['cos',0,F(1)],['tan',45,F(1)],['sin',0,F(0)],['cos',90,F(0)],['sin',150,F(1,2)],['cos',120,F(-1,2)],['cos',180,F(-1)],['sin',270,F(-1)],['tan',135,F(-1)]];
+reg('c','תרגילים',top('טריגונומטריה'),S=>{
+  if(coin(.3)){const[a,b,c]=pick(TRI);return{t:T('sinCos',{s:m(`sin α = ${fr(a,c)}`),c:m('cos α')}),A:{k:'n',v:F(b,c),mix:true}}}
+  const n=Math.min(+pick([...S.counts]),3);let s=F(0),h='';
+  for(let i=0;i<n;i++){const[fn,ang,val]=pick(TV),k=nz(-3,3),kk=Math.abs(k)===1?'':Math.abs(k)+'·';s=add(s,mul(F(k),val));h+=(i?(k<0?` ${MI} `:' + '):(k<0?MI:''))+`${kk}${fn} ${ang}°`}
+  return{t:T('calc'),m:h+' = '+Q,A:{k:'n',v:s,mix:true}}});
+reg('c','גאומטריה',top('טריגונומטריה'),()=>{const v=R(0,2);
+  if(v===0){const c=2*R(2,10);return{t:T('marked'),fig:figPoly([[0,0],[1.732,0],[0,1]],[null,''+c,'?'],{right:0,ang:{v:1,l:'30°'}}),A:{k:'n',v:F(c/2),pos:true}}}
+  if(v===1){const c=2*R(2,10);return{t:T('marked'),fig:figPoly([[0,0],[1,0],[0,1.732]],['?',''+c,null],{right:0,ang:{v:1,l:'60°'}}),A:{k:'n',v:F(c/2),pos:true}}}
+  const[a,b,c]=pick(TRI),fn=pick(['sin','cos','tan']),val=fn==='sin'?F(a,c):fn==='cos'?F(b,c):F(a,b);
+  return{t:T('whatIs',{x:m(fn+' α')}),fig:figPoly([[0,0],[b,0],[0,a]],[''+b,''+c,''+a],{right:0,ang:{v:1,l:'α'}}),A:{k:'n',v:val,mix:true}}});
+const DIE=[F(1,2),F(1,2),F(1,3),F(1,3),F(1,2),F(1,3),F(1,6)];
+reg('c','בעיות',top('הסתברות'),()=>{const v=R(0,4);
+  if(v===0){const i=R(0,DIE.length-1);return{t:T('die',{i}),A:{k:'n',v:DIE[i],mix:true}}}
+  if(v===1){const s=R(2,12);return{t:T('dice2',{s}),A:{k:'n',v:F(6-Math.abs(7-s),36),mix:true}}}
+  if(v===2){const n=pick([2,3,4]),k=R(1,n);let C=1;for(let i=1;i<=k;i++)C=C*(n-i+1)/i;return{t:T('coins',{n,k}),A:{k:'n',v:F(C,2**n),mix:true}}}
+  const r=R(2,9),b=R(2,9);
+  if(v===3)return{t:T('bag1',{r,b}),A:{k:'n',v:F(r,r+b),mix:true}};
+  return{t:T('bag2',{r,b}),A:{k:'n',v:F(r*(r-1),(r+b)*(r+b-1)),mix:true}}});
+reg('c','תרגילים',top('נגזרות'),S=>{const n=Math.min(+pick([...S.counts]),5),ps=shuffle([4,3,2,1,0]).slice(0,n).sort((a,b)=>b-a);if(!ps.some(p=>p>0))throw 0;
+  const ts=ps.map(p=>[nz(-6,6),p]),k=R(-3,3),d=ts.reduce((s,[c,p])=>s+(p?c*p*k**(p-1):0),0);
+  return{t:T('given',{f:m('f(x) = '+poly(ts))}),m:`f′(${sN(k)}) = ${Q}`,A:{k:'n',v:F(d)}}});
+reg('c','תרגילים',top('סדרות'),()=>{const v=R(0,2);
+  if(v===0){const a=R(-10,20),d=nz(-5,9),n=R(5,20);return{t:T('arith',{a1:m(`a<sub>1</sub> = ${sN(a)}`),d:m(`d = ${sN(d)}`),an:m(`a<sub>${n}</sub>`)}),A:{k:'n',v:F(a+(n-1)*d)}}}
+  if(v===1){const a=R(1,5),q=pick([2,3,-2]),n=R(3,7);return{t:T('geom',{a1:m(`a<sub>1</sub> = ${a}`),q:m(`q = ${sN(q)}`),an:m(`a<sub>${n}</sub>`)}),A:{k:'n',v:F(a*q**(n-1))}}}
+  const a=R(1,15),d=R(1,6),n=R(5,15);return{t:T('arSum',{a1:m(`a<sub>1</sub> = ${a}`),d:m(`d = ${d}`),n}),A:{k:'n',v:F(n*(2*a+(n-1)*d)/2)}}});
+reg('c','בעיות',top('סדרות'),()=>{const w=who();
+  if(coin()){const a=R(8,20),d=R(1,4),n=R(8,25);return{t:T('rows',{a,d,n}),A:{k:'n',v:F(a+(n-1)*d),pos:true}}}
+  const a=R(2,10)*10,d=R(1,5)*10,n=R(4,12);return{t:T('save',{w,a,d,n}),A:monA(n*(2*a+(n-1)*d)/2)}});
+reg('c','בעיות',top('גדילה ודעיכה'),()=>{const v=R(0,3);
+  if(v===0){const a=R(1,9)*10,t=R(2,6);return{t:T('bact',{a,t}),A:{k:'n',v:F(a*2**t),pos:true}}}
+  if(v===1){const V=R(2,15)*10000;return{t:T('car',{V}),A:monA(V*81/100)}}
+  if(v===2){const k=R(2,4),h=R(2,30),mm=2**k*R(1,20);return{t:T('half',{h,mm,t:h*k}),A:{k:'n',v:F(mm/2**k),suf:uS('g'),pos:true}}}
+  const P=R(1,50)*1000,r=pick([10,20]);return{t:T('interest',{P,r}),A:monA(P*(100+r)**2/10000)}});
+const PT=(x,y)=>m(`(${sN(x)}, ${sN(y)})`);
+reg('c','תרגילים',top('גאומטריה אנליטית'),()=>{const[a,b,c]=pick(TRI.slice(0,4)),v=R(0,2),x1=R(-5,5),y1=R(-5,5);
+  if(v===0){const x2=x1+(coin()?a:-a),y2=y1+(coin()?b:-b);return{t:T('dist',{A:PT(x1,y1),B:PT(x2,y2)}),A:{k:'n',v:F(c),pos:true}}}
+  if(v===1){const X=x1+2*R(-4,4),Y=y1+2*R(-4,4);if(X===x1&&Y===y1)throw 0;return{t:T('mid',{A:PT(x1,y1),B:PT(X,Y)}),A:{k:'p',f:'pt',v:[F((x1+X)/2),F((y1+Y)/2)]}}}
+  const dx=nz(-5,5),dy=R(-6,6);return{t:T('slope',{A:PT(x1,y1),B:PT(x1+dx,y1+dy)}),A:{k:'n',v:F(dy,dx),mix:true}}});
+reg('c','גאומטריה',top('גאומטריה אנליטית'),()=>{
+  if(coin()){const[a,b,c]=pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10]]),x=R(-6,6-a),y=R(-6,6-b);return{t:T('distAB'),fig:figPlane([{x,y,l:'A'},{x:x+a,y:y+b,l:'B'}],{seg:1}),A:{k:'n',v:F(c),pos:true}}}
+  const x=R(-6,2),y=R(-6,2),X=x+2*R(1,2),Y=y+2*R(0,2);return{t:T('midAB'),fig:figPlane([{x,y,l:'A'},{x:X,y:Y,l:'B'}],{seg:1}),A:{k:'p',f:'pt',v:[F((x+X)/2),F((y+Y)/2)]}}});
+reg('c','תרגילים',top('אינטגרלים'),S=>{const n=Math.min(+pick([...S.counts]),4),ps=shuffle([3,2,1,0]).slice(0,n).sort((a,b)=>b-a),ts=ps.map(p=>[nz(-3,3)*(p+1),p]),a=R(-2,1),b=a+R(1,3);
+  const Fv=x=>ts.reduce((s,[c,p])=>s+c/(p+1)*x**(p+1),0);
+  return{t:T('calc'),m:`${intg(a,b)}(${poly(ts)}) dx = ${Q}`,A:{k:'n',v:F(Math.round(Fv(b)-Fv(a)))}}});
+reg('c','בעיות',top('אינטגרלים'),()=>{const k=pick([1,2,3]),b=k===3?R(1,4):3*R(1,2);
+  return{t:T('area',{f:m(`f(x) = ${k===1?'':k}x${sup(2)}`),a:m('x = 0'),b:m(`x = ${b}`)}),A:{k:'n',v:F(k*b**3/3),pos:true}}});
+reg('c','תרגילים',top('חקירת פונקציות'),()=>{const p=R(-4,3),q=p+R(1,4),c=R(-5,5),mn=coin();
+  return{t:T('extX',{min:mn}),m:`f(x) = ${poly([[2,3],[-3*(p+q),2],[6*p*q,1],[c,0]])}`,A:{k:'n',v:F(mn?q:p),pre:'x = '}}});
+reg('c','בעיות',top('חקירת פונקציות'),()=>{const v=R(0,2);
+  if(v===0){const s=2*R(4,20);return{t:T('maxProd',{s}),A:{k:'n',v:F((s/2)**2),pos:true}}}
+  const P=4*R(3,25);if(v===1)return{t:T('fence',{P}),A:{k:'n',v:F((P/4)**2),suf:uS('m2'),pos:true}};
+  return{t:T('fenceWall',{P}),A:{k:'n',v:F(P*P/8),suf:uS('m2'),pos:true}}});
+reg('c','תרגילים',top('וקטורים'),()=>{const a=nz(-6,6),b=R(-6,6),c=R(-6,6),d=nz(-6,6),u=m(`u = (${sN(a)}, ${sN(b)})`),w=m(`v = (${sN(c)}, ${sN(d)})`),v=R(0,3),t=T('vecs',{u,v:w});
+  if(v===0)return{t,m:`u + v = ${Q}`,A:{k:'p',f:'vec',v:[F(a+c),F(b+d)]}};
+  if(v===1){const k=nz(-3,3);return{t,m:`${kx(k)}u ${MI} v = ${Q}`,A:{k:'p',f:'vec',v:[F(k*a-c),F(k*b-d)]}}}
+  if(v===2)return{t,m:`u · v = ${Q}`,A:{k:'n',v:F(a*c+b*d)}};
+  const[x,y,z]=pick(TRI.slice(0,4));return{t:T('vec1',{u:m(`u = (${sN(coin()?x:-x)}, ${sN(coin()?y:-y)})`)}),m:`|u| = ${Q}`,A:{k:'n',v:F(z),pos:true}}});
+reg('c','גאומטריה',top('וקטורים'),()=>{
+  if(coin()){const[x,y,z]=pick([[3,4,5],[4,3,5]]);return{t:T('vecLen'),fig:figPlane([],{vec:[coin()?x:-x,coin()?y:-y]}),A:{k:'n',v:F(z),pos:true}}}
+  const X=nz(-5,5),Y=nz(-5,5);return{t:T('vecComp'),fig:figPlane([],{vec:[X,Y]}),A:{k:'p',f:'vec',v:[F(X),F(Y)]}}});
+reg('c','תרגילים',hasN('שורשים'),()=>{const k=R(2,6),q=pick([2,3,5,6,7]),v=R(0,3);
+  if(v===0)return{t:T('calc'),m:`${rt(k*k*q)} · ${rt(q)} = ${Q}`,A:{k:'n',v:F(k*q)}};
+  if(v===1)return{t:T('calc'),m:`${rt(k*k*q)} ÷ ${rt(q)} = ${Q}`,A:{k:'n',v:F(k)}};
+  if(v===2){const a=R(2,30);return{t:T('calc'),m:`(${rt(a)})${sup(2)} = ${Q}`,A:{k:'n',v:F(a)}}}
+  return{t:T('missing'),m:`${rt(k*k*q)} = ${Q}${rt(q)}`,A:{k:'n',v:F(k)}}},.5);
+reg('c','תרגילים',hasN('חזקות שליליות ושבריות'),()=>{const v=R(0,3);
+  if(v===0){const b=pick([2,3,4,5,10]),e=R(1,3);return{t:T('calc'),m:`${b}${sup(MI+e)} = ${Q}`,A:{k:'n',v:F(1,b**e),mix:true}}}
+  if(v===1){const p=R(1,4),q=R(p+1,6),e=R(1,2);if(gcd(p,q)>1)throw 0;return{t:T('calc'),m:`(${fr(p,q)})${sup(MI+e)} = ${Q}`,A:{k:'n',v:F(q**e,p**e),mix:true}}}
+  const r=R(2,4),q=pick([2,3]),p=R(1,q===2?3:2);if(p%q===0)throw 0;const ng=v===3;
+  return{t:T('calc'),m:`${r**q}${sup((ng?MI:'')+p+'/'+q)} = ${Q}`,A:{k:'n',v:ng?F(1,r**p):F(r**p),mix:true}}},.5);
+reg('c','תרגילים',hasN('לוגריתמים'),()=>{const b=pick([2,3,5,10]),L=x=>b===10?`log ${x}`:`log<sub>${b}</sub> ${x}`,mx=b===2?6:4,v=R(0,4);
+  if(v===0){const k=R(1,mx);return{t:T('calc'),m:`${L(b**k)} = ${Q}`,A:{k:'n',v:F(k)}}}
+  if(v===1){const k=R(1,3);return{t:T('calc'),m:`${L(fr(1,b**k))} = ${Q}`,A:{k:'n',v:F(-k)}}}
+  if(v===2){const i=R(1,2),j=R(1,2);return{t:T('calc'),m:`${L(b**i)} + ${L(b**j)} = ${Q}`,A:{k:'n',v:F(i+j)}}}
+  if(v===3){const i=R(1,3),t=pick([3,7].filter(x=>x!==b));return{t:T('calc'),m:`${L(t*b**i)} ${MI} ${L(t)} = ${Q}`,A:{k:'n',v:F(i)}}}
+  const k=R(2,mx);return{t:T('solve'),m:`${b}${sup('x')} = ${b**k}`,A:{k:'n',v:F(k),pre:'x = '}}},.5);
+reg('c','תרגילים',hasN('מרוכבים'),()=>{const a=R(-6,6),b=nz(-6,6),c=R(-6,6),d=nz(-6,6),v=R(0,3);
+  if(v===0)return{t:T('calc'),m:`(${cx(a,b)}) + (${cx(c,d)}) = ${Q}`,A:{k:'p',f:'cx',v:[F(a+c),F(b+d)]}};
+  if(v===1)return{t:T('calc'),m:`(${cx(a,b)})(${cx(c,d)}) = ${Q}`,A:{k:'p',f:'cx',v:[F(a*c-b*d),F(a*d+b*c)]}};
+  if(v===2){const[x,y,z]=pick(TRI.slice(0,4));return{t:T('calc'),m:`|${cx(coin()?x:-x,coin()?y:-y)}| = ${Q}`,A:{k:'n',v:F(z),pos:true}}}
+  const n=R(2,25),r=[[1,0],[0,1],[-1,0],[0,-1]][n%4];return{t:T('calc'),m:`i${sup(n)} = ${Q}`,A:{k:'p',f:'cx',v:[F(r[0]),F(r[1])]}}},.5);
+
+/* ---- settings model ---- */
+const TY_A=['תרגילים','בעיות','גאומטריה'],TY_BC=['תרגילים','משוואות','בעיות','גאומטריה'];
+const DIG=['חד-ספרתי','עד דו-ספרתי','עד תלת-ספרתי','ללא הגבלה'],DIGN={'חד-ספרתי':1,'עד דו-ספרתי':2,'עד תלת-ספרתי':3,'ללא הגבלה':4};
+const CNT=['2','3','4','5','6'],B4=['חיבור','חיסור','כפל','חילוק'];
+const OPS_A=[...B4,'סוגריים','אחוזים'];
+const NUM_B=['שלמים','שליליים','שברים','עשרוניים','שורשים'];
+const OPS_B=[...B4,'חזקות','סוגריים','משוואה בנעלם אחד','אחוזים','יחס ופרופורציה','שתי משוואות בשני נעלמים','משוואה ריבועית','פיתגורס','שטחים ונפחים'];
+const NUM_C=['שורשים','חזקות שליליות ושבריות','לוגריתמים','מרוכבים'];
+const OPS_C=['פישוט ביטויים','משוואה ממעלה ראשונה','משוואה ריבועית','חוקי חזקות','אי-שוויונות','פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות','נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית','אינטגרלים','חקירת פונקציות','וקטורים'];
+const ANS=['בחירה מתוך 3','בחירה מתוך 5','חופשי'],RND=['10','20','30'];
+const GR={
+  a:[['types','סוג',TY_A,1,1],['digits','ספרות',DIG],['counts','כמות מספרים',CNT,1,1],['ops','פעולות',OPS_A,1],['answer','אופן מענה',ANS],['round','תרגילים בסבב',RND]],
+  b:[['types','סוג',TY_BC,1,1],['nums','סוגי מספרים',NUM_B,1],['counts','כמות איברים',CNT,1,1],['ops','פעולות ונושאים',OPS_B,1],['answer','אופן מענה',ANS],['round','תרגילים בסבב',RND]],
+  c:[['types','סוג',TY_BC,1,1],['nums','סוגי מספרים (בנוסף לממשיים)',NUM_C,1],['counts','כמות איברים',CNT,1,1],['ops','פעולות ונושאים',OPS_C,1],['answer','אופן מענה',ANS],['round','תרגילים בסבב',RND]]};
+const PRE={
+  a:[{types:['תרגילים'],digits:DIG[0],counts:['2'],ops:['חיבור','חיסור'],answer:ANS[0]},
+     {types:['תרגילים'],digits:DIG[1],counts:['2','3','4'],ops:B4,answer:ANS[1]},
+     {types:['תרגילים'],digits:DIG[2],counts:['2','3','4','5'],ops:[...B4,'סוגריים'],answer:ANS[1]},
+     {types:['תרגילים','בעיות'],digits:DIG[3],counts:CNT,ops:OPS_A,answer:ANS[1]},
+     {types:TY_A,digits:DIG[3],counts:CNT,ops:OPS_A,answer:ANS[1]}],
+  b:[{types:['תרגילים'],nums:['שלמים','שליליים'],counts:['2'],ops:['חיבור','חיסור'],answer:ANS[0]},
+     {types:['תרגילים'],nums:['שלמים','שברים'],counts:['2','3','4'],ops:[...B4,'חזקות'],answer:ANS[1]},
+     {types:['תרגילים','משוואות'],nums:['שלמים','שברים','עשרוניים'],counts:['2','3','4','5'],ops:[...B4,'חזקות','סוגריים','משוואה בנעלם אחד'],answer:ANS[1]},
+     {types:['תרגילים','משוואות','בעיות'],nums:['שלמים','שליליים','שברים','עשרוניים'],counts:CNT,ops:OPS_B.slice(0,10),answer:ANS[1]},
+     {types:TY_BC,nums:NUM_B,counts:CNT,ops:OPS_B,answer:ANS[1]}],
+  c:[{types:['תרגילים','משוואות'],nums:[],counts:['2','3'],ops:['פישוט ביטויים','משוואה ממעלה ראשונה'],answer:ANS[0]},
+     {types:['תרגילים','משוואות'],nums:['שורשים'],counts:['2','3','4'],ops:['משוואה ריבועית','חוקי חזקות','אי-שוויונות'],answer:ANS[1]},
+     {types:['תרגילים','בעיות'],nums:['שורשים','חזקות שליליות ושבריות'],counts:['2','3','4','5'],ops:['פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות'],answer:ANS[1]},
+     {types:['תרגילים','בעיות'],nums:['שורשים','חזקות שליליות ושבריות','לוגריתמים'],counts:CNT,ops:['נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית'],answer:ANS[1]},
+     {types:TY_BC.filter(x=>x!=='משוואות'),nums:NUM_C,counts:CNT,ops:['אינטגרלים','חקירת פונקציות','וקטורים'],answer:ANS[1]}]};
+const preset=(t,l,round)=>{const p=JSON.parse(JSON.stringify(PRE[t][l]));p.round=round||'10';return p};
+const norm=(t,sel)=>JSON.stringify(GR[t].map(([id,,o,multi])=>multi?o.filter(x=>sel[id].includes(x)):sel[id]));
+const sets=s=>({t:s.t,types:new Set(s.sel.types),counts:new Set(s.sel.counts),ops:new Set(s.sel.ops),nums:new Set(s.sel.nums||[]),D:DIGN[s.sel.digits]||1,k:s.sel.answer===ANS[0]?3:s.sel.answer===ANS[1]?5:0});
+const elig=s=>{const S=sets(s);return G.filter(x=>x.tr===s.t&&S.types.has(x.type)&&x.need(S))};
+const valid=s=>!!(s&&PRE[s.t]&&PRE[s.t][s.l]&&s.sel&&GR[s.t].every(([id,,o,multi])=>multi?Array.isArray(s.sel[id])&&s.sel[id].every(x=>o.includes(x)):o.includes(s.sel[id])));
+const KEY='mathPractice.v1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+let st=null,rd=null,tmr=0;
+const clr=()=>{clearTimeout(tmr);tmr=0};
+const cfgKey=()=>st.t+norm(st.t,st.sel);
+
+/* ---- screens ---- */
+const goto=id=>{clr();['set','play','sum'].forEach(x=>{$(x).hidden=x!==id});window.scrollTo(0,0);if(id==='set')rSet()};
+const rSet=()=>{const L=LD();
+  $('trk').innerHTML=['a','b','c'].map(t=>`<button type="button" class="tb" data-t="${t}" aria-pressed="${st.t===t}" aria-label="${L.ui.trkA(L.tn[t])}"><b>${L.tn[t]}</b></button>`).join('');
+  $('lvl').innerHTML=L.lv.map((n,i)=>`<button type="button" class="lv" data-l="${i}" aria-pressed="${st.l===i}" aria-label="${n}"><span class="bars" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j<=i?'f':''}" style="height:${6+j*2.5}px"></i>`).join('')}</span><span>${n}</span></button>`).join('');
+  $('groups').innerHTML=GR[st.t].map(([id,lab,opts,multi])=>`<div class="grp"><h3>${O(lab)}</h3><div class="chips">${opts.map(o=>{const on=multi?st.sel[id].includes(o):st.sel[id]===o;return`<button type="button" class="chip" data-g="${id}" data-o="${o}" aria-pressed="${on}">${O(o)}</button>`}).join('')}</div></div>`).join('');
+  const ok=elig(st).length>0;$('go').disabled=!ok;$('warn').hidden=ok;
+  $('resume').hidden=!(rd&&!rd.over&&rd.cfg===cfgKey());
+};
+$('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let fsel=null;
+  if(b.id==='lgb'){$('lgm').hidden?openLg():closeLg(false);return}
+  if(b.dataset.lang){setLang(b.dataset.lang);return}
+  if(b.dataset.t){st.t=b.dataset.t;st.sel=preset(st.t,st.l,st.sel.round);fsel=`[data-t="${st.t}"]`}
+  else if(b.dataset.l){st.l=+b.dataset.l;st.sel=preset(st.t,st.l,st.sel.round);fsel=`[data-l="${st.l}"]`}
+  else if(b.dataset.g){const id=b.dataset.g,o=b.dataset.o,gd=GR[st.t].find(x=>x[0]===id);
+    if(gd[3]){const a=st.sel[id],i=a.indexOf(o);if(i>=0){if(gd[4]&&a.length===1)return;a.splice(i,1)}else a.push(o)}else st.sel[id]=o;
+    fsel=`[data-g="${id}"][data-o="${o}"]`}
+  else if(b.id==='go'){start();return}
+  else if(b.id==='resume'){goto('play');if(rd.lg!==LG)nq();return}
+  else return;
+  save();const kb=b.matches(':focus-visible');rSet();if(kb&&fsel){const n=$('set').querySelector(fsel);if(n)n.focus()}});
+
+const start=()=>{rd={cfg:cfgKey(),S:sets(st),gens:elig(st),i:0,ok:0,n:+st.sel.round,over:false,last:''};if(!rd.gens.length)return;goto('play');nq()};
+const genQ=()=>{const{gens,S}=rd,tot=gens.reduce((s,x)=>s+x.w,0);
+  for(let i=0;i<40;i++){let r=Math.random()*tot,gn=gens[gens.length-1];for(const x of gens){r-=x.w;if(r<=0){gn=x;break}}
+    try{const q=gn.make(S,!S.k),sig=(q.t||'')+(q.m||'')+(q.fig||'');if(sig===rd.last&&i<39)continue;rd.last=sig;return q}catch(e){if(e!==0)console.error(e)}}
+  return{m:'2 + 3 = '+Q,A:{k:'n',v:F(5)}}};
+const plain=h=>h.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
+const KD={bs:'⌫','-':MI},KL={bs:'kbs','-':'kmi','/':'ksl','.':'kdot'};
+const kpH=()=>`<div class="kp" dir="ltr">${['1','2','3','bs','4','5','6','/','7','8','9','-','.','0'].map(k=>`<button type="button" class="k" data-k="${k}"${KL[k]?` aria-label="${UI(KL[k])}"`:''}>${KD[k]||k}</button>`).join('')}<button type="button" class="k go" data-k="ok">${UI('check')}</button></div>`;
+const fld=i=>`<button type="button" class="fld" data-f="${i}" aria-label="${UI('ans')}"></button>`;
+const freeHTML=A=>{const s=t=>`<span>${t}</span>`;
+  if(A.k==='n')return(A.pre?s(A.pre.trim()):'')+fld(0)+(A.suf?s(A.suf.trim()):'');
+  switch(A.f){
+    case 'xy':return s('x =')+fld(0)+'<span class="gap"></span>'+s('y =')+fld(1);
+    case 'roots':return s('x<sub>1</sub> =')+fld(0)+'<span class="gap"></span>'+s('x<sub>2</sub> =')+fld(1);
+    case 'cx':return fld(0)+s('+')+fld(1)+s('i');
+    case 'lin':return fld(0)+s('x +')+fld(1);
+    default:return s('(')+fld(0)+s(',')+fld(1)+s(')');
+  }};
+const paintF=()=>{$('free').querySelectorAll('.fld').forEach((f,i)=>{f.textContent=(rd.buf[i]||'').replace('-',MI);f.classList.toggle('act',i===rd.act&&!rd.ans)})};
+const fit=()=>{const el=$('qm');if(!el.innerHTML)return;el.style.fontSize='';el.classList.remove('wrap');let s=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&s>18){s-=2;el.style.fontSize=s+'px'}if(el.scrollWidth>el.clientWidth+1)el.classList.add('wrap')};
+const head=()=>{$('pnum').innerHTML=UI('ex')(Math.min(rd.i+(rd.ans?0:1),rd.n),rd.n);$('pscore').innerHTML=UI('sc')(rd.ok);$('pfill').style.width=(rd.i/rd.n*100)+'%'};
+const nq=()=>{clr();if(rd.i>=rd.n){summary();return}
+  rd.lg=LG;const q=rd.q=genQ(),A=q.A;rd.ans=false;rd.buf=['',''];rd.act=0;head();
+  $('qt').innerHTML=q.t||'';$('qt').classList.toggle('big',!q.m&&!q.fig);$('qm').innerHTML=q.m||'';$('qf').innerHTML=q.fig||'';
+  $('fb').hidden=true;$('next').hidden=true;
+  const k=rd.S.k||(A.k==='s'?5:0);
+  if(k){const o=rd.opts=makeChoices(A,k),short=o.every(x=>plain(fmtA(A,x)).length<=9);
+    $('choices').className=k===5&&short?'two':'';
+    $('choices').innerHTML=o.map((x,i)=>`<button type="button" class="ch" data-i="${i}"><span class="m" dir="ltr">${fmtA(A,x)}</span></button>`).join('');$('free').innerHTML=''}
+  else{rd.opts=null;$('choices').innerHTML='';$('free').innerHTML=`<div class="frow" dir="ltr">${freeHTML(A)}</div>${kpH()}`;paintF()}
+  requestAnimationFrame(fit)};
+const done=good=>{rd.ans=true;if(good)rd.ok++;rd.i++;const A=rd.q.A,fb=$('fb');
+  fb.className='fb '+(good?'ok':'bad');fb.innerHTML=good?UI('ok'):`${UI('bad')} <span class="m" dir="ltr">${fmtA(A,A.v)}</span>`;fb.hidden=false;head();
+  const nx=$('next');nx.textContent=rd.i>=rd.n?UI('toSum'):UI('next');nx.classList.toggle('auto',good);nx.hidden=false;nx.focus({preventScroll:true});
+  if(good)tmr=setTimeout(()=>{tmr=0;nq()},2000)};
+const pickC=i=>{if(rd.ans)return;const A=rd.q.A,good=same(A,rd.opts[i],A.v),bs=[...$('choices').children];
+  bs.forEach((x,j)=>{x.disabled=true;if(same(A,rd.opts[j],A.v))x.classList.add('ok')});if(!good)bs[i].classList.add('bad');done(good)};
+const parseN=s=>{let r;if((r=s.match(/^(-?)(\d+)\/(\d+)$/))){if(+r[3]===0)return null;return F((r[1]?-1:1)*+r[2],+r[3])}
+  if((r=s.match(/^(-?)(\d*)\.?(\d*)$/))&&(r[2]||r[3])){const d=r[3]||'';return F((r[1]?-1:1)*+((r[2]||'0')+d),10**d.length)}return null};
+const submitF=()=>{const A=rd.q.A,n=A.k==='p'?2:1,vals=[];
+  for(let i=0;i<n;i++){const v=parseN(rd.buf[i]||'');if(!v){rd.act=i;paintF();const fb=$('fb');fb.className='fb';fb.textContent=n>1?UI('need2'):UI('need1');fb.hidden=false;return}vals.push(v)}
+  const good=same(A,n>1?vals:vals[0],A.v);
+  $('free').querySelectorAll('.fld').forEach(f=>{f.classList.remove('act');f.classList.add(good?'ok':'bad')});
+  const kp=$('free').querySelector('.kp');if(kp)kp.hidden=true;done(good)};
+const press=k=>{if(rd.ans)return;if(k==='ok'){submitF();return}let s=rd.buf[rd.act]||'';
+  if(k==='bs')s=s.slice(0,-1);
+  else if(k==='-')s=s.startsWith('-')?s.slice(1):'-'+s;
+  else if(k==='.'){if(!s.split('/').pop().includes('.'))s+=(/\d$/.test(s)?'':'0')+'.'}
+  else if(k==='/'){if(!s.includes('/')&&/\d$/.test(s))s+='/'}
+  else if(/^\d$/.test(k)&&s.replace(/\D/g,'').length<9)s+=k;
+  rd.buf[rd.act]=s;if(!$('fb').classList.contains('ok')&&!$('fb').classList.contains('bad'))$('fb').hidden=true;paintF()};
+const summary=()=>{rd.over=true;const L=LD();$('sok').textContent=rd.ok;$('sof').textContent=L.ui.outOf(rd.ok,rd.n);$('spct').textContent=L.ui.pct(Math.round(rd.ok/rd.n*100));$('sstk').textContent=L.ui.stk(L.tn[st.t],L.lv[st.l]);goto('sum')};
+
+/* ---- language ---- */
+const CHK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const applyLang=()=>{const L=LD(),h=document.documentElement;h.lang=LG;h.dir=L.dir;document.title=L.ui.title;
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=L.ui[e.dataset.i]});
+  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',L.ui[e.dataset.ia]));
+  $('lgn').textContent=L.name;$('lgb').setAttribute('aria-label',`${L.ui.lang}: ${L.name}`);
+  $('lgm').innerHTML=ORDER.map(k=>`<button type="button" class="lgo" data-lang="${k}"${k===LG?' aria-current="true"':''}><span lang="${k}" dir="${LANGS[k].dir}">${LANGS[k].name}</span>${k===LG?CHK:''}</button>`).join('')};
+const openLg=()=>{$('lgm').hidden=false;$('lgb').setAttribute('aria-expanded','true');const c=$('lgm').querySelector('[aria-current]');if(c)c.focus({preventScroll:true})};
+const closeLg=back=>{if($('lgm').hidden)return;$('lgm').hidden=true;$('lgb').setAttribute('aria-expanded','false');if(back)$('lgb').focus({preventScroll:true})};
+const setLang=c=>{if(!LANGS[c])return;LG=c;st.lang=c;save();applyLang();closeLg(true);rSet()};
+document.addEventListener('click',e=>{if(!$('lgm').hidden&&!e.target.closest('.lgw'))closeLg(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lgm').hidden){e.preventDefault();closeLg(true)}});
+
+$('choices').addEventListener('click',e=>{const b=e.target.closest('.ch');if(b)pickC(+b.dataset.i)});
+$('free').addEventListener('click',e=>{if(rd.ans)return;const f=e.target.closest('.fld');if(f){rd.act=+f.dataset.f;paintF();return}const k=e.target.closest('.k');if(k)press(k.dataset.k)});
+$('next').addEventListener('click',()=>nq());
+$('gear').addEventListener('click',()=>goto('set'));
+$('again').addEventListener('click',()=>start());
+$('toset').addEventListener('click',()=>goto('set'));
+document.addEventListener('keydown',e=>{if($('play').hidden||!rd||!rd.q||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(rd.ans){if(e.key==='Enter'){e.preventDefault();nq()}return}
+  if(rd.opts){const n=+e.key;if(n>=1&&n<=rd.opts.length)pickC(n-1);return}
+  const mp={Backspace:'bs',Enter:'ok','-':'-','/':'/','.':'.'},k=/^\d$/.test(e.key)?e.key:mp[e.key];
+  if(k){e.preventDefault();press(k)}else if(e.key==='Tab'&&rd.q.A.k==='p'){e.preventDefault();rd.act=1-rd.act;paintF()}});
+window.addEventListener('resize',()=>{if(!$('play').hidden)fit()});
+
+const boot=d=>{const sv=load();st=(d&&valid(d.st)&&d.st)||(valid(sv)&&sv)||{t:'a',l:0,sel:preset('a',0,'10')};
+  LG=LANGS[st.lang]?st.lang:LANGS[sv&&sv.lang]?sv.lang:'he';st.lang=LG;applyLang();
+  if(d&&d.rd&&!d.rd.over&&d.rd.cfg===cfgKey()){rd={...d.rd,S:sets(st),gens:elig(st),last:''};if(rd.gens.length){goto('play');nq();return}}
+  rd=null;goto('set')};
+window.claude?.hot?.snapshot?.(()=>({st,rd:rd&&{i:rd.i,ok:rd.ok,n:rd.n,cfg:rd.cfg,over:rd.over}}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
