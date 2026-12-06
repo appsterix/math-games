@@ -8,7 +8,7 @@ A phone-friendly web app for practicing math, from first-grade arithmetic to hig
 
 - **Two game modes.** Q&A asks one question at a time. Crossword fills a grid of interlocking exercises, each with one missing number; drag the numbers from the bank at the bottom into the empty squares, or tap a number and then a square. Crossword is available in tracks A and B.
 - **Three tracks, five levels each.** Pick a track (A, B or C) and a difficulty level (Very easy to Very hard), then tap Start. Each level loads a set of default options.
-- **Options you can change with one tap.** Exercise types, digits or number types, how many numbers or terms, operations and topics, answer mode and round length all appear as tags under the level picker.
+- **Options you can change with one tap.** Exercise types, digits or number types, how many numbers or terms, operations and topics, answer mode and round length all appear as tags under the level picker. Options that don't apply to your other choices are faded and can't be tapped; for example, Track C is faded in Crossword mode, and How many numbers is faded when only Geometry is picked.
 - **Exercises, equations, word problems and geometry.** Geometry questions come with a drawing.
 - **Three answer modes.** Choose from 3 answers, choose from 5 answers, or type the answer on the built-in keypad (whole numbers, decimals and fractions).
 - **Feedback.** Each answer is marked correct or incorrect, and a wrong answer shows the correct one. A score counter runs during the round. After a correct answer the app moves to the next question after 2 seconds. Rounds of 10, 20 or 30 questions end with a summary.

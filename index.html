@@ -145,7 +145,8 @@ sup,sub{font-size:.6em;line-height:0}
 .seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tb.md{min-height:64px}
 .tb.md b{font-size:21px;line-height:1.15}
-.tb:disabled{opacity:.35;cursor:default}
+.tb:disabled,.chip:disabled{opacity:.35;cursor:default}
+.grp.off h3{opacity:.45}
 #play.xwm{background-image:none;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
 .sheet.xwm{padding:6px 0}
 .sheet.xwm::before{display:none}
@@ -1085,22 +1086,23 @@ const cfgKey=()=>st.t+st.mode+norm(st.t,st.sel);
 /* ---- screens ---- */
 const goto=id=>{clr();['set','play','sum'].forEach(x=>{$(x).hidden=x!==id});window.scrollTo(0,0);if(id==='set')rSet()};
 const rSet=()=>{const L=LD();
-  $('mode').innerHTML=MODE.map(m=>`<button type="button" class="tb md" data-m="${m}" aria-pressed="${st.mode===m}"><b>${O(m)}</b></button>`).join('');
+  $('mode').innerHTML=MODE.map(m=>`<button type="button" class="tb md" data-m="${m}" aria-pressed="${st.mode===m}"${m===MODE[1]&&st.t==='c'?' disabled':''}><b>${O(m)}</b></button>`).join('');
   $('trk').innerHTML=['a','b','c'].map(t=>`<button type="button" class="tb" data-t="${t}" aria-pressed="${st.t===t}" aria-label="${L.ui.trkA(L.tn[t])}"${t==='c'&&st.mode===MODE[1]?' disabled':''}><b>${L.tn[t]}</b></button>`).join('');
   $('lvl').innerHTML=L.lv.map((n,i)=>`<button type="button" class="lv" data-l="${i}" aria-pressed="${st.l===i}" aria-label="${n}"><span class="bars" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j<=i?'f':''}" style="height:${6+j*2.5}px"></i>`).join('')}</span><span>${n}</span></button>`).join('');
-  const xm=xwOn();
-  $('groups').innerHTML=GR[st.t].filter(g=>!xm||XG.has(g[0])).map(([id,lab,opts,multi])=>`<div class="grp"><h3>${O(lab)}</h3><div class="chips">${(xm&&XO[id]?opts.filter(o=>XO[id].includes(o)):opts).map(o=>{const on=multi?st.sel[id].includes(o):st.sel[id]===o;return`<button type="button" class="chip" data-g="${id}" data-o="${o}" aria-pressed="${on}">${O(o)}</button>`}).join('')}</div></div>`).join('');
+  const xm=xwOn(),off=offOf();
+  $('groups').innerHTML=GR[st.t].map(([id,lab,opts,multi])=>`<div class="grp${opts.every(o=>off.has(id+'|'+o))?' off':''}"><h3>${O(lab)}</h3><div class="chips">${opts.map(o=>{const on=multi?st.sel[id].includes(o):st.sel[id]===o;return`<button type="button" class="chip" data-g="${id}" data-o="${o}" aria-pressed="${on}"${off.has(id+'|'+o)?' disabled':''}>${O(o)}</button>`}).join('')}</div></div>`).join('');
   const ok=canGo();$('go').disabled=!ok;$('warn').hidden=ok;$('warn').textContent=xm?UI('xwWarn'):UI('warn');
   $('resume').hidden=!(rd&&!rd.over&&rd.cfg===cfgKey());
 };
 $('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let fsel=null;
   if(b.id==='lgb'){$('lgm').hidden?openLg():closeLg(false);return}
   if(b.dataset.lang){setLang(b.dataset.lang);return}
-  if(b.dataset.m){st.mode=b.dataset.m;if(st.mode===MODE[1]&&st.t==='c'){st.t='b';st.sel=preset('b',st.l,st.sel.round)}fsel=`[data-m="${st.mode}"]`}
+  if(b.disabled)return;
+  if(b.dataset.m){st.mode=b.dataset.m;fsel=`[data-m="${st.mode}"]`}
   else if(b.dataset.t){st.t=b.dataset.t;st.sel=preset(st.t,st.l,st.sel.round);fsel=`[data-t="${st.t}"]`}
   else if(b.dataset.l){st.l=+b.dataset.l;st.sel=preset(st.t,st.l,st.sel.round);fsel=`[data-l="${st.l}"]`}
   else if(b.dataset.g){const id=b.dataset.g,o=b.dataset.o,gd=GR[st.t].find(x=>x[0]===id);
-    if(gd[3]){const a=st.sel[id],i=a.indexOf(o);if(i>=0){if(gd[4]&&a.length===1)return;a.splice(i,1)}else a.push(o)}else st.sel[id]=o;
+    if(gd[3]){const a=st.sel[id],i=a.indexOf(o),off=offOf();if(i>=0){if(gd[4]&&a.filter(x=>!off.has(id+'|'+x)).length===1)return;a.splice(i,1)}else a.push(o)}else st.sel[id]=o;
     fsel=`[data-g="${id}"][data-o="${o}"]`}
   else if(b.id==='go'){start();return}
   else if(b.id==='resume'){goto('play');if(rd.xw)showXW();else if(rd.lg!==LG)nq();return}
@@ -1165,7 +1167,22 @@ const summary=()=>{rd.over=true;const L=LD();$('sok').textContent=rd.ok;$('sof')
 
 /* ---- crossword ---- */
 const xwOn=()=>st.t!=='c'&&st.mode===MODE[1];
-const XG=new Set(['digits','nums','ops']),XO={ops:B4,nums:['שלמים','שליליים']};
+/* options that cannot change the round, given the other choices: shown faded and locked, and kept as they are */
+const XU={digits:DIG,nums:['שליליים'],ops:B4},CU=['פישוט ביטויים','חוקי חזקות','טריגונומטריה','נגזרות','אינטגרלים'],EQ=['משוואה בנעלם אחד','שתי משוואות בשני נעלמים','משוואה ריבועית'];
+const offOf=()=>{const t=st.t,s=st.sel,T=new Set(s.types),off=new Set(),K=(id,x)=>id+'|'+x;
+  if(xwOn()){GR[t].forEach(([id,,o])=>o.forEach(x=>{if(!(XU[id]||[]).includes(x))off.add(K(id,x))}));return off}
+  const b={t,types:T,counts:new Set(CNT),ops:new Set(),nums:new Set(),D:1,k:3};
+  const gate=(id,x)=>G.some(g=>g.tr===t&&T.has(g.type)&&!g.need(b)&&g.need({...b,[id]:new Set([x])}));
+  const fade=(id,x,ok)=>{if(!ok)off.add(K(id,x))},act=id=>(s[id]||[]).filter(x=>!off.has(K(id,x)));
+  const P='סוגריים',ex=T.has('תרגילים');
+  GR[t].find(g=>g[0]==='ops')[2].forEach(x=>{if(x!==P)fade('ops',x,gate('ops',x))});
+  const ops=new Set(act('ops')),b4=B4.some(x=>ops.has(x));
+  CNT.forEach(c=>fade('counts',c,t==='a'?(ex&&b4)||(T.has('בעיות')&&WA.some(w=>''+w.n===c&&w.ops.every(x=>ops.has(x)))):t==='b'?ex&&b4:ex&&CU.some(x=>ops.has(x))));
+  if(t!=='c')fade('ops',P,(ex&&b4&&act('counts').some(c=>+c>=3))||(t==='b'&&T.has('משוואות')&&ops.has(EQ[0])));
+  if(t==='b'){const E=ex&&(b4||ops.has('חזקות')),eq=T.has('משוואות');
+    NUM_B.forEach(x=>fade('nums',x,E||(eq&&(x==='שברים'?ops.has(EQ[0]):x==='שליליים'&&EQ.some(y=>ops.has(y))))))}
+  if(t==='c')NUM_C.forEach(x=>fade('nums',x,gate('nums',x)));
+  return off};
 const canGo=()=>xwOn()?opsOf(sets(st)).length>0:elig(st).length>0;
 const xf=v=>v<0?MI+(-v):''+v;
 let supp=false,dg=null,asr=0;
