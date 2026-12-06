@@ -1,11 +1,12 @@
-# Math Practice
+# Math Games
 
 A phone-friendly web app for practicing math, from first-grade arithmetic to high-school topics.
 
-**Open the app:** https://appsterix.github.io/math-practice/
+**Open the app:** https://YOUR-USERNAME.github.io/REPOSITORY-NAME/
 
 ## What it does
 
+- **Two game modes.** Q&A asks one question at a time. Crossword fills a grid of interlocking exercises, each with one missing number; drag the numbers from the bank at the bottom into the empty squares, or tap a number and then a square. Crossword is available in tracks A and B.
 - **Three tracks, five levels each.** Pick a track (A, B or C) and a difficulty level (Very easy to Very hard), then tap Start. Each level loads a set of default options.
 - **Options you can change with one tap.** Exercise types, digits or number types, how many numbers or terms, operations and topics, answer mode and round length all appear as tags under the level picker.
 - **Exercises, equations, word problems and geometry.** Geometry questions come with a drawing.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>תרגול מתמטיקה</title>
+<title>משחקי מתמטיקה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
 <style>
@@ -140,6 +140,38 @@ sup,sub{font-size:.6em;line-height:0}
 .big small{display:block;font:500 20px/1.4 Rubik,sans-serif;color:var(--covSoft);margin-top:6px}
 #spct{margin:0 0 14px;font-size:18px;color:var(--covSoft)}
 .sumbox .btn,.sumbox .btn2{flex:none}
+:root{--xl:#8f96a6;--fill2:#dfe6ff}
+@supports (color:light-dark(#000,#fff)){:root{--xl:light-dark(#8f96a6,#5d6797);--fill2:light-dark(#dfe6ff,#27346f)}}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tb.md{min-height:64px}
+.tb.md b{font-size:21px;line-height:1.15}
+.tb:disabled{opacity:.35;cursor:default}
+#play.xwm{background-image:none;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+.sheet.xwm{padding:6px 0}
+.sheet.xwm::before{display:none}
+#xw{display:grid;grid-template-columns:repeat(var(--w),var(--cs));grid-auto-rows:var(--cs);justify-content:center;padding:2px;font-size:var(--cf);font-weight:500;line-height:1;color:var(--ink);user-select:none;-webkit-user-select:none}
+.xq{display:flex;align-items:center;justify-content:center;white-space:nowrap;background:var(--paper);outline:2px solid var(--xl);outline-offset:-1px}
+.xx{background:linear-gradient(45deg,transparent calc(50% - 1px),var(--xl) calc(50% - 1px),var(--xl) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(-45deg,transparent calc(50% - 1px),var(--xl) calc(50% - 1px),var(--xl) calc(50% + 1px),transparent calc(50% + 1px)),var(--paper)}
+.xb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;background:var(--paper);outline:2px solid var(--xl);outline-offset:-1px;color:var(--pen);font-weight:700}
+.xb:focus-visible{outline:2px solid var(--xl);outline-offset:-1px;box-shadow:inset 0 0 0 3px var(--pen)}
+.xb.can{background:var(--fill)}
+.xb.tgt{background:var(--fill2);box-shadow:inset 0 0 0 3px var(--pen)}
+.xb.has{background:var(--fill2);touch-action:none;cursor:grab}
+.xb.src{opacity:.35}
+.xb.ok{background:var(--okBg);color:var(--ok)}
+.xb.bad{background:var(--badBg);color:var(--red);flex-direction:column;gap:1px}
+.xb.bad s{font-size:.6em;font-weight:500;opacity:.8}
+.xb:disabled{cursor:default}
+.xhint{margin:0;font-size:14px;line-height:1.35;color:var(--soft);text-align:center}
+#xbank{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px;border-radius:12px;background:var(--key);border:1.5px solid var(--line)}
+#xbank.tgt{border-color:var(--pen);background:var(--fill)}
+.tl{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 8px;background:var(--fill2);color:var(--pen);border:2px solid var(--xl);font-size:19px;font-weight:700;line-height:1;white-space:nowrap;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tl[aria-pressed=true]{background:var(--pen);color:var(--penInk);border-color:var(--pen);transform:translateY(-3px);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.tl:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.tl.gone{background:none;color:transparent;border:2px dashed var(--line);cursor:default}
+.tl.src{opacity:.35}
+.tl.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;min-width:0;padding:0;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.ans.xwm{position:sticky;bottom:0;z-index:5;background:var(--paper);padding-block:8px;gap:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#next.auto::after{display:none}}
 </style>
 </head>
@@ -147,7 +179,9 @@ sup,sub{font-size:.6em;line-height:0}
 <main id="set" class="scr">
   <div class="in">
     <div class="top"><div class="lgw"><button type="button" id="lgb" class="lgb" aria-expanded="false" aria-controls="lgm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="lgn">עברית</span><svg class="car" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="lgm" class="lgm" hidden></div></div></div>
-    <div class="stk"><h1 data-i="title">תרגול מתמטיקה</h1></div>
+    <div class="stk"><h1 data-i="title">משחקי מתמטיקה</h1></div>
+    <h2 class="lbl" data-i="mode">מצב משחק</h2>
+    <div class="seg two" id="mode"></div>
     <h2 class="lbl" data-i="trk">מסלול</h2>
     <div class="seg" id="trk"></div>
     <h2 class="lbl" data-i="lvl">רמת קושי</h2>
@@ -169,8 +203,10 @@ sup,sub{font-size:.6em;line-height:0}
     <div class="prog"><div class="pt"><span id="pnum"></span><span id="pscore"></span></div><div class="trk"><i id="pfill"></i></div></div>
     <button type="button" id="gear" aria-label="הגדרות" data-ia="settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
-  <div class="sheet"><div id="qt" class="qt"></div><div id="qm" class="qm" dir="ltr"></div><div id="qf" class="qf"></div></div>
-  <div class="ans">
+  <div class="sheet" id="sheet"><div id="xw" dir="ltr" role="group" hidden></div><div id="qt" class="qt"></div><div id="qm" class="qm" dir="ltr"></div><div id="qf" class="qf"></div></div>
+  <div class="ans" id="ans">
+    <p id="xhint" class="xhint" hidden></p>
+    <div id="xbank" dir="ltr" role="group" hidden></div>
     <div id="choices"></div>
     <div id="free"></div>
     <div id="fb" class="fb" role="status" hidden></div>
@@ -322,7 +358,7 @@ const enP=(n,a,b)=>n===1?a:b,frP=(n,a,b)=>n<2?a:b;
 const USD=n=>'$'+n,EUR=n=>n+' €',RUB=n=>n+' ₽';
 const itV=n=>/^(8\d?|1[18])$/.test(''+n),iD=n=>itV(n)?"dell'":'del ',iL=n=>itV(n)?"l'":'il ';
 const g=(w,a,b)=>w.f?b:a;
-const OK=['תרגילים','בעיות','גאומטריה','משוואות','חד-ספרתי','עד דו-ספרתי','עד תלת-ספרתי','ללא הגבלה','חיבור','חיסור','כפל','חילוק','סוגריים','אחוזים','חזקות','משוואה בנעלם אחד','יחס ופרופורציה','שתי משוואות בשני נעלמים','משוואה ריבועית','פיתגורס','שטחים ונפחים','שלמים','שליליים','שברים','עשרוניים','שורשים','חזקות שליליות ושבריות','לוגריתמים','מרוכבים','פישוט ביטויים','משוואה ממעלה ראשונה','חוקי חזקות','אי-שוויונות','פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות','נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית','אינטגרלים','חקירת פונקציות','וקטורים','בחירה מתוך 3','בחירה מתוך 5','חופשי','סוג','ספרות','כמות מספרים','סוגי מספרים','כמות איברים','פעולות','פעולות ונושאים','סוגי מספרים (בנוסף לממשיים)','אופן מענה','תרגילים בסבב'];
+const OK=['תרגילים','בעיות','גאומטריה','משוואות','חד-ספרתי','עד דו-ספרתי','עד תלת-ספרתי','ללא הגבלה','חיבור','חיסור','כפל','חילוק','סוגריים','אחוזים','חזקות','משוואה בנעלם אחד','יחס ופרופורציה','שתי משוואות בשני נעלמים','משוואה ריבועית','פיתגורס','שטחים ונפחים','שלמים','שליליים','שברים','עשרוניים','שורשים','חזקות שליליות ושבריות','לוגריתמים','מרוכבים','פישוט ביטויים','משוואה ממעלה ראשונה','חוקי חזקות','אי-שוויונות','פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות','נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית','אינטגרלים','חקירת פונקציות','וקטורים','בחירה מתוך 3','בחירה מתוך 5','חופשי','סוג','ספרות','כמות מספרים','סוגי מספרים','כמות איברים','פעולות','פעולות ונושאים','סוגי מספרים (בנוסף לממשיים)','אופן מענה','תרגילים בסבב','מצב משחק','שאלות ותשובות','תשבץ'];
 const om=a=>Object.fromEntries(OK.map((k,i)=>[k,a[i]]));
 const HE_IT=[['חולצה',1],['משחק',0],['תיק',0],['ספר',0]];
 const EN_IT=[['A T-shirt','the T-shirt'],['A board game','the board game'],['A backpack','the backpack'],['A book','the book']];
@@ -334,11 +370,12 @@ const LANGS={
 he:{name:'עברית',dir:'rtl',tn:{a:'א׳',b:'ב׳',c:'ג׳'},lv:['קל מאוד','קל','בינוני','קשה','קשה מאוד'],
   names:[['איתי','יונתן','עומר','דניאל','אורי'],['נועה','מאיה','תמר','שירה','ליה']],
   mon:{suf:' ₪'},u:{cm:'ס״מ',cm2:'סמ״ר',cm3:'סמ״ק',km:'ק״מ',m2:'מ״ר',g:'גרם'},o:null,
-  ui:{title:'תרגול מתמטיקה',lang:'שפה',trk:'מסלול',lvl:'רמת קושי',opts:'אפשרויות',warn:'אין תרגילים שמתאימים לאפשרויות שבחרת. כדאי להוסיף סוג או נושא.',resume:'חזרה לסבב',start:'התחלה',settings:'הגדרות',
+  ui:{title:'משחקי מתמטיקה',lang:'שפה',trk:'מסלול',lvl:'רמת קושי',mode:'מצב משחק',opts:'אפשרויות',warn:'אין תרגילים שמתאימים לאפשרויות שבחרת. כדאי להוסיף סוג או נושא.',resume:'חזרה לסבב',start:'התחלה',settings:'הגדרות',
     ex:(i,n)=>`תרגיל <b>${i}</b> מתוך ${n}`,sc:k=>`נכונות: <b>${k}</b>`,next:'הבא',toSum:'לסיכום',ok:'נכון!',bad:'לא נכון. התשובה הנכונה:',need1:'יש להקליד מספר',need2:'יש להקליד מספר בכל אחת מהתיבות',
     kbs:'מחיקה',kmi:'מינוס',ksl:'קו שבר',kdot:'נקודה עשרונית',check:'בדיקה',ans:'תשובה',
     done:'סיימת את הסבב',outOf:(k,n)=>`מתוך ${n} תשובות נכונות`,pct:p=>`${p}% הצלחה`,again:'סבב נוסף',
-    trkA:t=>`תרגול ${t}`,stk:(t,l)=>`תרגול ${t} · ${l}`},
+    trkA:t=>`מסלול ${t}`,stk:(t,l)=>`מסלול ${t} · ${l}`,
+    xwPl:(k,n)=>`שובצו <b>${k}</b> מתוך ${n}`,xwHint:'יש לגרור מספר לתיבה ריקה, או להקיש על המספר ואז על התיבה',xwAll:'הכול נכון!',xwRes:(k,n)=>`${k} מתוך ${n} נכונים. המספרים הנכונים מופיעים בתשבץ.`,xwBlank:'תיבה ריקה',xwBack:v=>`${v}, החזרה למאגר`,xwBk:'מאגר המספרים',xwWarn:'יש לבחור לפחות פעולה אחת.'},
   t:{
     pctOf:({p,b})=>`כמה הם ${p} מתוך ${b}?`,
     waAdd:({w,a,b})=>`ל${w.n} היו ${a} מדבקות, ו${g(w,'הוא קיבל','היא קיבלה')} עוד ${b}. כמה מדבקות יש ל${w.n} עכשיו?`,
@@ -421,12 +458,13 @@ he:{name:'עברית',dir:'rtl',tn:{a:'א׳',b:'ב׳',c:'ג׳'},lv:['קל מאו
 en:{name:'English',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Very easy','Easy','Medium','Hard','Very hard'],
   names:[['Noah','Liam','Ethan','Jack','Ben'],['Emma','Olivia','Ava','Mia','Lily']],
   mon:{pre:'$'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
-  o:om(['Exercises','Word problems','Geometry','Equations','1 digit','Up to 2 digits','Up to 3 digits','No limit','Addition','Subtraction','Multiplication','Division','Parentheses','Percentages','Powers','Equations in one unknown','Ratio & proportion','Two equations, two unknowns','Quadratic equations','Pythagoras','Areas & volumes','Whole numbers','Negatives','Fractions','Decimals','Roots','Negative & fractional powers','Logarithms','Complex numbers','Simplifying expressions','Linear equations','Laws of exponents','Inequalities','Linear functions','Quadratic functions','Trigonometry','Probability','Derivatives','Sequences','Growth & decay','Analytic geometry','Integrals','Function analysis','Vectors','Choose from 3','Choose from 5','Type the answer','Type','Digits','How many numbers','Number types','Number of terms','Operations','Operations & topics','Number types (beyond the reals)','Answer mode','Exercises per round']),
-  ui:{title:'Math Practice',lang:'Language',trk:'Track',lvl:'Difficulty',opts:'Options',warn:'No exercises match the options you chose. Try adding a type or a topic.',resume:'Back to round',start:'Start',settings:'Settings',
+  o:om(['Exercises','Word problems','Geometry','Equations','1 digit','Up to 2 digits','Up to 3 digits','No limit','Addition','Subtraction','Multiplication','Division','Parentheses','Percentages','Powers','Equations in one unknown','Ratio & proportion','Two equations, two unknowns','Quadratic equations','Pythagoras','Areas & volumes','Whole numbers','Negatives','Fractions','Decimals','Roots','Negative & fractional powers','Logarithms','Complex numbers','Simplifying expressions','Linear equations','Laws of exponents','Inequalities','Linear functions','Quadratic functions','Trigonometry','Probability','Derivatives','Sequences','Growth & decay','Analytic geometry','Integrals','Function analysis','Vectors','Choose from 3','Choose from 5','Type the answer','Type','Digits','How many numbers','Number types','Number of terms','Operations','Operations & topics','Number types (beyond the reals)','Answer mode','Exercises per round','Game mode','Q&A','Crossword']),
+  ui:{title:'Math Games',lang:'Language',trk:'Track',lvl:'Difficulty',mode:'Game mode',opts:'Options',warn:'No exercises match the options you chose. Try adding a type or a topic.',resume:'Back to round',start:'Start',settings:'Settings',
     ex:(i,n)=>`Exercise <b>${i}</b> of ${n}`,sc:k=>`Correct: <b>${k}</b>`,next:'Next',toSum:'See results',ok:'Correct!',bad:'Incorrect. The correct answer:',need1:'Type a number',need2:'Type a number in each box',
     kbs:'Delete',kmi:'Minus',ksl:'Fraction bar',kdot:'Decimal point',check:'Check',ans:'Answer',
     done:'Round complete',outOf:(k,n)=>`out of ${n} correct`,pct:p=>`${p}% correct`,again:'Another round',
-    trkA:t=>`Track ${t}`,stk:(t,l)=>`Track ${t} · ${l}`},
+    trkA:t=>`Track ${t}`,stk:(t,l)=>`Track ${t} · ${l}`,
+    xwPl:(k,n)=>`Placed <b>${k}</b> of ${n}`,xwHint:'Drag a number into an empty box, or tap the number and then the box',xwAll:'All correct!',xwRes:(k,n)=>`${k} of ${n} correct. The correct numbers are shown in the grid.`,xwBlank:'Empty box',xwBack:v=>`${v}, return to the bank`,xwBk:'Number bank',xwWarn:'Choose at least one operation.'},
   t:{
     pctOf:({p,b})=>`What is ${p} of ${b}?`,
     waAdd:({w,a,b})=>`${w.n} had ${a} ${enP(a,'sticker','stickers')}, and then ${g(w,'he','she')} got ${b} more. How many stickers does ${w.n} have now?`,
@@ -509,12 +547,13 @@ en:{name:'English',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Very easy','Easy','Medi
 fr:{name:'Français',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Très facile','Facile','Moyen','Difficile','Très difficile'],
   names:[['Hugo','Lucas','Louis','Jules','Gabriel'],['Léa','Chloé','Manon','Camille','Inès']],
   mon:{suf:' €'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
-  o:om(['Exercices','Problèmes','Géométrie','Équations','1 chiffre','Jusqu\'à 2 chiffres','Jusqu\'à 3 chiffres','Sans limite','Addition','Soustraction','Multiplication','Division','Parenthèses','Pourcentages','Puissances','Équations à une inconnue','Rapports et proportions','Systèmes de deux équations','Équations du second degré','Pythagore','Aires et volumes','Entiers','Négatifs','Fractions','Décimaux','Racines','Puissances négatives et fractionnaires','Logarithmes','Nombres complexes','Simplification d\'expressions','Équations du premier degré','Règles des puissances','Inéquations','Fonctions affines','Fonctions du second degré','Trigonométrie','Probabilités','Dérivées','Suites','Croissance et décroissance','Géométrie analytique','Intégrales','Étude de fonctions','Vecteurs','Choix parmi 3','Choix parmi 5','Réponse libre','Type','Chiffres','Combien de nombres','Types de nombres','Nombre de termes','Opérations','Opérations et thèmes','Types de nombres (en plus des réels)','Mode de réponse','Exercices par série']),
-  ui:{title:'Exercices de maths',lang:'Langue',trk:'Parcours',lvl:'Difficulté',opts:'Options',warn:'Aucun exercice ne correspond à tes choix. Ajoute un type ou un thème.',resume:'Reprendre la série',start:'Commencer',settings:'Réglages',
+  o:om(['Exercices','Problèmes','Géométrie','Équations','1 chiffre','Jusqu\'à 2 chiffres','Jusqu\'à 3 chiffres','Sans limite','Addition','Soustraction','Multiplication','Division','Parenthèses','Pourcentages','Puissances','Équations à une inconnue','Rapports et proportions','Systèmes de deux équations','Équations du second degré','Pythagore','Aires et volumes','Entiers','Négatifs','Fractions','Décimaux','Racines','Puissances négatives et fractionnaires','Logarithmes','Nombres complexes','Simplification d\'expressions','Équations du premier degré','Règles des puissances','Inéquations','Fonctions affines','Fonctions du second degré','Trigonométrie','Probabilités','Dérivées','Suites','Croissance et décroissance','Géométrie analytique','Intégrales','Étude de fonctions','Vecteurs','Choix parmi 3','Choix parmi 5','Réponse libre','Type','Chiffres','Combien de nombres','Types de nombres','Nombre de termes','Opérations','Opérations et thèmes','Types de nombres (en plus des réels)','Mode de réponse','Exercices par série','Mode de jeu','Questions-réponses','Mots croisés']),
+  ui:{title:'Jeux de maths',lang:'Langue',trk:'Parcours',lvl:'Difficulté',mode:'Mode de jeu',opts:'Options',warn:'Aucun exercice ne correspond à tes choix. Ajoute un type ou un thème.',resume:'Reprendre la série',start:'Commencer',settings:'Réglages',
     ex:(i,n)=>`Exercice <b>${i}</b> sur ${n}`,sc:k=>`Bonnes réponses : <b>${k}</b>`,next:'Suivant',toSum:'Voir le bilan',ok:'Juste !',bad:'Faux. La bonne réponse :',need1:'Tape un nombre',need2:'Tape un nombre dans chaque case',
     kbs:'Effacer',kmi:'Moins',ksl:'Barre de fraction',kdot:'Point décimal',check:'Vérifier',ans:'Réponse',
     done:'Série terminée',outOf:(k,n)=>`${frP(k,'bonne réponse','bonnes réponses')} sur ${n}`,pct:p=>`${p} % de bonnes réponses`,again:'Nouvelle série',
-    trkA:t=>`Parcours ${t}`,stk:(t,l)=>`Parcours ${t} · ${l}`},
+    trkA:t=>`Parcours ${t}`,stk:(t,l)=>`Parcours ${t} · ${l}`,
+    xwPl:(k,n)=>`Placés : <b>${k}</b> sur ${n}`,xwHint:'Faites glisser un nombre dans une case vide, ou touchez le nombre puis la case',xwAll:'Tout est juste !',xwRes:(k,n)=>`${k} sur ${n} ${k>1?'justes':'juste'}. Les bons nombres sont indiqués dans la grille.`,xwBlank:'Case vide',xwBack:v=>`${v}, remettre dans la réserve`,xwBk:'Réserve de nombres',xwWarn:'Choisissez au moins une opération.'},
   t:{
     pctOf:({p,b})=>`Combien font ${p} de ${b} ?`,
     waAdd:({w,a,b})=>`${w.n} avait ${a} ${frP(a,'autocollant','autocollants')}, puis ${g(w,'il','elle')} en a reçu ${b} de plus. Combien d'autocollants ${w.n} a-t-${g(w,'il','elle')} maintenant ?`,
@@ -597,12 +636,13 @@ fr:{name:'Français',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Très facile','Facile
 it:{name:'Italiano',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Molto facile','Facile','Medio','Difficile','Molto difficile'],
   names:[['Marco','Luca','Matteo','Andrea','Davide'],['Giulia','Sofia','Chiara','Sara','Alice']],
   mon:{suf:' €'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
-  o:om(['Esercizi','Problemi','Geometria','Equazioni','1 cifra','Fino a 2 cifre','Fino a 3 cifre','Senza limiti','Addizione','Sottrazione','Moltiplicazione','Divisione','Parentesi','Percentuali','Potenze','Equazioni a un\'incognita','Rapporti e proporzioni','Sistemi di due equazioni','Equazioni di secondo grado','Pitagora','Aree e volumi','Interi','Negativi','Frazioni','Decimali','Radici','Potenze negative e frazionarie','Logaritmi','Numeri complessi','Semplificazione di espressioni','Equazioni di primo grado','Proprietà delle potenze','Disequazioni','Funzioni lineari','Funzioni quadratiche','Trigonometria','Probabilità','Derivate','Successioni','Crescita e decadimento','Geometria analitica','Integrali','Studio di funzione','Vettori','Scelta tra 3','Scelta tra 5','Risposta libera','Tipo','Cifre','Quanti numeri','Tipi di numeri','Numero di termini','Operazioni','Operazioni e argomenti','Tipi di numeri (oltre ai reali)','Modalità di risposta','Esercizi per giro']),
-  ui:{title:'Esercizi di matematica',lang:'Lingua',trk:'Percorso',lvl:'Difficoltà',opts:'Opzioni',warn:'Nessun esercizio corrisponde alle opzioni scelte. Aggiungi un tipo o un argomento.',resume:'Torna al giro',start:'Inizia',settings:'Impostazioni',
+  o:om(['Esercizi','Problemi','Geometria','Equazioni','1 cifra','Fino a 2 cifre','Fino a 3 cifre','Senza limiti','Addizione','Sottrazione','Moltiplicazione','Divisione','Parentesi','Percentuali','Potenze','Equazioni a un\'incognita','Rapporti e proporzioni','Sistemi di due equazioni','Equazioni di secondo grado','Pitagora','Aree e volumi','Interi','Negativi','Frazioni','Decimali','Radici','Potenze negative e frazionarie','Logaritmi','Numeri complessi','Semplificazione di espressioni','Equazioni di primo grado','Proprietà delle potenze','Disequazioni','Funzioni lineari','Funzioni quadratiche','Trigonometria','Probabilità','Derivate','Successioni','Crescita e decadimento','Geometria analitica','Integrali','Studio di funzione','Vettori','Scelta tra 3','Scelta tra 5','Risposta libera','Tipo','Cifre','Quanti numeri','Tipi di numeri','Numero di termini','Operazioni','Operazioni e argomenti','Tipi di numeri (oltre ai reali)','Modalità di risposta','Esercizi per giro','Modalità di gioco','Domande e risposte','Cruciverba']),
+  ui:{title:'Giochi di matematica',lang:'Lingua',trk:'Percorso',lvl:'Difficoltà',mode:'Modalità di gioco',opts:'Opzioni',warn:'Nessun esercizio corrisponde alle opzioni scelte. Aggiungi un tipo o un argomento.',resume:'Torna al giro',start:'Inizia',settings:'Impostazioni',
     ex:(i,n)=>`Esercizio <b>${i}</b> di ${n}`,sc:k=>`Giuste: <b>${k}</b>`,next:'Avanti',toSum:'Vedi il riepilogo',ok:'Giusto!',bad:'Sbagliato. La risposta giusta:',need1:'Scrivi un numero',need2:'Scrivi un numero in ogni casella',
     kbs:'Cancella',kmi:'Meno',ksl:'Linea di frazione',kdot:'Punto decimale',check:'Verifica',ans:'Risposta',
     done:'Giro completato',outOf:(k,n)=>`${enP(k,'risposta giusta','risposte giuste')} su ${n}`,pct:p=>`${p}% di risposte giuste`,again:'Un altro giro',
-    trkA:t=>`Percorso ${t}`,stk:(t,l)=>`Percorso ${t} · ${l}`},
+    trkA:t=>`Percorso ${t}`,stk:(t,l)=>`Percorso ${t} · ${l}`,
+    xwPl:(k,n)=>`Inseriti: <b>${k}</b> su ${n}`,xwHint:'Trascina un numero in una casella vuota, oppure tocca il numero e poi la casella',xwAll:'Tutto giusto!',xwRes:(k,n)=>`${k} su ${n} ${k===1?'giusto':'giusti'}. I numeri giusti sono indicati nella griglia.`,xwBlank:'Casella vuota',xwBack:v=>`${v}, rimetti nella riserva`,xwBk:'Riserva di numeri',xwWarn:'Scegli almeno un\'operazione.'},
   t:{
     pctOf:({p,pn,b})=>`Quanto fa ${iL(pn)}${p} di ${b}?`,
     waAdd:({w,a,b})=>`${w.n} aveva ${a} ${enP(a,'figurina','figurine')} e poi ${b===1?"ne ha ricevuta un'altra":`ne ha ricevute altre ${b}`}. Quante figurine ha adesso ${w.n}?`,
@@ -685,12 +725,13 @@ it:{name:'Italiano',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Molto facile','Facile'
 ru:{name:'Русский',dir:'ltr',tn:{a:'А',b:'Б',c:'В'},lv:['Очень легко','Легко','Средне','Сложно','Очень сложно'],
   names:[['Миша','Дима','Ваня','Петя','Антон'],['Маша','Катя','Оля','Лена','Аня']],
   mon:{suf:' ₽'},u:{cm:'см',cm2:'см²',cm3:'см³',km:'км',m2:'м²',g:'г'},
-  o:om(['Примеры','Задачи','Геометрия','Уравнения','Однозначные','До двузначных','До трёхзначных','Без ограничений','Сложение','Вычитание','Умножение','Деление','Скобки','Проценты','Степени','Уравнения с одним неизвестным','Отношения и пропорции','Системы двух уравнений','Квадратные уравнения','Теорема Пифагора','Площади и объёмы','Целые','Отрицательные','Дроби','Десятичные','Корни','Отрицательные и дробные степени','Логарифмы','Комплексные числа','Упрощение выражений','Линейные уравнения','Свойства степеней','Неравенства','Линейная функция','Квадратичная функция','Тригонометрия','Вероятность','Производные','Прогрессии','Рост и убывание','Аналитическая геометрия','Интегралы','Исследование функций','Векторы','Выбор из 3','Выбор из 5','Свободный ответ','Тип','Разрядность','Сколько чисел','Виды чисел','Количество членов','Действия','Действия и темы','Виды чисел (помимо действительных)','Способ ответа','Заданий в раунде']),
-  ui:{title:'Тренировка по математике',lang:'Язык',trk:'Программа',lvl:'Сложность',opts:'Параметры',warn:'Нет заданий для выбранных параметров. Добавьте тип или тему.',resume:'Вернуться к раунду',start:'Начать',settings:'Настройки',
+  o:om(['Примеры','Задачи','Геометрия','Уравнения','Однозначные','До двузначных','До трёхзначных','Без ограничений','Сложение','Вычитание','Умножение','Деление','Скобки','Проценты','Степени','Уравнения с одним неизвестным','Отношения и пропорции','Системы двух уравнений','Квадратные уравнения','Теорема Пифагора','Площади и объёмы','Целые','Отрицательные','Дроби','Десятичные','Корни','Отрицательные и дробные степени','Логарифмы','Комплексные числа','Упрощение выражений','Линейные уравнения','Свойства степеней','Неравенства','Линейная функция','Квадратичная функция','Тригонометрия','Вероятность','Производные','Прогрессии','Рост и убывание','Аналитическая геометрия','Интегралы','Исследование функций','Векторы','Выбор из 3','Выбор из 5','Свободный ответ','Тип','Разрядность','Сколько чисел','Виды чисел','Количество членов','Действия','Действия и темы','Виды чисел (помимо действительных)','Способ ответа','Заданий в раунде','Режим игры','Вопросы и ответы','Кроссворд']),
+  ui:{title:'Математические игры',lang:'Язык',trk:'Программа',lvl:'Сложность',mode:'Режим игры',opts:'Параметры',warn:'Нет заданий для выбранных параметров. Добавьте тип или тему.',resume:'Вернуться к раунду',start:'Начать',settings:'Настройки',
     ex:(i,n)=>`Задание <b>${i}</b> из ${n}`,sc:k=>`Верно: <b>${k}</b>`,next:'Дальше',toSum:'К итогам',ok:'Верно!',bad:'Неверно. Правильный ответ:',need1:'Введите число',need2:'Введите число в каждое поле',
     kbs:'Стереть',kmi:'Минус',ksl:'Дробная черта',kdot:'Десятичная точка',check:'Проверить',ans:'Ответ',
     done:'Раунд завершён',outOf:(k,n)=>`${ruP(k,'правильный ответ','правильных ответа','правильных ответов')} из ${n}`,pct:p=>`${p}% правильных ответов`,again:'Ещё раунд',
-    trkA:t=>`Программа ${t}`,stk:(t,l)=>`Программа ${t} · ${l}`},
+    trkA:t=>`Программа ${t}`,stk:(t,l)=>`Программа ${t} · ${l}`,
+    xwPl:(k,n)=>`Расставлено: <b>${k}</b> из ${n}`,xwHint:'Перетащите число в пустую клетку или нажмите на число, а затем на клетку',xwAll:'Всё верно!',xwRes:(k,n)=>`Верно ${k} из ${n}. Правильные числа показаны в сетке.`,xwBlank:'Пустая клетка',xwBack:v=>`${v}, вернуть в набор`,xwBk:'Набор чисел',xwWarn:'Выберите хотя бы одно действие.'},
   t:{
     pctOf:({p,b})=>`Сколько составляет ${p} от ${b}?`,
     waAdd:({w,a,b})=>`${w.n} ${g(w,'собрал','собрала')} ${a} ${ruP(a,'значок','значка','значков')}, а потом ${g(w,'получил','получила')} ещё ${b}. Сколько значков у ${g(w,'него','неё')} теперь?`,
@@ -1007,7 +1048,7 @@ const NUM_B=['שלמים','שליליים','שברים','עשרוניים','שו
 const OPS_B=[...B4,'חזקות','סוגריים','משוואה בנעלם אחד','אחוזים','יחס ופרופורציה','שתי משוואות בשני נעלמים','משוואה ריבועית','פיתגורס','שטחים ונפחים'];
 const NUM_C=['שורשים','חזקות שליליות ושבריות','לוגריתמים','מרוכבים'];
 const OPS_C=['פישוט ביטויים','משוואה ממעלה ראשונה','משוואה ריבועית','חוקי חזקות','אי-שוויונות','פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות','נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית','אינטגרלים','חקירת פונקציות','וקטורים'];
-const ANS=['בחירה מתוך 3','בחירה מתוך 5','חופשי'],RND=['10','20','30'];
+const ANS=['בחירה מתוך 3','בחירה מתוך 5','חופשי'],RND=['10','20','30'],MODE=['שאלות ותשובות','תשבץ'];
 const GR={
   a:[['types','סוג',TY_A,1,1],['digits','ספרות',DIG],['counts','כמות מספרים',CNT,1,1],['ops','פעולות',OPS_A,1],['answer','אופן מענה',ANS],['round','תרגילים בסבב',RND]],
   b:[['types','סוג',TY_BC,1,1],['nums','סוגי מספרים',NUM_B,1],['counts','כמות איברים',CNT,1,1],['ops','פעולות ונושאים',OPS_B,1],['answer','אופן מענה',ANS],['round','תרגילים בסבב',RND]],
@@ -1029,6 +1070,7 @@ const PRE={
      {types:['תרגילים','בעיות'],nums:['שורשים','חזקות שליליות ושבריות','לוגריתמים'],counts:CNT,ops:['נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית'],answer:ANS[1]},
      {types:TY_BC.filter(x=>x!=='משוואות'),nums:NUM_C,counts:CNT,ops:['אינטגרלים','חקירת פונקציות','וקטורים'],answer:ANS[1]}]};
 const preset=(t,l,round)=>{const p=JSON.parse(JSON.stringify(PRE[t][l]));p.round=round||'10';return p};
+const fixM=s=>{if(s&&s.sel){s.mode=MODE.includes(s.mode)?s.mode:MODE.includes(s.sel.mode)?s.sel.mode:MODE[0];delete s.sel.mode;if(s.t==='c')s.mode=MODE[0]}return s};
 const norm=(t,sel)=>JSON.stringify(GR[t].map(([id,,o,multi])=>multi?o.filter(x=>sel[id].includes(x)):sel[id]));
 const sets=s=>({t:s.t,types:new Set(s.sel.types),counts:new Set(s.sel.counts),ops:new Set(s.sel.ops),nums:new Set(s.sel.nums||[]),D:DIGN[s.sel.digits]||1,k:s.sel.answer===ANS[0]?3:s.sel.answer===ANS[1]?5:0});
 const elig=s=>{const S=sets(s);return G.filter(x=>x.tr===s.t&&S.types.has(x.type)&&x.need(S))};
@@ -1038,31 +1080,36 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
 let st=null,rd=null,tmr=0;
 const clr=()=>{clearTimeout(tmr);tmr=0};
-const cfgKey=()=>st.t+norm(st.t,st.sel);
+const cfgKey=()=>st.t+st.mode+norm(st.t,st.sel);
 
 /* ---- screens ---- */
 const goto=id=>{clr();['set','play','sum'].forEach(x=>{$(x).hidden=x!==id});window.scrollTo(0,0);if(id==='set')rSet()};
 const rSet=()=>{const L=LD();
-  $('trk').innerHTML=['a','b','c'].map(t=>`<button type="button" class="tb" data-t="${t}" aria-pressed="${st.t===t}" aria-label="${L.ui.trkA(L.tn[t])}"><b>${L.tn[t]}</b></button>`).join('');
+  $('mode').innerHTML=MODE.map(m=>`<button type="button" class="tb md" data-m="${m}" aria-pressed="${st.mode===m}"><b>${O(m)}</b></button>`).join('');
+  $('trk').innerHTML=['a','b','c'].map(t=>`<button type="button" class="tb" data-t="${t}" aria-pressed="${st.t===t}" aria-label="${L.ui.trkA(L.tn[t])}"${t==='c'&&st.mode===MODE[1]?' disabled':''}><b>${L.tn[t]}</b></button>`).join('');
   $('lvl').innerHTML=L.lv.map((n,i)=>`<button type="button" class="lv" data-l="${i}" aria-pressed="${st.l===i}" aria-label="${n}"><span class="bars" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j<=i?'f':''}" style="height:${6+j*2.5}px"></i>`).join('')}</span><span>${n}</span></button>`).join('');
-  $('groups').innerHTML=GR[st.t].map(([id,lab,opts,multi])=>`<div class="grp"><h3>${O(lab)}</h3><div class="chips">${opts.map(o=>{const on=multi?st.sel[id].includes(o):st.sel[id]===o;return`<button type="button" class="chip" data-g="${id}" data-o="${o}" aria-pressed="${on}">${O(o)}</button>`}).join('')}</div></div>`).join('');
-  const ok=elig(st).length>0;$('go').disabled=!ok;$('warn').hidden=ok;
+  const xm=xwOn();
+  $('groups').innerHTML=GR[st.t].filter(g=>!xm||XG.has(g[0])).map(([id,lab,opts,multi])=>`<div class="grp"><h3>${O(lab)}</h3><div class="chips">${(xm&&XO[id]?opts.filter(o=>XO[id].includes(o)):opts).map(o=>{const on=multi?st.sel[id].includes(o):st.sel[id]===o;return`<button type="button" class="chip" data-g="${id}" data-o="${o}" aria-pressed="${on}">${O(o)}</button>`}).join('')}</div></div>`).join('');
+  const ok=canGo();$('go').disabled=!ok;$('warn').hidden=ok;$('warn').textContent=xm?UI('xwWarn'):UI('warn');
   $('resume').hidden=!(rd&&!rd.over&&rd.cfg===cfgKey());
 };
 $('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let fsel=null;
   if(b.id==='lgb'){$('lgm').hidden?openLg():closeLg(false);return}
   if(b.dataset.lang){setLang(b.dataset.lang);return}
-  if(b.dataset.t){st.t=b.dataset.t;st.sel=preset(st.t,st.l,st.sel.round);fsel=`[data-t="${st.t}"]`}
+  if(b.dataset.m){st.mode=b.dataset.m;if(st.mode===MODE[1]&&st.t==='c'){st.t='b';st.sel=preset('b',st.l,st.sel.round)}fsel=`[data-m="${st.mode}"]`}
+  else if(b.dataset.t){st.t=b.dataset.t;st.sel=preset(st.t,st.l,st.sel.round);fsel=`[data-t="${st.t}"]`}
   else if(b.dataset.l){st.l=+b.dataset.l;st.sel=preset(st.t,st.l,st.sel.round);fsel=`[data-l="${st.l}"]`}
   else if(b.dataset.g){const id=b.dataset.g,o=b.dataset.o,gd=GR[st.t].find(x=>x[0]===id);
     if(gd[3]){const a=st.sel[id],i=a.indexOf(o);if(i>=0){if(gd[4]&&a.length===1)return;a.splice(i,1)}else a.push(o)}else st.sel[id]=o;
     fsel=`[data-g="${id}"][data-o="${o}"]`}
   else if(b.id==='go'){start();return}
-  else if(b.id==='resume'){goto('play');if(rd.lg!==LG)nq();return}
+  else if(b.id==='resume'){goto('play');if(rd.xw)showXW();else if(rd.lg!==LG)nq();return}
   else return;
   save();const kb=b.matches(':focus-visible');rSet();if(kb&&fsel){const n=$('set').querySelector(fsel);if(n)n.focus()}});
 
-const start=()=>{rd={cfg:cfgKey(),S:sets(st),gens:elig(st),i:0,ok:0,n:+st.sel.round,over:false,last:''};if(!rd.gens.length)return;goto('play');nq()};
+const start=()=>{const xm=xwOn();rd={cfg:cfgKey(),S:sets(st),gens:xm?[]:elig(st),i:0,ok:0,n:+st.sel.round,over:false,last:''};
+  if(xm){if(!opsOf(rd.S).length)return;rd.xw=makeXW(rd.S,xCols(rd.S));rd.n=rd.xw.bl.length;goto('play');showXW();return}
+  if(!rd.gens.length)return;goto('play');nq()};
 const genQ=()=>{const{gens,S}=rd,tot=gens.reduce((s,x)=>s+x.w,0);
   for(let i=0;i<40;i++){let r=Math.random()*tot,gn=gens[gens.length-1];for(const x of gens){r-=x.w;if(r<=0){gn=x;break}}
     try{const q=gn.make(S,!S.k),sig=(q.t||'')+(q.m||'')+(q.fig||'');if(sig===rd.last&&i<39)continue;rd.last=sig;return q}catch(e){if(e!==0)console.error(e)}}
@@ -1082,9 +1129,10 @@ const freeHTML=A=>{const s=t=>`<span>${t}</span>`;
   }};
 const paintF=()=>{$('free').querySelectorAll('.fld').forEach((f,i)=>{f.textContent=(rd.buf[i]||'').replace('-',MI);f.classList.toggle('act',i===rd.act&&!rd.ans)})};
 const fit=()=>{const el=$('qm');if(!el.innerHTML)return;el.style.fontSize='';el.classList.remove('wrap');let s=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&s>18){s-=2;el.style.fontSize=s+'px'}if(el.scrollWidth>el.clientWidth+1)el.classList.add('wrap')};
-const head=()=>{$('pnum').innerHTML=UI('ex')(Math.min(rd.i+(rd.ans?0:1),rd.n),rd.n);$('pscore').innerHTML=UI('sc')(rd.ok);$('pfill').style.width=(rd.i/rd.n*100)+'%'};
+const head=()=>{if(rd.xw){const p=rd.xw.pl.filter(t=>t!=null).length;$('pnum').innerHTML=UI('xwPl')(p,rd.n);$('pscore').innerHTML=rd.ans?UI('sc')(rd.ok):'';$('pfill').style.width=(p/rd.n*100)+'%';return}
+  $('pnum').innerHTML=UI('ex')(Math.min(rd.i+(rd.ans?0:1),rd.n),rd.n);$('pscore').innerHTML=UI('sc')(rd.ok);$('pfill').style.width=(rd.i/rd.n*100)+'%'};
 const nq=()=>{clr();if(rd.i>=rd.n){summary();return}
-  rd.lg=LG;const q=rd.q=genQ(),A=q.A;rd.ans=false;rd.buf=['',''];rd.act=0;head();
+  xMode(false);rd.lg=LG;const q=rd.q=genQ(),A=q.A;rd.ans=false;rd.buf=['',''];rd.act=0;head();
   $('qt').innerHTML=q.t||'';$('qt').classList.toggle('big',!q.m&&!q.fig);$('qm').innerHTML=q.m||'';$('qf').innerHTML=q.fig||'';
   $('fb').hidden=true;$('next').hidden=true;
   const k=rd.S.k||(A.k==='s'?5:0);
@@ -1115,6 +1163,154 @@ const press=k=>{if(rd.ans)return;if(k==='ok'){submitF();return}let s=rd.buf[rd.a
   rd.buf[rd.act]=s;if(!$('fb').classList.contains('ok')&&!$('fb').classList.contains('bad'))$('fb').hidden=true;paintF()};
 const summary=()=>{rd.over=true;const L=LD();$('sok').textContent=rd.ok;$('sof').textContent=L.ui.outOf(rd.ok,rd.n);$('spct').textContent=L.ui.pct(Math.round(rd.ok/rd.n*100));$('sstk').textContent=L.ui.stk(L.tn[st.t],L.lv[st.l]);goto('sum')};
 
+/* ---- crossword ---- */
+const xwOn=()=>st.t!=='c'&&st.mode===MODE[1];
+const XG=new Set(['digits','nums','ops']),XO={ops:B4,nums:['שלמים','שליליים']};
+const canGo=()=>xwOn()?opsOf(sets(st)).length>0:elig(st).length>0;
+const xf=v=>v<0?MI+(-v):''+v;
+let supp=false,dg=null,asr=0;
+const xMode=on=>{$('play').classList.toggle('xwm',on);$('sheet').classList.toggle('xwm',on);$('ans').classList.toggle('xwm',on);
+  ['qt','qm','qf','choices','free'].forEach(id=>{$(id).hidden=on});['xw','xhint','xbank'].forEach(id=>{$(id).hidden=!on})};
+const sizeXW=()=>{const X=rd&&rd.xw;if(!X||$('play').hidden)return;
+  const s=Math.max(24,Math.min(60,Math.floor(($('sheet').clientWidth-4)/X.W))),g=$('xw').style,fz=n=>Math.max(10,Math.min(s*.5,(s-8)/(.6*n)))+'px';
+  g.setProperty('--w',X.W);g.setProperty('--cs',s+'px');g.setProperty('--cf',s*.5+'px');
+  $('xw').querySelectorAll('.xq.n,.xb').forEach(e=>{const t=e.children.length?[...e.children]:[e];e.style.fontSize=fz(Math.max(1,...t.map(c=>c.textContent.length)))})};
+const xCols=S=>{const P=xCfg(S),av=Math.min(560,innerWidth)-20,cm=Math.max(32,Math.ceil(.6*12.5*P.L+8));let c=Math.floor(av/cm);if(c%2===0)c--;return Math.max(7,Math.min(13,c))};
+const renderXW=fs=>{const X=rd.xw,placed=new Set(X.pl.filter(t=>t!=null));
+  $('xw').setAttribute('aria-label',O(MODE[1]));
+  $('xw').innerHTML=X.cells.map(c=>{
+    if(!c)return'<span></span>';
+    if(c.k==='x')return'<span class="xq xx"></span>';
+    if(c.k==='n')return`<span class="xq n">${xf(c.v)}</span>`;
+    if(c.k==='o')return`<span class="xq o">${c.s}</span>`;
+    const t=X.pl[c.b],v=t==null?null:X.tiles[t],a=X.bl[c.b];
+    if(X.done){const good=v===a;
+      return`<button type="button" class="xb ${good?'ok':'bad'}" data-b="${c.b}" disabled aria-label="${xf(v)}, ${good?UI('ok'):UI('bad')+' '+xf(a)}">${good?xf(v):`<s>${xf(v)}</s><b>${xf(a)}</b>`}</button>`}
+    return t==null?`<button type="button" class="xb${X.sel!=null?' can':''}" data-b="${c.b}" aria-label="${UI('xwBlank')}"></button>`
+      :`<button type="button" class="xb has" data-b="${c.b}" aria-label="${UI('xwBack')(xf(v))}">${xf(v)}</button>`}).join('');
+  $('xbank').setAttribute('aria-label',UI('xwBk'));
+  $('xbank').innerHTML=X.tiles.map((v,t)=>placed.has(t)?`<span class="tl gone" aria-hidden="true">${xf(v)}</span>`:`<button type="button" class="tl" data-t="${t}" aria-pressed="${X.sel===t}">${xf(v)}</button>`).join('');
+  $('xhint').textContent=UI('xwHint');$('xhint').hidden=$('xbank').hidden=X.done;
+  head();sizeXW();
+  if(fs){const n=document.querySelector(fs);if(n&&!n.disabled)n.focus({preventScroll:true})}};
+const fbXW=foc=>{const fb=$('fb'),all=rd.ok===rd.n;fb.className='fb '+(all?'ok':'bad');fb.textContent=all?UI('xwAll'):UI('xwRes')(rd.ok,rd.n);fb.hidden=false;
+  const nx=$('next');nx.textContent=UI('toSum');nx.classList.remove('auto');nx.hidden=false;if(foc)nx.focus({preventScroll:true})};
+const showXW=()=>{xMode(true);rd.q=null;rd.lg=LG;$('fb').hidden=$('next').hidden=true;renderXW();if(rd.xw.done)fbXW(false)};
+const checkXW=()=>{const X=rd.xw;if(X.done||X.pl.some(t=>t==null))return;
+  X.done=true;X.sel=null;rd.ans=true;rd.ok=X.pl.filter((t,b)=>X.tiles[t]===X.bl[b]).length;rd.i=rd.n;renderXW();fbXW(true)};
+const xPut=(t,b,from)=>{const X=rd.xw,cur=X.pl[b];X.sel=null;if(from===b)return;X.pl[b]=t;if(from!=null)X.pl[from]=cur};
+const xBack=b=>{rd.xw.pl[b]=null;rd.xw.sel=null};
+const xAfter=fs=>{renderXW(fs);checkXW()};
+$('xbank').addEventListener('click',e=>{if(supp||!rd||!rd.xw||rd.ans)return;const b=e.target.closest('[data-t]');if(!b)return;
+  const t=+b.dataset.t,X=rd.xw;X.sel=X.sel===t?null:t;renderXW(`[data-t="${t}"]`)});
+$('xw').addEventListener('click',e=>{if(supp||!rd||!rd.xw||rd.ans)return;const c=e.target.closest('.xb');if(!c)return;const b=+c.dataset.b,X=rd.xw;
+  if(X.sel!=null)xPut(X.sel,b,null);else if(X.pl[b]!=null)xBack(b);else return;
+  xAfter(`[data-b="${b}"]`)});
+const xSrc=e=>{const tb=e.target.closest('#xbank [data-t]');if(tb)return{t:+tb.dataset.t,el:tb,from:null};
+  const cb=e.target.closest('#xw .xb.has');if(cb&&!cb.disabled){const b=+cb.dataset.b;return{t:rd.xw.pl[b],el:cb,from:b}}return null};
+const xDown=e=>{if(!rd||!rd.xw||rd.ans||dg||(e.pointerType==='mouse'&&e.button!==0))return;const s=xSrc(e);if(!s)return;if(e.pointerType==="mouse")e.preventDefault();
+  dg={...s,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,tg:null};try{s.el.setPointerCapture(e.pointerId)}catch(_){}};
+$('xw').addEventListener('pointerdown',xDown);$('xbank').addEventListener('pointerdown',xDown);
+const xTg=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&(el.closest('#xw .xb')||el.closest('#xbank'))};
+const xMove=()=>{const{x,y}=dg;dg.gh.style.transform=`translate(${x-dg.w/2}px,${y-dg.h/2}px)`;const tg=xTg(x,y);
+  if(tg!==dg.tg){if(dg.tg)dg.tg.classList.remove('tgt');dg.tg=tg;if(tg)tg.classList.add('tgt')}};
+const xScroll=()=>{if(!dg||!dg.on)return;const m=56,v=dg.y<m?-(m-dg.y)/4:dg.y>innerHeight-m?(dg.y-innerHeight+m)/4:0;if(v){scrollBy(0,v);xMove()}asr=requestAnimationFrame(xScroll)};
+document.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;dg.x=e.clientX;dg.y=e.clientY;
+  if(!dg.on){if(Math.hypot(dg.x-dg.x0,dg.y-dg.y0)<7)return;dg.on=true;const X=rd.xw,src=dg.el.querySelector('.tl')||dg.el,r=src.getBoundingClientRect(),gh=document.createElement('div');
+    X.sel=null;$('xbank').querySelectorAll('[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));$('xw').querySelectorAll('.can').forEach(b=>b.classList.remove('can'));
+    gh.className='tl ghost';gh.setAttribute('aria-hidden','true');gh.textContent=xf(X.tiles[dg.t]);
+    Object.assign(gh.style,{width:r.width+'px',height:r.height+'px',fontSize:getComputedStyle(src).fontSize});document.body.appendChild(gh);
+    dg.gh=gh;dg.w=r.width;dg.h=r.height;dg.el.classList.add('src');asr=requestAnimationFrame(xScroll)}
+  e.preventDefault();xMove()},{passive:false});
+const xEnd=drop=>{const d=dg;dg=null;cancelAnimationFrame(asr);if(!d||!d.on)return;d.gh.remove();d.el.classList.remove('src');if(d.tg)d.tg.classList.remove('tgt');
+  supp=true;setTimeout(()=>{supp=false});if(!drop||!d.tg)return;
+  if(d.tg.id==='xbank'){if(d.from!=null){xBack(d.from);xAfter()}return}
+  xPut(d.t,+d.tg.dataset.b,d.from);xAfter()};
+document.addEventListener('pointerup',e=>{if(dg&&e.pointerId===dg.id)xEnd(true)});
+document.addEventListener('pointercancel',e=>{if(dg&&e.pointerId===dg.id)xEnd(false)});
+
+/* crossword generator: random interlocking lines "a op b = c" on a lattice of number cells */
+const xCfg=S=>{const ops=opsOf(S);
+  if(S.t==='b'){const neg=S.nums.has('שליליים');return{ops,lim:12,cap:200,neg,L:neg?4:3,sm:()=>R(1,12),dv:()=>R(2,12)}}
+  const D=S.D,cap=[0,99,999,9999,99999][D];return{ops,lim:10**D-1,cap,neg:false,L:(''+cap).length,sm:()=>rdD(D),dv:()=>Math.max(2,rdD(Math.min(D,2)))}};
+const xSign=(P,v)=>P.neg&&coin(.4)?-v:v;
+const xDiv=n=>{n=Math.abs(n);const d=[];for(let i=2;i*2<=n;i++)if(n%i===0)d.push(i);return d.length?pick(d):null};
+const xCalc=(o,i,[a,b,c])=>{
+  if(i===2)return o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:a/b;
+  if(i===0)return o==='+'?c-b:o==='−'?c+b:o==='×'?c/b:b*c;
+  return o==='+'?c-a:o==='−'?a-c:o==='×'?c/a:a/c};
+const xOk=(o,v,fx,P,rl)=>{
+  for(let i=0;i<3;i++){const x=v[i];if(!Number.isInteger(x)||!x||Math.abs(x)>P.cap||(!P.neg&&x<0))return false;
+    if(i<2&&fx[i]==null&&!rl&&Math.abs(x)>P.lim)return false}
+  if(o==='×'&&(Math.abs(v[0])<2||Math.abs(v[1])<2))return false;
+  if(o==='÷'&&(Math.abs(v[1])<2||Math.abs(v[2])<2))return false;
+  return true};
+const xVals=(P,res)=>{const top=res?P.cap:P.lim;let a;
+  if(top<=999){a=[];for(let x=1;x<=top;x++){a.push(x);if(P.neg)a.push(-x)}}
+  else{a=[];for(let i=0;i<160;i++)a.push(xSign(P,res&&coin()?R(1,top):P.sm()))}
+  return shuffle(a)};
+/* up to m random ways to complete one line, given its known numbers */
+const xSols=(fx,P,rl,m)=>{const fr=[0,1,2].filter(i=>fx[i]==null),out=[];
+  if(fr.length===3){for(let t=0;t<30&&out.length<m;t++){const f=fx.slice();f[R(0,1)]=xSign(P,P.sm());out.push(...xSols2(f,P,rl,fx,1))}return out}
+  if(fr.length===1){for(const o of shuffle(P.ops.slice())){const v=fx.slice();v[fr[0]]=xCalc(o,fr[0],v);if(xOk(o,v,fx,P,rl))out.push({o,v})}return out}
+  return xSols2(fx,P,rl,fx,m)};
+const xSols2=(f,P,rl,fx,m)=>{const fr=[0,1,2].filter(i=>f[i]==null),out=[];
+  const sis=shuffle(fr.slice()).sort((p,q)=>(p===2)-(q===2));
+  for(const o of shuffle(P.ops.slice())){for(const si of sis){const ci=fr.find(i=>i!==si);
+      for(const x of xVals(P,si===2)){const v=f.slice();v[si]=x;v[ci]=xCalc(o,ci,v);if(xOk(o,v,fx,P,rl)){out.push({o,v});if(out.length>=m)return out}}}
+    if(out.length&&coin(.5))return out}
+  return out};
+/* shape: lines never touch end to end, cross only at number cells, and can be filled in an order where each line has at most 2 known numbers */
+const xShape=(NC,NR,maxE)=>{const es=[],occ=new Map(),K=(r,c)=>r*32+c;
+  const ns=e=>[0,1,2].map(i=>e.d==='h'?[e.R,e.C+i]:[e.R+i,e.C]),dl=e=>e.d==='h'?[[e.R,e.C-1],[e.R,e.C+3]]:[[e.R-1,e.C],[e.R+3,e.C]];
+  const nb=j=>{const s=new Set();ns(es[j]).forEach(([r,c])=>occ.get(K(r,c)).forEach(x=>{if(x!==j)s.add(x)}));return s};
+  const degen=()=>{const left=new Set(es.map((_,j)=>j));let go=true;while(go&&left.size){go=false;for(const j of left)if([...nb(j)].filter(x=>left.has(x)).length<=2){left.delete(j);go=true}}return!left.size};
+  const can=e=>{if(e.R<0||e.C<0||(e.d==='h'?e.C+2>=NC||e.R>=NR:e.R+2>=NR||e.C>=NC))return false;
+    const n=ns(e);if(dl(e).some(([r,c])=>occ.has(K(r,c))))return false;
+    let sh=0;for(const[r,c]of n){const o=occ.get(K(r,c));if(!o)continue;if(o.length>1||es[o[0]].d===e.d)return false;sh++}
+    if(es.length&&!sh)return false;
+    for(const f of es)if(dl(f).some(([r,c])=>n.some(([a,b])=>a===r&&b===c)))return false;
+    return true};
+  const add=e=>{es.push(e);ns(e).forEach(([r,c])=>{const k=K(r,c);occ.set(k,(occ.get(k)||[]).concat(es.length-1))})};
+  const pop=()=>{const e=es.pop();ns(e).forEach(([r,c])=>{const k=K(r,c),o=occ.get(k);o.pop();if(!o.length)occ.delete(k)})};
+  add(coin()?{d:'h',R:R(0,NR-1),C:R(0,NC-3)}:{d:'v',R:R(0,NR-3),C:R(0,NC-1)});
+  for(let t=0;t<2000&&es.length<maxE;t++){const sg=[...occ].filter(([,o])=>o.length===1);if(!sg.length)break;
+    const[k,o]=pick(sg),r=Math.floor(k/32),c=k%32,d=es[o[0]].d==='h'?'v':'h',i=R(0,2),e=d==='h'?{d,R:r,C:c-i}:{d,R:r-i,C:c};
+    if(can(e)){add(e);if(!degen())pop()}}
+  return{es,ns,nb}};
+/* blanks: a set of number cells so that every line has exactly one */
+const xBlanks=(es,ns)=>{const key=([r,c])=>r+','+c,own={};es.forEach((e,j)=>ns(e).forEach(p=>{(own[key(p)]=own[key(p)]||[]).push(j)}));
+  const B=new Set(),ord=shuffle(es.map((_,j)=>j));
+  const cnt=j=>ns(es[j]).filter(p=>B.has(key(p))).length;
+  const rec=q=>{if(q===ord.length)return true;const j=ord[q],c=cnt(j);if(c>1)return false;if(c===1)return rec(q+1);
+    const cand=shuffle(ns(es[j]).slice());cand.sort((p,q)=>own[key(p)].length-own[key(q)].length);
+    for(const p of cand){const k=key(p);if(own[k].some(x=>cnt(x)>0))continue;B.add(k);if(rec(q+1))return true;B.delete(k)}
+    return false};
+  return rec(0)?B:null};
+const xFill=(sh,P,rl)=>{const{es,ns,nb}=sh,key=([r,c])=>r+","+c;
+  const left=new Set(es.map((_,j)=>j)),ord=[];while(left.size){const j=[...left].find(x=>[...nb(x)].filter(y=>left.has(y)).length<=2);left.delete(j);ord.unshift(j)}
+  const val={},ops=[];let bud=300;
+  const rec=q=>{if(q===ord.length)return true;if(--bud<0)return false;const j=ord[q],n=ns(es[j]).map(key),fx=n.map(k=>val[k]??null);
+    for(const s of xSols(fx,P,rl,4)){n.forEach((k,i)=>{if(fx[i]==null)val[k]=s.v[i]});ops[j]=s.o;if(rec(q+1))return true;n.forEach((k,i)=>{if(fx[i]==null)delete val[k]});if(bud<0)return false}
+    return false};
+  return rec(0)?{val,ops}:null};
+const makeXW=(S,cols)=>{const P=xCfg(S),NC=(cols+1)>>1,NR=NC+3,goal=Math.round(NC*NR*.4);
+  let best=null;const t0=Date.now();
+  for(const g of [goal,Math.round(goal*.7),Math.round(goal*.45),4]){
+    for(let t=0;t<30&&!best;t++){if((g===goal&&Date.now()-t0>150)||(g>4&&Date.now()-t0>400))break;const sh=xShape(NC,NR,g);if(sh.es.length<Math.max(3,Math.round(g*.7)))continue;
+      const B=xBlanks(sh.es,sh.ns);if(!B)continue;const f=xFill(sh,P,false)||xFill(sh,P,true);if(f)best={sh,B,f}}
+    if(best)break}
+  if(!best){const one=[{d:"h",R:0,C:0}],sh={es:one,ns:e=>[0,1,2].map(i=>[e.R,e.C+i]),nb:()=>new Set()};
+    best={sh,B:new Set(["0,2"]),f:xFill(sh,P,true)||xFill(sh,{...P,ops:["+"]},true)}}
+  const{sh:{es,ns},B,f:{val,ops}}=best,key=([r,c])=>r+','+c;
+  let r0=99,c0=99,r1=0,c1=0;es.forEach(e=>ns(e).forEach(([r,c])=>{r0=Math.min(r0,r);c0=Math.min(c0,c);r1=Math.max(r1,r);c1=Math.max(c1,c)}));
+  const W=2*(c1-c0)+1,H=2*(r1-r0)+1,cells=Array(W*H).fill(null),bi={},bl=[];
+  es.forEach((e,j)=>ns(e).forEach((p,i)=>{const r=2*(p[0]-r0),c=2*(p[1]-c0),k=key(p);
+    if(B.has(k)){if(bi[k]==null){bi[k]=bl.length;bl.push(val[k])}cells[r*W+c]={k:'b',b:bi[k]}}else cells[r*W+c]={k:'n',v:val[k]};
+    if(i<2){const rr=e.d==='v'?r+1:r,cc=e.d==='h'?c+1:c;cells[rr*W+cc]={k:'o',s:i===0?ops[j]:'='}}}));
+  for(let r=1;r<H;r+=2)for(let c=1;c<W;c+=2)if(cells[(r-1)*W+c]&&cells[(r+1)*W+c]&&cells[r*W+c-1]&&cells[r*W+c+1])cells[r*W+c]={k:'x'};
+  return{W,H,cells,bl,tiles:shuffle(bl.map((_,i)=>i)).map(i=>bl[i]),pl:bl.map(()=>null),sel:null,done:false}};
+
 /* ---- language ---- */
 const CHK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 const applyLang=()=>{const L=LD(),h=document.documentElement;h.lang=LG;h.dir=L.dir;document.title=L.ui.title;
@@ -1134,18 +1330,21 @@ $('next').addEventListener('click',()=>nq());
 $('gear').addEventListener('click',()=>goto('set'));
 $('again').addEventListener('click',()=>start());
 $('toset').addEventListener('click',()=>goto('set'));
-document.addEventListener('keydown',e=>{if($('play').hidden||!rd||!rd.q||e.metaKey||e.ctrlKey||e.altKey)return;
+document.addEventListener('keydown',e=>{if($('play').hidden||!rd||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(rd.xw){if(rd.ans&&e.key==='Enter'){e.preventDefault();nq()}else if(e.key==='Escape'&&rd.xw.sel!=null){rd.xw.sel=null;renderXW()}return}
+  if(!rd.q)return;
   if(rd.ans){if(e.key==='Enter'){e.preventDefault();nq()}return}
   if(rd.opts){const n=+e.key;if(n>=1&&n<=rd.opts.length)pickC(n-1);return}
   const mp={Backspace:'bs',Enter:'ok','-':'-','/':'/','.':'.'},k=/^\d$/.test(e.key)?e.key:mp[e.key];
   if(k){e.preventDefault();press(k)}else if(e.key==='Tab'&&rd.q.A.k==='p'){e.preventDefault();rd.act=1-rd.act;paintF()}});
-window.addEventListener('resize',()=>{if(!$('play').hidden)fit()});
+window.addEventListener('resize',()=>{if(!$('play').hidden){fit();sizeXW()}});
 
-const boot=d=>{const sv=load();st=(d&&valid(d.st)&&d.st)||(valid(sv)&&sv)||{t:'a',l:0,sel:preset('a',0,'10')};
+const boot=d=>{const sv=fixM(load());if(d)fixM(d.st);st=(d&&valid(d.st)&&d.st)||(valid(sv)&&sv)||{t:'a',l:0,sel:preset('a',0,'10'),mode:MODE[0]};
   LG=LANGS[st.lang]?st.lang:LANGS[sv&&sv.lang]?sv.lang:'he';st.lang=LG;applyLang();
-  if(d&&d.rd&&!d.rd.over&&d.rd.cfg===cfgKey()){rd={...d.rd,S:sets(st),gens:elig(st),last:''};if(rd.gens.length){goto('play');nq();return}}
+  if(d&&d.rd&&!d.rd.over&&d.rd.cfg===cfgKey()&&d.rd.xw){rd={...d.rd,S:sets(st),gens:[],last:'',ans:d.rd.xw.done};goto('play');showXW();return}
+  if(d&&d.rd&&!d.rd.over&&d.rd.cfg===cfgKey()&&!d.rd.xw&&!xwOn()){rd={...d.rd,S:sets(st),gens:elig(st),last:''};if(rd.gens.length){goto('play');nq();return}}
   rd=null;goto('set')};
-window.claude?.hot?.snapshot?.(()=>({st,rd:rd&&{i:rd.i,ok:rd.ok,n:rd.n,cfg:rd.cfg,over:rd.over}}));
+window.claude?.hot?.snapshot?.(()=>({st,rd:rd&&{i:rd.i,ok:rd.ok,n:rd.n,cfg:rd.cfg,over:rd.over,xw:rd.xw||null}}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
