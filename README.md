@@ -2,7 +2,7 @@
 
 A phone-friendly web app for practicing math, from first-grade arithmetic to high-school topics.
 
-**Open the app:** https://YOUR-USERNAME.github.io/REPOSITORY-NAME/
+**Open the app:** https://appsterix.github.io/math-games/
 
 ## What it does
 
