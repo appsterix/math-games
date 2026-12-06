@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>משחקי מתמטיקה</title>
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
 <style>
@@ -27,6 +29,9 @@ button{font-family:inherit}
 .in{max-width:560px;margin:0 auto}
 #set{background:var(--cover);color:var(--covInk);padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .stk{background:var(--paper);color:var(--ink);border-radius:14px;padding:16px 18px 12px;margin:6px 0 4px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hd{display:flex;align-items:center;gap:10px}
+.appi{flex:none;display:block;width:36px;height:36px}
+.stk.hd h1{font-size:clamp(26px,8vw,34px)}
 .stk h1{font:400 34px/1.05 'Secular One',Rubik,sans-serif;margin:0;color:var(--pen);letter-spacing:-.01em}
 .stk p{margin:10px 0 0;padding-top:8px;border-top:1.5px dashed var(--line);font-size:17px;font-weight:500;color:var(--ink)}
 .top{display:flex;justify-content:flex-end;margin-bottom:8px}
@@ -96,9 +101,8 @@ sup,sub{font-size:.6em;line-height:0}
 .sys{display:inline-block;font-size:.82em;line-height:1.6;text-align:left}
 .int{display:inline-flex;align-items:center;margin-inline-end:.15em}
 .lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.45em;line-height:1;height:2.6em;margin-inline-start:.05em}
-.qf{display:flex;justify-content:center}
-.qf svg{direction:ltr;width:100%;max-width:340px;height:auto;max-height:240px;overflow:visible;font:500 15px Rubik,sans-serif}
-.qf svg.pl{max-height:290px}
+.qf{display:flex;justify-content:center;padding-block:12px}
+.qf svg{direction:ltr;flex:none;max-width:none;overflow:visible;font:500 15px Rubik,sans-serif}
 .qf text{fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
 .qf text.qk{fill:var(--pen);font-size:18px}
 .qf text.tk{font-size:13px;fill:var(--soft)}
@@ -199,7 +203,7 @@ sup,sub{font-size:.6em;line-height:0}
 <main id="set" class="scr">
   <div class="in">
     <div class="top"><div class="lgw"><button type="button" id="lgb" class="lgb" aria-expanded="false" aria-controls="lgm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="lgn">עברית</span><svg class="car" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="lgm" class="lgm" hidden></div></div></div>
-    <div class="stk"><h1 data-i="title">משחקי מתמטיקה</h1></div>
+    <div class="stk hd"><svg class="appi" width="44" height="44" viewBox="0 0 512 512" aria-hidden="true"><clipPath id="appc"><rect width="512" height="512" rx="112"/></clipPath><g clip-path="url(#appc)"><rect width="512" height="512" fill="#1f3fc4"/><path d="M64 0V512M128 0V512M192 0V512M256 0V512M320 0V512M384 0V512M448 0V512M0 64H512M0 128H512M0 192H512M0 256H512M0 320H512M0 384H512M0 448H512" stroke="#fff" stroke-opacity=".18" stroke-width="5"/></g><path d="M176 185a80 80 0 1 1 120 69c-26 15-40 30-40 59v14" fill="none" stroke="#ffd84d" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="403" r="32" fill="#ffd84d"/></svg><h1 data-i="title">משחקי מתמטיקה</h1></div>
     <h2 class="lbl" data-i="mode">מצב משחק</h2>
     <div class="seg two" id="mode"></div>
     <h2 class="lbl" data-i="trk">מסלול</h2>
@@ -343,35 +347,42 @@ const rdD=D=>{const k=R(1,D);return R(k===1?1:10**(k-1),10**k-1)};
 
 /* drawings */
 const f1=v=>Math.round(v*10)/10;
-const VB=(w,h,b,c='')=>`<svg viewBox="0 0 ${w} ${h}"${c?` class="${c}"`:''} aria-hidden="true">${b}</svg>`;
+/* drawings are drawn at actual size on the notebook grid: GC px is one square, and corners and straight edges sit on grid points and lines (alignFig puts the grid points on the page's lines) */
+const GC=24,gsn=v=>Math.round(v/GC)*GC;
+const VB=(w,h,b,c='',x0=0,y0=0)=>`<svg viewBox="${x0} ${y0} ${w} ${h}" width="${w}" height="${h}"${c?` class="${c}"`:''} aria-hidden="true">${b}</svg>`;
 const tx=(x,y,s,a='middle',c='')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" dominant-baseline="central"${s==='?'?' class="qk"':c?` class="${c}"`:''}>${s}</text>`;
 const figPoly=(pts,labs,o={})=>{
-  const W=300,H=200,P=42,xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0||1,h=Math.max(...ys)-y0||1;
-  const r=Math.min(3,Math.max(1/3,w/h)),BW=W-2*P,BH=H-2*P,DW=r>BW/BH?BW:BH*r,DH=DW/r,sx=DW/w,sy=DH/h,ox=(W-DW)/2,oy=(H-DH)/2;
-  const T=([x,y])=>[ox+(x-x0)*sx,H-oy-(y-y0)*sy],q=pts.map(T),N=q.length;
+  const W=11*GC,H=8*GC,xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0||1,h=Math.max(...ys)-y0||1;
+  /* the shape's box in whole squares, at most 7 by 5; every corner goes to the nearest grid point */
+  const r=Math.min(3,Math.max(1/3,w/h)),BW=7*GC,BH=5*GC,DW=r>BW/BH?BW:BH*r,DH=DW/r,cw=Math.max(2,Math.round(DW/GC)),ch=Math.max(2,Math.round(DH/GC)),sx=cw*GC/w,sy=ch*GC/h,ox=gsn((W-cw*GC)/2),oy=gsn((H-ch*GC)/2);
+  const T=([x,y])=>[gsn(ox+(x-x0)*sx),gsn(H-oy-(y-y0)*sy)],q=pts.map(T),N=q.length;
   const cx0=q.reduce((s,p)=>s+p[0],0)/N,cy0=q.reduce((s,p)=>s+p[1],0)/N;
   const unit=(p,v,l)=>{const dx=v[0]-p[0],dy=v[1]-p[1],d=Math.hypot(dx,dy)||1;return[dx/d*l,dy/d*l]};
   let b=`<polygon class="shp" points="${q.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}"/>`;
-  if(o.right!=null){const p=q[o.right],[ux,uy]=unit(p,q[(o.right+1)%N],13),[vx,vy]=unit(p,q[(o.right+N-1)%N],13);b+=`<path class="thin" d="M${f1(p[0]+ux)} ${f1(p[1]+uy)}L${f1(p[0]+ux+vx)} ${f1(p[1]+uy+vy)}L${f1(p[0]+vx)} ${f1(p[1]+vy)}"/>`}
-  if(o.h){const t=T([o.h.x,o.h.y]),u=T([o.h.x,0]);b+=`<line class="dash" x1="${f1(t[0])}" y1="${f1(t[1])}" x2="${f1(u[0])}" y2="${f1(u[1])}"/><path class="thin" d="M${f1(u[0])} ${f1(u[1]-10)}h10v10"/>`+tx(t[0]+8,(t[1]+u[1])/2,o.h.l,'start')}
+  if(o.right!=null){const p=q[o.right],[ux,uy]=unit(p,q[(o.right+1)%N],12),[vx,vy]=unit(p,q[(o.right+N-1)%N],12);b+=`<path class="thin" d="M${f1(p[0]+ux)} ${f1(p[1]+uy)}L${f1(p[0]+ux+vx)} ${f1(p[1]+uy+vy)}L${f1(p[0]+vx)} ${f1(p[1]+vy)}"/>`}
+  if(o.h){const t=T([o.h.x,o.h.y]),u=T([o.h.x,0]);b+=`<line class="dash" x1="${f1(t[0])}" y1="${f1(t[1])}" x2="${f1(u[0])}" y2="${f1(u[1])}"/><path class="thin" d="M${f1(u[0])} ${f1(u[1]-12)}h12v12"/>`+tx(t[0]+8,(t[1]+u[1])/2,o.h.l,'start')}
   if(o.ang){const p=q[o.ang.v],a=q[(o.ang.v+1)%N],c=q[(o.ang.v+N-1)%N],a1=Math.atan2(a[1]-p[1],a[0]-p[0]),a2=Math.atan2(c[1]-p[1],c[0]-p[0]);let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const r=26,e=a1+d,mid=a1+d/2;
     b+=`<path class="thin" d="M${f1(p[0]+r*Math.cos(a1))} ${f1(p[1]+r*Math.sin(a1))}A${r} ${r} 0 0 ${d>0?1:0} ${f1(p[0]+r*Math.cos(e))} ${f1(p[1]+r*Math.sin(e))}"/>`+tx(p[0]+(r+20)*Math.cos(mid),p[1]+(r+20)*Math.sin(mid),o.ang.l)}
   labs.forEach((l,i)=>{if(l==null)return;const p=q[i],n=q[(i+1)%N],mx=(p[0]+n[0])/2,my=(p[1]+n[1])/2;let dx=n[1]-p[1],dy=p[0]-n[0];const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;if((mx-cx0)*dx+(my-cy0)*dy<0){dx=-dx;dy=-dy}b+=tx(mx+dx*15,my+dy*15,l,Math.abs(dx)<.4?'middle':dx>0?'start':'end')});
   return VB(W,H,b)};
 const figRect=(w,h,lw,lh)=>figPoly([[0,0],[w,0],[w,h],[0,h]],[lw,lh,null,null]);
 const figTri3=(a,b,c)=>{const x=(b*b+c*c-a*a)/(2*c),y=Math.sqrt(Math.max(b*b-x*x,1));return figPoly([[0,0],[c,0],[x,y]],[''+c,''+a,''+b])};
-const figCircle=l=>VB(300,200,`<circle class="shp" cx="150" cy="100" r="72"/><line class="seg" x1="150" y1="100" x2="222" y2="100"/><circle class="pt" cx="150" cy="100" r="4"/>`+tx(186,84,l));
-const figBox=(a,b,c)=>VB(300,200,`<path class="dash" d="M70 165L120 130H250M120 130V40"/><path class="shp" d="M70 75H200V165H70Z"/><path class="shp" d="M70 75L120 40H250L200 75Z"/><path class="shp" d="M200 75L250 40V130L200 165Z"/>`+tx(135,182,a)+tx(58,120,c,'end')+tx(238,160,b,'start'));
-const figCyl=(r,h)=>VB(300,200,`<path class="shp" d="M80 40V160A70 18 0 0 0 220 160V40"/><ellipse class="shp" cx="150" cy="40" rx="70" ry="18"/><path class="dash" d="M80 160A70 18 0 0 1 220 160"/><line class="seg" x1="150" y1="40" x2="220" y2="40"/><circle class="pt" cx="150" cy="40" r="3.5"/>`+tx(230,40,r,'start')+tx(232,100,h,'start'));
-const figPlane=(pts,o={})=>{const U=20,O=140,P=(x,y)=>[O+x*U,O-y*U];let b='';
-  for(let i=-6;i<=6;i++){const p=O+i*U;b+=`<line class="gl" x1="${p}" y1="20" x2="${p}" y2="260"/><line class="gl" x1="20" y1="${p}" x2="260" y2="${p}"/>`}
-  b+=`<line class="ax" x1="12" y1="${O}" x2="268" y2="${O}"/><line class="ax" x1="${O}" y1="268" x2="${O}" y2="12"/>`;
-  [-6,-4,-2,2,4,6].forEach(i=>{b+=tx(O+i*U,O+13,sN(i),'middle','tk')+tx(O-7,O-i*U,sN(i),'end','tk')});
+/* circle: centre on a grid point, radius 3 squares */
+const figCircle=l=>VB(11*GC,8*GC,`<circle class="shp" cx="120" cy="96" r="72"/><line class="seg" x1="120" y1="96" x2="192" y2="96"/><circle class="pt" cx="120" cy="96" r="4"/>`+tx(156,80,l));
+/* box: front face 5 by 4 squares, depth 2 squares along the diagonals */
+const figBox=(a,b,c)=>VB(11*GC,8*GC,`<path class="dash" d="M48 168L96 120H216M96 120V24"/><path class="shp" d="M48 72H168V168H48Z"/><path class="shp" d="M48 72L96 24H216L168 72Z"/><path class="shp" d="M168 72L216 24V120L168 168Z"/>`+tx(108,184,a)+tx(36,120,c,'end')+tx(204,156,b,'start'));
+/* cylinder: sides on grid lines, radius 3 squares, height 5 squares */
+const figCyl=(r,h)=>VB(11*GC,8*GC,`<path class="shp" d="M48 48V168A72 18 0 0 0 192 168V48"/><ellipse class="shp" cx="120" cy="48" rx="72" ry="18"/><path class="dash" d="M48 168A72 18 0 0 1 192 168"/><line class="seg" x1="120" y1="48" x2="192" y2="48"/><circle class="pt" cx="120" cy="48" r="3.5"/>`+tx(202,48,r,'start')+tx(202,108,h,'start'));
+/* coordinate plane: one unit is one square of the notebook, origin at (0, 0) */
+const figPlane=(pts,o={})=>{const U=GC,E=6*U,P=(x,y)=>[x*U,-y*U];let b='';
+  for(let i=-6;i<=6;i++){const p=i*U;b+=`<line class="gl" x1="${p}" y1="${-E}" x2="${p}" y2="${E}"/><line class="gl" x1="${-E}" y1="${p}" x2="${E}" y2="${p}"/>`}
+  b+=`<line class="ax" x1="${-E-8}" y1="0" x2="${E+8}" y2="0"/><line class="ax" x1="0" y1="${E+8}" x2="0" y2="${-E-8}"/>`;
+  [-6,-4,-2,2,4,6].forEach(i=>{b+=tx(i*U,13,sN(i),'middle','tk')+tx(-7,-i*U,sN(i),'end','tk')});
   if(o.seg){const[a,c]=pts.map(p=>P(p.x,p.y));b+=`<line class="seg" x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}"/>`}
-  if(o.vec){const[x,y]=P(o.vec[0],o.vec[1]),th=Math.atan2(y-O,x-O),hd=s=>`${f1(x-14*Math.cos(th+s))},${f1(y-14*Math.sin(th+s))}`;
-    b+=`<line class="vec" x1="${O}" y1="${O}" x2="${f1(x-8*Math.cos(th))}" y2="${f1(y-8*Math.sin(th))}"/><polygon class="ah" points="${x},${y} ${hd(.42)} ${hd(-.42)}"/>`+tx((O+x)/2-14*Math.sin(th),(O+y)/2+14*Math.cos(th),'v')}
+  if(o.vec){const[x,y]=P(o.vec[0],o.vec[1]),th=Math.atan2(y,x),hd=s=>`${f1(x-14*Math.cos(th+s))},${f1(y-14*Math.sin(th+s))}`;
+    b+=`<line class="vec" x1="0" y1="0" x2="${f1(x-8*Math.cos(th))}" y2="${f1(y-8*Math.sin(th))}"/><polygon class="ah" points="${x},${y} ${hd(.42)} ${hd(-.42)}"/>`+tx(x/2-14*Math.sin(th),y/2+14*Math.cos(th),'v')}
   pts.forEach(p=>{const[x,y]=P(p.x,p.y),a=p.x>2?'end':p.x<-2?'start':'middle';b+=`<circle class="pt" cx="${x}" cy="${y}" r="4.5"/>`+tx(x+(a==='end'?-8:a==='start'?8:0),y+(p.y>=4?17:-15),`${p.l}(${sN(p.x)}, ${sN(p.y)})`,a)});
-  return VB(280,280,b,'pl')};
+  return VB(2*E+16,2*E+16,b,'pl',-E-8,-E-8)};
 
 /* ---- languages ---- */
 const ORDER=['en','he','fr','it','ru'],ENN={he:'Hebrew',en:'English',fr:'French',it:'Italian',ru:'Russian'};
@@ -1338,7 +1349,8 @@ ru:{
 const HT=k=>(HX[LG]||HX.en)[k]??HX.en[k]??'';
 let LG='he';
 const LD=()=>LANGS[LG];
-const T=(k,p={})=>{const f=LD().t[k]??LANGS.he.t[k];return typeof f==='function'?f(p):f};
+let TK=[];
+const T=(k,p={})=>{TK.push(k);const f=LD().t[k]??LANGS.he.t[k];return typeof f==='function'?f(p):f};
 const UI=k=>LD().ui[k]??LANGS.he.ui[k];
 const O=s=>LD().o?.[s]??s;
 const who=()=>{const f=coin()?1:0;return{f,n:pick(LD().names[f])}};
@@ -1715,10 +1727,22 @@ $('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 const start=()=>{const xm=xwOn();rd={cfg:cfgKey(),S:sets(st),gens:xm?[]:elig(st),i:0,ok:0,n:+st.sel.round,over:false,last:''};
   if(xm){if(!opsOf(rd.S).length)return;rd.xw=makeXW(rd.S,xCols(rd.S));rd.n=rd.xw.bl.length;goto('play');showXW();return}
   if(!rd.gens.length)return;goto('play');nq()};
-const genQ=()=>{const{gens,S}=rd,tot=gens.reduce((s,x)=>s+x.w,0);
-  for(let i=0;i<40;i++){let r=Math.random()*tot,gn=gens[gens.length-1];for(const x of gens){r-=x.w;if(r<=0){gn=x;break}}
-    try{const q=gn.make(S,!S.k),sig=(q.t||'')+(q.m||'')+(q.fig||'');if(sig===rd.last&&i<39)continue;rd.last=sig;return q}catch(e){if(e!==0)console.error(e)}}
-  return{m:'2 + 3 = '+Q,A:{k:'n',v:F(5)},h:'add',s:['2 + 3 = 5']}};
+/* the next question: never the same question as the last one, and never the same kind (generator, story, method) when the options allow
+   another kind; among a few random candidates, the kind seen longest ago in this round wins, so kinds take turns */
+const genQ=()=>{const{gens,S}=rd,tot=gens.reduce((s,x)=>s+x.w,0),seen=rd.seen||(rd.seen={}),cs=[],fresh=c=>!c.rp&&c.kd!==rd.kd;
+  for(let i=0;i<80&&!(cs.length>=8&&cs.some(fresh));i++){let r=Math.random()*tot,gn=gens[gens.length-1];for(const x of gens){r-=x.w;if(r<=0){gn=x;break}}
+    TK=[];try{const q=gn.make(S,!S.k),sig=(q.t||'')+(q.m||'')+(q.fig||'');if(cs.some(c=>c.sig===sig))continue;
+      cs.push({q,sig,rp:sig===rd.last,kd:gens.indexOf(gn)+'|'+TK.join()+'|'+[].concat(q.h||[]).join()})}catch(e){if(e!==0)console.error(e)}}
+  if(!cs.length)return{m:'2 + 3 = '+Q,A:{k:'n',v:F(5)},h:'add',s:['2 + 3 = 5']};
+  const age=c=>c.rp?2e9:c.kd===rd.kd?1e9:(seen[c.kd]??-1),c=cs.reduce((x,y)=>age(y)<age(x)?y:x);
+  seen[c.kd]=rd.i;rd.kd=c.kd;rd.last=c.sig;return c.q};
+/* drawings sit on the notebook grid: shift the drawing by less than one square so its grid points fall on the page's grid lines
+   (the page grid starts at the corner of #play; a line is the first pixel of each square, so a drawing's line goes half a pixel in) */
+const alignFig=()=>{const sv=$('qf').firstElementChild;if(!sv||sv.tagName.toLowerCase()!=='svg'||$('play').hidden)return;
+  sv.style.transform='';const r=sv.getBoundingClientRect(),p=$('play').getBoundingClientRect(),f=$('qf').getBoundingClientRect(),vb=sv.viewBox.baseVal,b=sv.getBBox(),md=v=>((v%GC)+GC)%GC;
+  let dx=md(p.left+.5-(r.left-vb.x)),dy=md(p.top+.5-(r.top-vb.y));
+  const cx=r.left+(b.x-vb.x)+b.width/2,want=f.left+f.width/2;if(Math.abs(cx+dx-GC-want)<Math.abs(cx+dx-want))dx-=GC;if(dy>GC/2)dy-=GC;
+  sv.style.transform=`translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)`};
 const plain=h=>h.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
 const KD={bs:'⌫','-':MI},KL={bs:'kbs','-':'kmi','/':'ksl','.':'kdot'};
 const kpH=()=>`<div class="kp" dir="ltr">${['1','2','3','bs','4','5','6','/','7','8','9','-','.','0'].map(k=>`<button type="button" class="k" data-k="${k}"${KL[k]?` aria-label="${UI(KL[k])}"`:''}>${KD[k]||k}</button>`).join('')}<button type="button" class="k go" data-k="ok">${UI('check')}</button></div>`;
@@ -1746,7 +1770,7 @@ const nq=()=>{clr();if(rd.i>=rd.n){summary();return}
     $('choices').className=k===5&&short?'two':'';
     $('choices').innerHTML=o.map((x,i)=>`<button type="button" class="ch" data-i="${i}"><span class="m" dir="ltr">${fmtA(A,x)}</span></button>`).join('');$('free').innerHTML=''}
   else{rd.opts=null;$('choices').innerHTML='';$('free').innerHTML=`<div class="frow" dir="ltr">${freeHTML(A)}</div>${kpH()}`;paintF()}
-  requestAnimationFrame(fit)};
+  requestAnimationFrame(()=>{fit();alignFig()})};
 const done=good=>{rd.ans=true;if(good)rd.ok++;rd.i++;const A=rd.q.A,fb=$('fb');
   fb.className='fb '+(good?'ok':'bad');fb.innerHTML=good?UI('ok'):`${UI('bad')} <span class="m" dir="ltr">${fmtA(A,A.v)}</span>`;fb.hidden=false;head();$('hintb').hidden=true;
   if(!good&&rd.q.s&&rd.q.s.length){$('sol').innerHTML=`<h3>${UI('solH')}</h3>`+solR(rd.q.s);$('sol').hidden=false}
@@ -1963,6 +1987,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lgm').hidden){e
 $('choices').addEventListener('click',e=>{const b=e.target.closest('.ch');if(b)pickC(+b.dataset.i)});
 $('free').addEventListener('click',e=>{if(rd.ans)return;const f=e.target.closest('.fld');if(f){rd.act=+f.dataset.f;paintF();return}const k=e.target.closest('.k');if(k)press(k.dataset.k)});
 $('next').addEventListener('click',()=>nq());
+/* keep the drawing on the grid when anything around it changes size (fonts, feedback, hint, rotating the phone) */
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(alignFig));[$('play'),$('sheet'),...$('sheet').children].forEach(e=>ro.observe(e))}
 $('hintb').addEventListener('click',()=>{if(!rd||!rd.q||rd.ans)return;const h=$('hint');h.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><div>'+[].concat(rd.q.h||[]).map(k=>'<p>'+HT(k)+'</p>').join('')+'</div>';h.hidden=false;$('hintb').hidden=true;h.focus({preventScroll:true})});
 $('gear').addEventListener('click',()=>goto('set'));
 $('again').addEventListener('click',()=>start());
