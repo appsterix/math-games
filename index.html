@@ -13,8 +13,8 @@
    COLOUR cover pen-blue #1f3fc4, white grid paper, highlighter yellow #ffd84d for start, red margin #d93a3f; night navy
    TYPE Secular One for titles and big numbers + Rubik for text and maths
    LAYOUT one column up to 560px; settings: label, track, level, options, sticky start; practice: bar, page, answers at thumb */
-:root{--cover:#1f3fc4;--covInk:#fff;--covSoft:#d3dcff;--covLine:rgba(255,255,255,.5);--chipOn:#fff;--chipOnInk:#1f3fc4;--hi:#ffd84d;--hiInk:#14205a;--paper:#fff;--grid:#dde6f6;--ink:#14205a;--soft:#56618f;--pen:#1f3fc4;--penInk:#fff;--line:#c6d1ea;--red:#d93a3f;--ok:#13804a;--okBg:#e2f5ea;--badBg:#fde5e6;--key:#f3f6fd;--fill:rgba(31,63,196,.1)}
-@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--cover:light-dark(#1f3fc4,#0b1235);--covSoft:light-dark(#d3dcff,#a9b4e6);--covLine:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.28));--chipOn:light-dark(#fff,#dfe5ff);--chipOnInk:light-dark(#1f3fc4,#0b1235);--paper:light-dark(#fff,#10173a);--grid:light-dark(#dde6f6,#1b2552);--ink:light-dark(#14205a,#e9edff);--soft:light-dark(#56618f,#a6b0da);--pen:light-dark(#1f3fc4,#9bb0ff);--penInk:light-dark(#fff,#0b1235);--line:light-dark(#c6d1ea,#343e74);--red:light-dark(#d93a3f,#ff7a7f);--ok:light-dark(#13804a,#5ad99a);--okBg:light-dark(#e2f5ea,#113526);--badBg:light-dark(#fde5e6,#3d1419);--key:light-dark(#f3f6fd,#18204a);--fill:light-dark(rgba(31,63,196,.1),rgba(155,176,255,.14))}}
+:root{--cover:#1f3fc4;--covInk:#fff;--covSoft:#d3dcff;--covLine:rgba(255,255,255,.5);--chipOn:#fff;--chipOnInk:#1f3fc4;--hi:#ffd84d;--hiInk:#14205a;--paper:#fff;--grid:#dde6f6;--ink:#14205a;--soft:#56618f;--pen:#1f3fc4;--penInk:#fff;--line:#c6d1ea;--red:#d93a3f;--ok:#13804a;--okBg:#e2f5ea;--badBg:#fde5e6;--key:#f3f6fd;--fill:rgba(31,63,196,.1);--hintBg:#fff4c7;--hintInk:#9a6b00}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--cover:light-dark(#1f3fc4,#0b1235);--covSoft:light-dark(#d3dcff,#a9b4e6);--covLine:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.28));--chipOn:light-dark(#fff,#dfe5ff);--chipOnInk:light-dark(#1f3fc4,#0b1235);--paper:light-dark(#fff,#10173a);--grid:light-dark(#dde6f6,#1b2552);--ink:light-dark(#14205a,#e9edff);--soft:light-dark(#56618f,#a6b0da);--pen:light-dark(#1f3fc4,#9bb0ff);--penInk:light-dark(#fff,#0b1235);--line:light-dark(#c6d1ea,#343e74);--red:light-dark(#d93a3f,#ff7a7f);--ok:light-dark(#13804a,#5ad99a);--okBg:light-dark(#e2f5ea,#113526);--badBg:light-dark(#fde5e6,#3d1419);--key:light-dark(#f3f6fd,#18204a);--fill:light-dark(rgba(31,63,196,.1),rgba(155,176,255,.14));--hintBg:light-dark(#fff4c7,#3a3215);--hintInk:light-dark(#9a6b00,#ffd84d)}}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -136,6 +136,19 @@ sup,sub{font-size:.6em;line-height:0}
 .fb.ok{background:var(--okBg);color:var(--ok);font-weight:500}
 .fb.bad{background:var(--badBg);color:var(--red)}
 .fb .m{font-weight:700}
+.hintb{all:unset;box-sizing:border-box;cursor:pointer;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--pen);font-size:16px;font-weight:500}
+.hintb:hover{border-color:var(--pen)}
+.hint{display:flex;gap:8px;align-items:flex-start;background:var(--hintBg);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.55;text-align:start}
+.hint>svg{flex:none;color:var(--hintInk);margin-top:2px}
+.hint p{margin:0}
+.hint p+p{margin-top:6px}
+.sol{background:var(--key);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 12px}
+.sol h3{margin:0 0 4px;font-size:15px;font-weight:500;color:var(--soft);text-align:center}
+.sol .ln{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center;column-gap:.32em;font-size:20px;line-height:1.75;color:var(--ink)}
+.sol .ln>span{max-width:100%}
+.sol .pc{white-space:nowrap}
+.sn{color:var(--soft);font-size:.8em}
+.fr.nb>span:first-child{border-bottom:0}
 #sum{display:grid;place-items:center;background:var(--cover);color:var(--covInk);padding:max(24px,env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
 .sumbox{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .big{font:400 clamp(84px,26vw,128px)/1 'Secular One',Rubik,sans-serif;margin-top:18px}
@@ -210,13 +223,14 @@ sup,sub{font-size:.6em;line-height:0}
     <div class="prog"><div class="pt"><span id="pnum"></span><span id="pscore"></span></div><div class="trk"><i id="pfill"></i></div></div>
     <button type="button" id="gear" aria-label="דף הבית" data-ia="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button>
   </div>
-  <div class="sheet" id="sheet"><div id="xw" dir="ltr" role="group" hidden></div><div id="qt" class="qt"></div><div id="qm" class="qm" dir="ltr"></div><div id="qf" class="qf"></div></div>
+  <div class="sheet" id="sheet"><div id="xw" dir="ltr" role="group" hidden></div><div id="qt" class="qt"></div><div id="qm" class="qm" dir="ltr"></div><div id="qf" class="qf"></div><button type="button" id="hintb" class="hintb" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span data-i="hint">רמז</span></button><div id="hint" class="hint" role="note" tabindex="-1" hidden></div></div>
   <div class="ans" id="ans">
     <p id="xhint" class="xhint" hidden></p>
     <div id="xbank" dir="ltr" role="group" hidden></div>
     <div id="choices"></div>
     <div id="free"></div>
     <div id="fb" class="fb" role="status" hidden></div>
+    <div id="sol" class="sol" hidden></div>
     <div id="xask" class="xask" hidden><button type="button" id="xfix" class="btn btnP" data-i="xwFix">אתקן בעצמי</button><button type="button" id="xshow" class="btn xsec" data-i="xwShow">הצגת התשובות</button></div>
     <button type="button" id="next" class="btn btnP" hidden>הבא</button>
   </div>
@@ -378,7 +392,7 @@ const LANGS={
 he:{name:'עברית',dir:'rtl',tn:{a:'א׳',b:'ב׳',c:'ג׳'},lv:['קל מאוד','קל','בינוני','קשה','קשה מאוד'],
   names:[['איתי','יונתן','עומר','דניאל','אורי'],['נועה','מאיה','תמר','שירה','ליה']],
   mon:{suf:' ₪'},u:{cm:'ס״מ',cm2:'סמ״ר',cm3:'סמ״ק',km:'ק״מ',m2:'מ״ר',g:'גרם'},o:null,
-  ui:{title:'משחקי מתמטיקה',lang:'שפה',trk:'מסלול',lvl:'רמת קושי',mode:'מצב משחק',opts:'אפשרויות',warn:'אין תרגילים שמתאימים לאפשרויות שבחרת. כדאי להוסיף סוג או נושא.',resume:'חזרה לסבב',start:'התחלה',settings:'הגדרות',home:'דף הבית',
+  ui:{title:'משחקי מתמטיקה',lang:'שפה',trk:'מסלול',lvl:'רמת קושי',mode:'מצב משחק',opts:'אפשרויות',warn:'אין תרגילים שמתאימים לאפשרויות שבחרת. כדאי להוסיף סוג או נושא.',resume:'חזרה לסבב',start:'התחלה',settings:'הגדרות',home:'דף הבית',hint:'רמז',solH:'דרך הפתרון',
     ex:(i,n)=>`תרגיל <b>${i}</b> מתוך ${n}`,sc:k=>`נכונות: <b>${k}</b>`,next:'הבא',toSum:'לסיכום',ok:'נכון!',bad:'לא נכון. התשובה הנכונה:',need1:'יש להקליד מספר',need2:'יש להקליד מספר בכל אחת מהתיבות',
     kbs:'מחיקה',kmi:'מינוס',ksl:'קו שבר',kdot:'נקודה עשרונית',check:'בדיקה',ans:'תשובה',
     done:'סיימת את הסבב',outOf:(k,n)=>`מתוך ${n} תשובות נכונות`,pct:p=>`${p}% הצלחה`,again:'סבב נוסף',
@@ -467,7 +481,7 @@ en:{name:'English',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Very easy','Easy','Medi
   names:[['Noah','Liam','Ethan','Jack','Ben'],['Emma','Olivia','Ava','Mia','Lily']],
   mon:{pre:'$'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
   o:om(['Exercises','Word problems','Geometry','Equations','1 digit','Up to 2 digits','Up to 3 digits','No limit','Addition','Subtraction','Multiplication','Division','Parentheses','Percentages','Powers','Equations in one unknown','Ratio & proportion','Two equations, two unknowns','Quadratic equations','Pythagoras','Areas & volumes','Whole numbers','Negatives','Fractions','Decimals','Roots','Negative & fractional powers','Logarithms','Complex numbers','Simplifying expressions','Linear equations','Laws of exponents','Inequalities','Linear functions','Quadratic functions','Trigonometry','Probability','Derivatives','Sequences','Growth & decay','Analytic geometry','Integrals','Function analysis','Vectors','Choose from 3','Choose from 5','Type the answer','Type','Digits','How many numbers','Number types','Number of terms','Operations','Operations & topics','Number types (beyond the reals)','Answer mode','Exercises per round','Game mode','Q&A','Crossword','Positive or negative','Positives']),
-  ui:{title:'Math Games',lang:'Language',trk:'Track',lvl:'Difficulty',mode:'Game mode',opts:'Options',warn:'No exercises match the options you chose. Try adding a type or a topic.',resume:'Back to round',start:'Start',settings:'Settings',home:'Home',
+  ui:{title:'Math Games',lang:'Language',trk:'Track',lvl:'Difficulty',mode:'Game mode',opts:'Options',warn:'No exercises match the options you chose. Try adding a type or a topic.',resume:'Back to round',start:'Start',settings:'Settings',home:'Home',hint:'Hint',solH:'How to solve it',
     ex:(i,n)=>`Exercise <b>${i}</b> of ${n}`,sc:k=>`Correct: <b>${k}</b>`,next:'Next',toSum:'See results',ok:'Correct!',bad:'Incorrect. The correct answer:',need1:'Type a number',need2:'Type a number in each box',
     kbs:'Delete',kmi:'Minus',ksl:'Fraction bar',kdot:'Decimal point',check:'Check',ans:'Answer',
     done:'Round complete',outOf:(k,n)=>`out of ${n} correct`,pct:p=>`${p}% correct`,again:'Another round',
@@ -556,7 +570,7 @@ fr:{name:'Français',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Très facile','Facile
   names:[['Hugo','Lucas','Louis','Jules','Gabriel'],['Léa','Chloé','Manon','Camille','Inès']],
   mon:{suf:' €'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
   o:om(['Exercices','Problèmes','Géométrie','Équations','1 chiffre','Jusqu\'à 2 chiffres','Jusqu\'à 3 chiffres','Sans limite','Addition','Soustraction','Multiplication','Division','Parenthèses','Pourcentages','Puissances','Équations à une inconnue','Rapports et proportions','Systèmes de deux équations','Équations du second degré','Pythagore','Aires et volumes','Entiers','Négatifs','Fractions','Décimaux','Racines','Puissances négatives et fractionnaires','Logarithmes','Nombres complexes','Simplification d\'expressions','Équations du premier degré','Règles des puissances','Inéquations','Fonctions affines','Fonctions du second degré','Trigonométrie','Probabilités','Dérivées','Suites','Croissance et décroissance','Géométrie analytique','Intégrales','Étude de fonctions','Vecteurs','Choix parmi 3','Choix parmi 5','Réponse libre','Type','Chiffres','Combien de nombres','Types de nombres','Nombre de termes','Opérations','Opérations et thèmes','Types de nombres (en plus des réels)','Mode de réponse','Exercices par série','Mode de jeu','Questions-réponses','Mots croisés','Positifs ou négatifs','Positifs']),
-  ui:{title:'Jeux de maths',lang:'Langue',trk:'Parcours',lvl:'Difficulté',mode:'Mode de jeu',opts:'Options',warn:'Aucun exercice ne correspond à tes choix. Ajoute un type ou un thème.',resume:'Reprendre la série',start:'Commencer',settings:'Réglages',home:'Accueil',
+  ui:{title:'Jeux de maths',lang:'Langue',trk:'Parcours',lvl:'Difficulté',mode:'Mode de jeu',opts:'Options',warn:'Aucun exercice ne correspond à tes choix. Ajoute un type ou un thème.',resume:'Reprendre la série',start:'Commencer',settings:'Réglages',home:'Accueil',hint:'Indice',solH:'Comment résoudre',
     ex:(i,n)=>`Exercice <b>${i}</b> sur ${n}`,sc:k=>`Bonnes réponses : <b>${k}</b>`,next:'Suivant',toSum:'Voir le bilan',ok:'Juste !',bad:'Faux. La bonne réponse :',need1:'Tape un nombre',need2:'Tape un nombre dans chaque case',
     kbs:'Effacer',kmi:'Moins',ksl:'Barre de fraction',kdot:'Point décimal',check:'Vérifier',ans:'Réponse',
     done:'Série terminée',outOf:(k,n)=>`${frP(k,'bonne réponse','bonnes réponses')} sur ${n}`,pct:p=>`${p} % de bonnes réponses`,again:'Nouvelle série',
@@ -645,7 +659,7 @@ it:{name:'Italiano',dir:'ltr',tn:{a:'A',b:'B',c:'C'},lv:['Molto facile','Facile'
   names:[['Marco','Luca','Matteo','Andrea','Davide'],['Giulia','Sofia','Chiara','Sara','Alice']],
   mon:{suf:' €'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
   o:om(['Esercizi','Problemi','Geometria','Equazioni','1 cifra','Fino a 2 cifre','Fino a 3 cifre','Senza limiti','Addizione','Sottrazione','Moltiplicazione','Divisione','Parentesi','Percentuali','Potenze','Equazioni a un\'incognita','Rapporti e proporzioni','Sistemi di due equazioni','Equazioni di secondo grado','Pitagora','Aree e volumi','Interi','Negativi','Frazioni','Decimali','Radici','Potenze negative e frazionarie','Logaritmi','Numeri complessi','Semplificazione di espressioni','Equazioni di primo grado','Proprietà delle potenze','Disequazioni','Funzioni lineari','Funzioni quadratiche','Trigonometria','Probabilità','Derivate','Successioni','Crescita e decadimento','Geometria analitica','Integrali','Studio di funzione','Vettori','Scelta tra 3','Scelta tra 5','Risposta libera','Tipo','Cifre','Quanti numeri','Tipi di numeri','Numero di termini','Operazioni','Operazioni e argomenti','Tipi di numeri (oltre ai reali)','Modalità di risposta','Esercizi per giro','Modalità di gioco','Domande e risposte','Cruciverba','Positivi o negativi','Positivi']),
-  ui:{title:'Giochi di matematica',lang:'Lingua',trk:'Percorso',lvl:'Difficoltà',mode:'Modalità di gioco',opts:'Opzioni',warn:'Nessun esercizio corrisponde alle opzioni scelte. Aggiungi un tipo o un argomento.',resume:'Torna al giro',start:'Inizia',settings:'Impostazioni',home:'Home',
+  ui:{title:'Giochi di matematica',lang:'Lingua',trk:'Percorso',lvl:'Difficoltà',mode:'Modalità di gioco',opts:'Opzioni',warn:'Nessun esercizio corrisponde alle opzioni scelte. Aggiungi un tipo o un argomento.',resume:'Torna al giro',start:'Inizia',settings:'Impostazioni',home:'Home',hint:'Suggerimento',solH:'Come si risolve',
     ex:(i,n)=>`Esercizio <b>${i}</b> di ${n}`,sc:k=>`Giuste: <b>${k}</b>`,next:'Avanti',toSum:'Vedi il riepilogo',ok:'Giusto!',bad:'Sbagliato. La risposta giusta:',need1:'Scrivi un numero',need2:'Scrivi un numero in ogni casella',
     kbs:'Cancella',kmi:'Meno',ksl:'Linea di frazione',kdot:'Punto decimale',check:'Verifica',ans:'Risposta',
     done:'Giro completato',outOf:(k,n)=>`${enP(k,'risposta giusta','risposte giuste')} su ${n}`,pct:p=>`${p}% di risposte giuste`,again:'Un altro giro',
@@ -734,7 +748,7 @@ ru:{name:'Русский',dir:'ltr',tn:{a:'А',b:'Б',c:'В'},lv:['Очень л
   names:[['Миша','Дима','Ваня','Петя','Антон'],['Маша','Катя','Оля','Лена','Аня']],
   mon:{suf:' ₽'},u:{cm:'см',cm2:'см²',cm3:'см³',km:'км',m2:'м²',g:'г'},
   o:om(['Примеры','Задачи','Геометрия','Уравнения','Однозначные','До двузначных','До трёхзначных','Без ограничений','Сложение','Вычитание','Умножение','Деление','Скобки','Проценты','Степени','Уравнения с одним неизвестным','Отношения и пропорции','Системы двух уравнений','Квадратные уравнения','Теорема Пифагора','Площади и объёмы','Целые','Отрицательные','Дроби','Десятичные','Корни','Отрицательные и дробные степени','Логарифмы','Комплексные числа','Упрощение выражений','Линейные уравнения','Свойства степеней','Неравенства','Линейная функция','Квадратичная функция','Тригонометрия','Вероятность','Производные','Прогрессии','Рост и убывание','Аналитическая геометрия','Интегралы','Исследование функций','Векторы','Выбор из 3','Выбор из 5','Свободный ответ','Тип','Разрядность','Сколько чисел','Виды чисел','Количество членов','Действия','Действия и темы','Виды чисел (помимо действительных)','Способ ответа','Заданий в раунде','Режим игры','Вопросы и ответы','Кроссворд','Положительные или отрицательные','Положительные']),
-  ui:{title:'Математические игры',lang:'Язык',trk:'Программа',lvl:'Сложность',mode:'Режим игры',opts:'Параметры',warn:'Нет заданий для выбранных параметров. Добавьте тип или тему.',resume:'Вернуться к раунду',start:'Начать',settings:'Настройки',home:'Главная',
+  ui:{title:'Математические игры',lang:'Язык',trk:'Программа',lvl:'Сложность',mode:'Режим игры',opts:'Параметры',warn:'Нет заданий для выбранных параметров. Добавьте тип или тему.',resume:'Вернуться к раунду',start:'Начать',settings:'Настройки',home:'Главная',hint:'Подсказка',solH:'Как решить',
     ex:(i,n)=>`Задание <b>${i}</b> из ${n}`,sc:k=>`Верно: <b>${k}</b>`,next:'Дальше',toSum:'К итогам',ok:'Верно!',bad:'Неверно. Правильный ответ:',need1:'Введите число',need2:'Введите число в каждое поле',
     kbs:'Стереть',kmi:'Минус',ksl:'Дробная черта',kdot:'Десятичная точка',check:'Проверить',ans:'Ответ',
     done:'Раунд завершён',outOf:(k,n)=>`${ruP(k,'правильный ответ','правильных ответа','правильных ответов')} из ${n}`,pct:p=>`${p}% правильных ответов`,again:'Ещё раунд',
@@ -819,6 +833,509 @@ ru:{name:'Русский',dir:'ltr',tn:{a:'А',b:'Б',c:'В'},lv:['Очень л
     vec1:({u})=>`Дан вектор ${u}.`,
     vecLen:'Найдите длину вектора v.',vecComp:'Найдите координаты вектора v.',
     missing:'Какое число пропущено?'}}};
+/* hint texts: a general tip for the method, without the question's numbers */
+const FX=(()=>{const s2=sup(2),u1='<sub>1</sub>',u2='<sub>2</sub>';return{
+  x2:m('x'+s2),y0:m('y = 0'),x0:m('x = 0'),fp:m('f′(x)'),fpp:m('f″'),fpn:m('f′'),cosA:m('cos α'),Fba:m(`F(b) ${MI} F(a)`),xy:m('(x, y)'),n2:m(`2${sup('n')}`),xn:m(`x${sup('n')}`),
+  q0:m(`ax${s2} + bx + c = 0`),pyth:m(`a${s2} + b${s2} = c${s2}`),
+  expMul:m(`a${sup('m')} · a${sup('n')} = a${sup('m + n')}`),expPow:m(`(a${sup('m')})${sup('n')} = a${sup('m · n')}`),expDiv:m(`a${sup('m')} ÷ a${sup('n')} = a${sup(`m ${MI} n`)}`),
+  slope:m(`m = ${fr(`y${u2} ${MI} y${u1}`,`x${u2} ${MI} x${u1}`)}`),vertex:m(`x = ${fr(MI+'b','2a')}`),sc:m(`sin${s2}α + cos${s2}α = 1`),
+  axn:m(`a · x${sup('n')}`),naxn1:m(`n · a · x${sup(`n ${MI} 1`)}`),
+  arith:m(`a<sub>n</sub> = a${u1} + (n ${MI} 1) · d`),geom:m(`a<sub>n</sub> = a${u1} · q${sup(`n ${MI} 1`)}`),arSum:m(`S<sub>n</sub> = ${fr(`n · (2a${u1} + (n ${MI} 1) · d)`,2)}`),
+  decay:m(`(1 ${MI} ${fr('p',100)})`),int:m(`(1 + ${fr('p',100)})`),
+  dist:m(`d = ${rt(`(x${u2} ${MI} x${u1})${s2} + (y${u2} ${MI} y${u1})${s2}`)}`),mid:m(`M = (${fr(`x${u1} + x${u2}`,2)}, ${fr(`y${u1} + y${u2}`,2)})`),
+  xn1:m(fr(`x${sup('n + 1')}`,'n + 1')),vlen:m(rt(`x${s2} + y${s2}`)),
+  rootM:m(`${rt('a')} · ${rt('b')} = ${rt('a · b')}`),rootD:m(`${rt('a')} ÷ ${rt('b')} = ${rt('a ÷ b')}`),rootSq:m(`(${rt('a')})${s2} = a`),rootSimp:m(`${rt(`a${s2} · b`)} = a${rt('b')}`),
+  negExp:m(`a${sup(MI+'n')} = ${fr(1,`a${sup('n')}`)}`),fracExp:m(`a${sup('m/n')} = (<sup>n</sup>${rt('a')})${sup('m')}`),
+  log1:m('log<sub>b</sub> a = c'),log2:m(`b${sup('c')} = a`),logDiv:m(`log<sub>b</sub> x ${MI} log<sub>b</sub> y = log<sub>b</sub> ${fr('x','y')}`),
+  i2:m(`i${s2} = ${MI}1`),cAbs:m(`|a + bi| = ${rt(`a${s2} + b${s2}`)}`),iCyc:m(`i, ${MI}1, ${MI}i, 1`),
+  kmE:m('1 km = 100,000 cm'),kmF:m('1 km = 100 000 cm'),kmR:m('1 км = 100 000 см')}})();
+const HX={
+en:{
+  add:'Start from the larger number and count on. With bigger numbers, add ones to ones and tens to tens, and carry 1 when a column adds up to 10 or more.',
+  sub:'Subtract ones from ones and tens from tens. If the top digit is smaller, borrow 1 from the next column. You can also count up from the smaller number to the larger one.',
+  mul:'Multiplication is repeated addition. With bigger numbers, multiply each digit separately, then add the results.',
+  div:'Division is the opposite of multiplication: look for the number that, multiplied by the divisor, gives the number you are dividing.',
+  ltr:'When all the operations are of the same kind, work from left to right, one step at a time.',
+  ord:'First work out what is in parentheses, then multiplication and division from left to right, and last addition and subtraction from left to right.',
+  frac:'To add or subtract fractions, first bring them to a common denominator. To multiply, multiply the numerators and the denominators. To divide, multiply by the reciprocal.',
+  dec:'To add or subtract decimals, line up the decimal points. To multiply, multiply as if there were no decimal point, then count the digits after the point.',
+  neg:'Adding a negative number is like subtracting, and subtracting a negative number is like adding. In multiplication and division, two equal signs give a positive result and two different signs give a negative one.',
+  root:'The square root of a number is the number that, multiplied by itself, gives it. Work out roots before the other operations.',
+  pow:'A power means multiplying the base by itself as many times as the exponent says. Work out powers before the other operations.',
+  pctOf:'To find a percent of a number, multiply the number by the percent and divide by 100.',
+  pctWhat:'To find what percent the part is of the whole, multiply the part by 100 and divide by the whole.',
+  pctWhole:'The given number is that percent of the whole. Multiply it by 100 and divide by the percent.',
+  prop:'In a proportion, the cross products are equal. Multiply diagonally, then divide to find x.',
+  ratio:'First find the size of one part: divide the amount you know by the number of parts it stands for (for the whole amount, that is the sum of the parts of the ratio). Then multiply by the number of parts you need.',
+  wAdd:'Getting more means adding. Add the two amounts.',
+  wSub:'To find how many are left, subtract the part that was taken from the whole amount.',
+  wMul:'Equal groups: multiply the number of groups by the number in each group.',
+  wDiv:'Sharing equally: divide the total by the number of groups.',
+  wSteps:'Solve it in steps, in the order things happen in the story, and write an exercise for each step.',
+  disc:'First find the discount, which is the percent of the price. Then subtract it from the price.',
+  incr:'First find the increase, which is the percent of the original amount. Then add it to the original amount.',
+  pctCh:'Find how much the price changed, multiply the change by 100, and divide by the original price.',
+  unit:'First find the price of one item, then multiply by the number of items.',
+  scale:'Find how many times larger the new amount is, and multiply the other amount by the same number.',
+  map:`Multiply the distance on the map by the scale number to get centimeters, then convert to kilometers: ${FX.kmE}.`,
+  eqW:'Call the unknown number x, write an equation from the story, and solve it.',
+  sysW:'Choose a letter for each unknown, write two equations from the story, and solve them together.',
+  quadW:`Call the unknown x and write an equation from the story. Bring it to the form ${FX.q0}, solve it, and keep only the answer that makes sense.`,
+  perim:'The perimeter is the sum of all the sides. In a rectangle, opposite sides are equal; in a square, all four sides are equal.',
+  areaR:'The area of a rectangle is length × width. For a square, it is side × side.',
+  rtA:'The area of a right triangle is the product of the two sides that form the right angle, divided by 2.',
+  rectSide:'Half the perimeter equals length + width. Subtract the known side from half the perimeter.',
+  pyth:`In a right triangle, the square of the longest side (the hypotenuse) equals the sum of the squares of the other two sides: ${FX.pyth}`,
+  triA:'The area of a triangle is base × height ÷ 2.',
+  trapA:'The area of a trapezoid is the sum of the two parallel sides, times the height, divided by 2.',
+  circA:'The area of a circle is π × radius × radius.',
+  boxV:'The volume of a box is length × width × height.',
+  cylV:'The volume of a cylinder is the area of its base (π × radius × radius) times the height.',
+  lin:'Move the terms with x to one side and the numbers to the other side, changing their signs. Then divide both sides by the number next to x.',
+  linP:'Divide both sides by the number in front of the parentheses (or open the parentheses), then solve as usual.',
+  linF:'Move the number to the other side, then multiply both sides by the denominator.',
+  sys:'Multiply the equations so that x has the same coefficient in both, then subtract (or add) them to get rid of x. Find y, then put it into one of the equations to find x.',
+  quad:`If the coefficient of ${FX.x2} is not 1, divide the equation by it. Then look for two numbers whose product is the constant term and whose sum is the coefficient of x with the opposite sign. You can also use the quadratic formula.`,
+  sqEq:'Take the square root of both sides. Remember that there is a positive and a negative solution.',
+  simp:'Open the parentheses: multiply the number outside by each term inside. Then combine the x terms and combine the numbers.',
+  expMul:`When multiplying powers with the same base, add the exponents: ${FX.expMul}`,
+  expPow:`For a power of a power, multiply the exponents: ${FX.expPow}`,
+  expDiv:`When dividing powers with the same base, subtract the exponents: ${FX.expDiv}`,
+  expAll:'Combine everything into one power: add the exponents when multiplying and subtract them when dividing. Then work out the power.',
+  ineq:'Solve it like an equation. When you multiply or divide both sides by a negative number, flip the inequality sign.',
+  subst:'Put the number in place of x and calculate.',
+  slope:`The slope is the change in y divided by the change in x between the two points: ${FX.slope}`,
+  xint:`On the x-axis, ${FX.y0}. Put 0 in place of y and solve for x.`,
+  yint:`On the y-axis, ${FX.x0}. Put 0 in place of x.`,
+  vertex:`The x-coordinate of the vertex is ${FX.vertex}, where a is the coefficient of ${FX.x2} and b is the coefficient of x.`,
+  extQ:`The largest or smallest value is at the vertex. Find its x-coordinate with ${FX.vertex}, then put it into the function.`,
+  sinCos:`Use ${FX.sc}. For an acute angle, ${FX.cosA} is positive.`,
+  trigV:'Replace each sin, cos and tan with its value for that angle, then calculate.',
+  soh:'In a right triangle: sin = opposite side ÷ hypotenuse, cos = adjacent side ÷ hypotenuse, tan = opposite side ÷ adjacent side.',
+  prob:'Probability = the number of favorable outcomes ÷ the number of all possible outcomes.',
+  dice2:'Two dice have 36 equally likely pairs of results. Count the pairs that give the required sum and divide by 36.',
+  coins:`Each coin has 2 equally likely sides, so n coins have ${FX.n2} outcomes. Count the outcomes with exactly the required number of heads.`,
+  bag2:'Multiply the probability for the first ball by the probability for the second ball. After the first draw, the bag has one ball fewer and one red ball fewer.',
+  deriv:`The derivative of ${FX.axn} is ${FX.naxn1}, and the derivative of a number is 0. Find ${FX.fp}, then put the number in place of x.`,
+  arith:`When a quantity grows by the same amount each step, it is an arithmetic sequence: ${FX.arith}`,
+  geom:`In a geometric sequence, each term is the previous one times q: ${FX.geom}`,
+  arSum:`The sum of the first n terms of an arithmetic sequence is ${FX.arSum}`,
+  grow:'Doubling means multiplying by 2 each time. Multiply the starting amount by 2 to the power of the number of hours.',
+  decay:`If p% is lost each year, multiply by ${FX.decay} once for every year.`,
+  half:'Find how many half-lives fit into the time, then halve the amount that many times.',
+  interest:`With compound interest of p% a year, multiply the amount by ${FX.int} once for every year.`,
+  dist:`The distance between two points is ${FX.dist}`,
+  mid:`The midpoint is the average of the x-coordinates and the average of the y-coordinates: ${FX.mid}`,
+  integ:`Find an antiderivative F(x): for ${FX.xn} it is ${FX.xn1}. Then calculate ${FX.Fba}.`,
+  area:'The area under a graph that lies above the x-axis equals the definite integral between the two lines.',
+  ext:`Find where the derivative equals 0. Where ${FX.fpn} changes from + to −, there is a maximum; from − to +, a minimum. You can also check the sign of ${FX.fpp}.`,
+  optim:'Write the quantity as a function of one variable, find where its derivative equals 0, and put that value back in.',
+  vecAdd:'Add the matching coordinates: x with x and y with y.',
+  vecK:'Multiply each coordinate of u by the number, then subtract the matching coordinates of v.',
+  dot:'For the dot product, multiply the x-coordinates, multiply the y-coordinates, and add the results.',
+  vlen:`The length of the vector ${FX.xy} is ${FX.vlen}.`,
+  vgrid:'Count how many squares the arrow moves right or left (x) and up or down (y), from its start to its tip.',
+  rootMD:`${FX.rootM} and ${FX.rootD}`,
+  rootSq:`Squaring a square root cancels it: ${FX.rootSq}`,
+  rootSimp:`Write the number under the root as a perfect square times another number: ${FX.rootSimp}`,
+  negExp:`A negative exponent means the reciprocal: ${FX.negExp}`,
+  fracExp:`A fractional exponent is a root: ${FX.fracExp}`,
+  log:`${FX.log1} means ${FX.log2}: the logarithm is the exponent.`,
+  logDiv:`A difference of logarithms with the same base is the logarithm of the quotient: ${FX.logDiv}`,
+  expEq:'Write both sides as powers of the same base, then compare the exponents.',
+  cAdd:'Add the real parts together and the imaginary parts together.',
+  cMul:`Multiply each term by each term, as when opening parentheses, and remember that ${FX.i2}.`,
+  cAbs:`The absolute value is ${FX.cAbs}`,
+  iPow:`The powers of i repeat every 4: ${FX.iCyc}. Divide the exponent by 4 and use the remainder.`},
+he:{
+  add:'מתחילים מהמספר הגדול וממשיכים לספור. במספרים גדולים מחברים אחדות עם אחדות ועשרות עם עשרות, וכשסכום בטור מגיע ל-10 או יותר, מעבירים 1 לטור הבא.',
+  sub:'מחסרים אחדות מאחדות ועשרות מעשרות. אם הספרה העליונה קטנה יותר, פורטים 1 מהטור הבא. אפשר גם לספור מהמספר הקטן עד המספר הגדול.',
+  mul:'כפל הוא חיבור חוזר. במספרים גדולים כופלים כל ספרה בנפרד ואחר כך מחברים את התוצאות.',
+  div:'חילוק הוא הפעולה ההפוכה לכפל: מחפשים את המספר שכופלים אותו במחלק ומקבלים את המספר שמחלקים.',
+  ltr:'כשכל הפעולות מאותו סוג, מחשבים לפי הסדר משמאל לימין, צעד אחר צעד.',
+  ord:'קודם מחשבים את מה שבסוגריים, אחר כך כפל וחילוק לפי הסדר משמאל לימין, ובסוף חיבור וחיסור לפי הסדר משמאל לימין.',
+  frac:'כדי לחבר או לחסר שברים, מביאים אותם קודם למכנה משותף. בכפל כופלים מונה במונה ומכנה במכנה. בחילוק כופלים בשבר ההפוך.',
+  dec:'בחיבור ובחיסור של מספרים עשרוניים מיישרים את הנקודות העשרוניות זו מתחת לזו. בכפל כופלים כאילו אין נקודה, ואחר כך סופרים כמה ספרות יש אחרי הנקודה.',
+  neg:'חיבור של מספר שלילי הוא כמו חיסור, וחיסור של מספר שלילי הוא כמו חיבור. בכפל ובחילוק, שני סימנים זהים נותנים תוצאה חיובית ושני סימנים שונים נותנים תוצאה שלילית.',
+  root:'השורש הריבועי של מספר הוא המספר שכופלים אותו בעצמו ומקבלים את המספר. מחשבים שורשים לפני שאר הפעולות.',
+  pow:'חזקה פירושה לכפול את הבסיס בעצמו כמספר הפעמים שהמעריך מציין. מחשבים חזקות לפני שאר הפעולות.',
+  pctOf:'כדי למצוא אחוז ממספר, כופלים את המספר באחוז ומחלקים ב-100.',
+  pctWhat:'כדי למצוא כמה אחוזים החלק מהשלם, כופלים את החלק ב-100 ומחלקים בשלם.',
+  pctWhole:'המספר הנתון הוא האחוז הזה מהשלם. כופלים אותו ב-100 ומחלקים באחוז.',
+  prop:'בפרופורציה, המכפלות בהצלבה שוות. כופלים באלכסון, ואחר כך מחלקים כדי למצוא את x.',
+  ratio:'קודם מוצאים את הגודל של חלק אחד: מחלקים את הכמות הידועה במספר החלקים שהיא מייצגת (לכמות כולה זה סכום החלקים ביחס). אחר כך כופלים במספר החלקים שצריך.',
+  wAdd:'כשמקבלים עוד, מחברים. מחברים את שתי הכמויות.',
+  wSub:'כדי לדעת כמה נשאר, מחסרים את החלק שנלקח מהכמות כולה.',
+  wMul:'קבוצות שוות: כופלים את מספר הקבוצות במספר הפריטים בכל קבוצה.',
+  wDiv:'חלוקה שווה: מחלקים את הכמות כולה במספר הקבוצות.',
+  wSteps:'פותרים בשלבים, לפי סדר הדברים בסיפור, וכותבים תרגיל לכל שלב.',
+  disc:'קודם מוצאים את ההנחה, שהיא האחוז מהמחיר. אחר כך מחסרים אותה מהמחיר.',
+  incr:'קודם מוצאים את התוספת, שהיא האחוז מהכמות המקורית. אחר כך מוסיפים אותה לכמות המקורית.',
+  pctCh:'מוצאים בכמה השתנה המחיר, כופלים את השינוי ב-100 ומחלקים במחיר המקורי.',
+  unit:'קודם מוצאים את המחיר של פריט אחד, ואחר כך כופלים במספר הפריטים.',
+  scale:'מוצאים פי כמה הכמות החדשה גדולה, וכופלים את הכמות השנייה באותו מספר.',
+  map:'כופלים את המרחק במפה במספר של קנה המידה ומקבלים סנטימטרים. אחר כך ממירים לקילומטרים: בקילומטר יש 100,000 סנטימטרים.',
+  eqW:'מסמנים את המספר הלא ידוע ב-x, כותבים משוואה לפי הסיפור ופותרים אותה.',
+  sysW:'מסמנים כל נעלם באות, כותבים שתי משוואות לפי הסיפור ופותרים אותן יחד.',
+  quadW:`מסמנים את הנעלם ב-x וכותבים משוואה לפי הסיפור. מעבירים אותה לצורה ${FX.q0}, פותרים, ומשאירים רק את הפתרון שמתאים לסיפור.`,
+  perim:'היקף הוא סכום כל הצלעות. במלבן הצלעות הנגדיות שוות, ובריבוע כל ארבע הצלעות שוות.',
+  areaR:'שטח מלבן הוא אורך × רוחב. בריבוע זה צלע × צלע.',
+  rtA:'שטח משולש ישר-זווית הוא מכפלת שתי הצלעות שיוצרות את הזווית הישרה, חלקי 2.',
+  rectSide:'חצי ההיקף שווה לאורך + רוחב. מחסרים את הצלע הידועה מחצי ההיקף.',
+  pyth:`במשולש ישר-זווית, ריבוע הצלע הארוכה (היתר) שווה לסכום הריבועים של שתי הצלעות האחרות: ${FX.pyth}`,
+  triA:'שטח משולש הוא בסיס × גובה ÷ 2.',
+  trapA:'שטח טרפז הוא סכום שני הבסיסים, כפול הגובה, חלקי 2.',
+  circA:'שטח עיגול הוא π × רדיוס × רדיוס.',
+  boxV:'נפח תיבה הוא אורך × רוחב × גובה.',
+  cylV:'נפח גליל הוא שטח הבסיס (π × רדיוס × רדיוס) כפול הגובה.',
+  lin:'מעבירים את האיברים עם x לאגף אחד ואת המספרים לאגף השני, ומחליפים להם את הסימן. אחר כך מחלקים את שני האגפים במספר שליד x.',
+  linP:'מחלקים את שני האגפים במספר שלפני הסוגריים (או פותחים סוגריים), ואז פותרים כרגיל.',
+  linF:'מעבירים את המספר לאגף השני, ואחר כך כופלים את שני האגפים במכנה.',
+  sys:'כופלים את המשוואות כך שהמקדם של x יהיה זהה בשתיהן, ומחסרים (או מחברים) אותן כדי להיפטר מ-x. מוצאים את y, ומציבים אותו באחת המשוואות כדי למצוא את x.',
+  quad:`אם המקדם של ${FX.x2} אינו 1, מחלקים בו את המשוואה. אחר כך מחפשים שני מספרים שמכפלתם היא האיבר החופשי וסכומם הוא המקדם של x בסימן הפוך. אפשר גם להשתמש בנוסחת השורשים.`,
+  sqEq:'מוציאים שורש משני האגפים. יש פתרון חיובי ופתרון שלילי.',
+  simp:'פותחים סוגריים: כופלים את המספר שבחוץ בכל איבר שבפנים. אחר כך מכנסים את האיברים עם x ואת המספרים.',
+  expMul:`בכפל חזקות עם אותו בסיס, מחברים את המעריכים: ${FX.expMul}`,
+  expPow:`בחזקה של חזקה, כופלים את המעריכים: ${FX.expPow}`,
+  expDiv:`בחילוק חזקות עם אותו בסיס, מחסרים את המעריכים: ${FX.expDiv}`,
+  expAll:'מאחדים הכול לחזקה אחת: בכפל מחברים את המעריכים ובחילוק מחסרים אותם. אחר כך מחשבים את החזקה.',
+  ineq:'פותרים כמו משוואה. כשכופלים או מחלקים את שני האגפים במספר שלילי, הופכים את כיוון סימן אי-השוויון.',
+  subst:'מציבים את המספר במקום x ומחשבים.',
+  slope:`השיפוע הוא השינוי ב-y חלקי השינוי ב-x בין שתי הנקודות: ${FX.slope}`,
+  xint:`על ציר ה-x מתקיים ${FX.y0}. מציבים 0 במקום y ופותרים.`,
+  yint:`על ציר ה-y מתקיים ${FX.x0}. מציבים 0 במקום x.`,
+  vertex:`שיעור ה-x של הקודקוד הוא ${FX.vertex}, כאשר a הוא המקדם של ${FX.x2} ו-b הוא המקדם של x.`,
+  extQ:`הערך הגדול או הקטן ביותר נמצא בקודקוד. מוצאים את שיעור ה-x שלו לפי ${FX.vertex}, ומציבים אותו בפונקציה.`,
+  sinCos:`משתמשים בזהות ${FX.sc}. בזווית חדה, ${FX.cosA} חיובי.`,
+  trigV:'מחליפים כל sin, cos ו-tan בערך שלו לזווית הזאת, ואחר כך מחשבים.',
+  soh:'במשולש ישר-זווית: sin = הניצב שמול הזווית ÷ היתר, cos = הניצב שליד הזווית ÷ היתר, tan = הניצב שמול הזווית ÷ הניצב שליד הזווית.',
+  prob:'הסתברות = מספר התוצאות המתאימות ÷ מספר כל התוצאות האפשריות.',
+  dice2:'בהטלת שתי קוביות יש 36 זוגות תוצאות בעלי סיכוי שווה. סופרים את הזוגות שנותנים את הסכום המבוקש ומחלקים ב-36.',
+  coins:`לכל מטבע יש 2 צדדים בעלי סיכוי שווה, ולכן ל-n מטבעות יש ${FX.n2} תוצאות. סופרים את התוצאות שבהן יוצא "עץ" בדיוק מספר הפעמים המבוקש.`,
+  bag2:'כופלים את ההסתברות לכדור הראשון בהסתברות לכדור השני. אחרי ההוצאה הראשונה יש בשקית כדור אחד פחות, וכדור אדום אחד פחות.',
+  deriv:`הנגזרת של ${FX.axn} היא ${FX.naxn1}, והנגזרת של מספר היא 0. מוצאים את ${FX.fp} ומציבים את המספר במקום x.`,
+  arith:`כשכמות גדלה באותו מספר בכל שלב, זו סדרה חשבונית: ${FX.arith}`,
+  geom:`בסדרה הנדסית כל איבר הוא האיבר הקודם כפול q: ${FX.geom}`,
+  arSum:`סכום n האיברים הראשונים בסדרה חשבונית הוא ${FX.arSum}`,
+  grow:'הכפלה פירושה לכפול ב-2 בכל פעם. כופלים את הכמות ההתחלתית ב-2 בחזקת מספר השעות.',
+  decay:`אם בכל שנה יורדים p אחוזים, כופלים ב-${FX.decay} פעם אחת על כל שנה.`,
+  half:'מוצאים כמה זמני מחצית חיים יש בזמן הנתון, ומחלקים את הכמות ב-2 אותו מספר פעמים.',
+  interest:`בריבית דריבית של p אחוזים בשנה, כופלים את הסכום ב-${FX.int} פעם אחת על כל שנה.`,
+  dist:`המרחק בין שתי נקודות הוא ${FX.dist}`,
+  mid:`אמצע הקטע הוא הממוצע של שיעורי ה-x והממוצע של שיעורי ה-y: ${FX.mid}`,
+  integ:`מוצאים פונקציה קדומה F(x): עבור ${FX.xn} היא ${FX.xn1}. אחר כך מחשבים ${FX.Fba}.`,
+  area:'השטח שמתחת לגרף שנמצא מעל ציר ה-x שווה לאינטגרל המסוים בין שני הישרים.',
+  ext:`מוצאים איפה הנגזרת שווה ל-0. כש-${FX.fpn} עוברת מ-+ ל-−, יש מקסימום, וכשהיא עוברת מ-− ל-+, יש מינימום. אפשר גם לבדוק את הסימן של ${FX.fpp}.`,
+  optim:'כותבים את הגודל כפונקציה של משתנה אחד, מוצאים איפה הנגזרת שלה שווה ל-0, ומציבים את הערך הזה.',
+  vecAdd:'מחברים את השיעורים המתאימים: x עם x ו-y עם y.',
+  vecK:'כופלים כל שיעור של u במספר, ואחר כך מחסרים את השיעורים המתאימים של v.',
+  dot:'במכפלה סקלרית כופלים את שיעורי ה-x, כופלים את שיעורי ה-y ומחברים את התוצאות.',
+  vlen:`האורך של הווקטור ${FX.xy} הוא ${FX.vlen}.`,
+  vgrid:'סופרים כמה משבצות החץ זז ימינה או שמאלה (x) ולמעלה או למטה (y), מההתחלה שלו ועד הקצה.',
+  rootMD:`${FX.rootM} וגם ${FX.rootD}`,
+  rootSq:`העלאה בריבוע מבטלת את השורש: ${FX.rootSq}`,
+  rootSimp:`כותבים את המספר שמתחת לשורש כריבוע שלם כפול מספר אחר: ${FX.rootSimp}`,
+  negExp:`מעריך שלילי פירושו המספר ההופכי: ${FX.negExp}`,
+  fracExp:`מעריך שהוא שבר הוא שורש: ${FX.fracExp}`,
+  log:`${FX.log1} פירושו ${FX.log2}: הלוגריתם הוא המעריך.`,
+  logDiv:`הפרש של לוגריתמים עם אותו בסיס הוא הלוגריתם של המנה: ${FX.logDiv}`,
+  expEq:'כותבים את שני האגפים כחזקות של אותו בסיס, ומשווים את המעריכים.',
+  cAdd:'מחברים את החלקים הממשיים יחד ואת החלקים המדומים יחד.',
+  cMul:`כופלים כל איבר בכל איבר, כמו בפתיחת סוגריים, וזוכרים ש-${FX.i2}.`,
+  cAbs:`הערך המוחלט הוא ${FX.cAbs}`,
+  iPow:`החזקות של i חוזרות כל 4: ${FX.iCyc}. מחלקים את המעריך ב-4 ומשתמשים בשארית.`},
+fr:{
+  add:'On part du plus grand nombre et on compte en avançant. Avec de grands nombres, on additionne les unités avec les unités et les dizaines avec les dizaines, et on retient 1 quand une colonne fait 10 ou plus.',
+  sub:'On soustrait les unités des unités et les dizaines des dizaines. Si le chiffre du haut est plus petit, on emprunte 1 à la colonne suivante. On peut aussi compter du plus petit nombre jusqu’au plus grand.',
+  mul:'La multiplication est une addition répétée. Avec de grands nombres, on multiplie chaque chiffre séparément, puis on additionne les résultats.',
+  div:'La division est l’inverse de la multiplication : on cherche le nombre qui, multiplié par le diviseur, donne le nombre à diviser.',
+  ltr:'Quand toutes les opérations sont du même type, on calcule de gauche à droite, une étape à la fois.',
+  ord:'On calcule d’abord ce qui est entre parenthèses, puis les multiplications et les divisions de gauche à droite, et enfin les additions et les soustractions de gauche à droite.',
+  frac:'Pour additionner ou soustraire des fractions, on les met d’abord au même dénominateur. Pour multiplier, on multiplie les numérateurs entre eux et les dénominateurs entre eux. Pour diviser, on multiplie par l’inverse.',
+  dec:'Pour additionner ou soustraire des nombres décimaux, on aligne les virgules. Pour multiplier, on multiplie comme s’il n’y avait pas de virgule, puis on compte les chiffres après la virgule.',
+  neg:'Ajouter un nombre négatif revient à soustraire, et soustraire un nombre négatif revient à ajouter. En multiplication et en division, deux signes identiques donnent un résultat positif et deux signes différents un résultat négatif.',
+  root:'La racine carrée d’un nombre est le nombre qui, multiplié par lui-même, donne ce nombre. On calcule les racines avant les autres opérations.',
+  pow:'Une puissance, c’est multiplier la base par elle-même autant de fois que l’indique l’exposant. On calcule les puissances avant les autres opérations.',
+  pctOf:'Pour calculer un pourcentage d’un nombre, on multiplie le nombre par le pourcentage et on divise par 100.',
+  pctWhat:'Pour savoir quel pourcentage la partie représente, on multiplie la partie par 100 et on divise par le tout.',
+  pctWhole:'Le nombre donné est ce pourcentage du tout. On le multiplie par 100 et on divise par le pourcentage.',
+  prop:'Dans une proportion, les produits en croix sont égaux. On multiplie en diagonale, puis on divise pour trouver x.',
+  ratio:'On cherche d’abord la valeur d’une part : on divise la quantité connue par le nombre de parts qu’elle représente (pour le total, c’est la somme des parts). Puis on multiplie par le nombre de parts voulu.',
+  wAdd:'Quand on en reçoit plus, on additionne. On additionne les deux quantités.',
+  wSub:'Pour savoir combien il en reste, on soustrait la partie enlevée de la quantité totale.',
+  wMul:'Des groupes égaux : on multiplie le nombre de groupes par le nombre d’éléments dans chaque groupe.',
+  wDiv:'Un partage égal : on divise le total par le nombre de groupes.',
+  wSteps:'On résout par étapes, dans l’ordre de l’histoire, en écrivant un calcul pour chaque étape.',
+  disc:'On calcule d’abord la remise, qui est le pourcentage du prix. Puis on la soustrait du prix.',
+  incr:'On calcule d’abord l’augmentation, qui est le pourcentage de la quantité de départ. Puis on l’ajoute à la quantité de départ.',
+  pctCh:'On calcule de combien le prix a changé, on multiplie ce changement par 100 et on divise par le prix de départ.',
+  unit:'On calcule d’abord le prix d’un seul article, puis on multiplie par le nombre d’articles.',
+  scale:'On cherche combien de fois la nouvelle quantité est plus grande, et on multiplie l’autre quantité par le même nombre.',
+  map:`On multiplie la distance sur la carte par le nombre de l’échelle pour obtenir des centimètres, puis on convertit en kilomètres : ${FX.kmF}.`,
+  eqW:'On appelle x le nombre inconnu, on écrit une équation d’après l’énoncé et on la résout.',
+  sysW:'On choisit une lettre pour chaque inconnue, on écrit deux équations d’après l’énoncé et on les résout ensemble.',
+  quadW:`On appelle x l’inconnue et on écrit une équation d’après l’énoncé. On la met sous la forme ${FX.q0}, on la résout et on ne garde que la solution qui a du sens.`,
+  perim:'Le périmètre est la somme de tous les côtés. Dans un rectangle, les côtés opposés sont égaux ; dans un carré, les quatre côtés sont égaux.',
+  areaR:'L’aire d’un rectangle est longueur × largeur. Pour un carré, c’est côté × côté.',
+  rtA:'L’aire d’un triangle rectangle est le produit des deux côtés de l’angle droit, divisé par 2.',
+  rectSide:'Le demi-périmètre est égal à longueur + largeur. On soustrait le côté connu du demi-périmètre.',
+  pyth:`Dans un triangle rectangle, le carré du plus grand côté (l’hypoténuse) est égal à la somme des carrés des deux autres côtés : ${FX.pyth}`,
+  triA:'L’aire d’un triangle est base × hauteur ÷ 2.',
+  trapA:'L’aire d’un trapèze est la somme des deux bases, multipliée par la hauteur, divisée par 2.',
+  circA:'L’aire d’un disque est π × rayon × rayon.',
+  boxV:'Le volume d’un pavé droit est longueur × largeur × hauteur.',
+  cylV:'Le volume d’un cylindre est l’aire de sa base (π × rayon × rayon) multipliée par la hauteur.',
+  lin:'On fait passer les termes en x d’un côté et les nombres de l’autre, en changeant leur signe. Puis on divise les deux membres par le nombre devant x.',
+  linP:'On divise les deux membres par le nombre devant les parenthèses (ou on développe), puis on résout comme d’habitude.',
+  linF:'On fait passer le nombre de l’autre côté, puis on multiplie les deux membres par le dénominateur.',
+  sys:'On multiplie les équations pour que x ait le même coefficient dans les deux, puis on les soustrait (ou on les additionne) pour éliminer x. On trouve y, puis on le remplace dans une des équations pour trouver x.',
+  quad:`Si le coefficient de ${FX.x2} n’est pas 1, on divise l’équation par ce coefficient. Puis on cherche deux nombres dont le produit est le terme constant et dont la somme est le coefficient de x changé de signe. On peut aussi utiliser le discriminant.`,
+  sqEq:'On prend la racine carrée des deux membres. Il y a une solution positive et une solution négative.',
+  simp:'On développe : on multiplie le nombre devant la parenthèse par chaque terme à l’intérieur. Puis on regroupe les termes en x et les nombres.',
+  expMul:`Pour multiplier des puissances de même base, on additionne les exposants : ${FX.expMul}`,
+  expPow:`Pour une puissance de puissance, on multiplie les exposants : ${FX.expPow}`,
+  expDiv:`Pour diviser des puissances de même base, on soustrait les exposants : ${FX.expDiv}`,
+  expAll:'On regroupe tout en une seule puissance : on additionne les exposants pour une multiplication et on les soustrait pour une division. Puis on calcule la puissance.',
+  ineq:'On résout comme une équation. Quand on multiplie ou divise les deux membres par un nombre négatif, on change le sens de l’inégalité.',
+  subst:'On remplace x par le nombre et on calcule.',
+  slope:`La pente est la variation de y divisée par la variation de x entre les deux points : ${FX.slope}`,
+  xint:`Sur l’axe des abscisses, ${FX.y0}. On remplace y par 0 et on résout.`,
+  yint:`Sur l’axe des ordonnées, ${FX.x0}. On remplace x par 0.`,
+  vertex:`L’abscisse du sommet est ${FX.vertex}, où a est le coefficient de ${FX.x2} et b celui de x.`,
+  extQ:`La plus grande ou la plus petite valeur est atteinte au sommet. On trouve son abscisse avec ${FX.vertex}, puis on la remplace dans la fonction.`,
+  sinCos:`On utilise ${FX.sc}. Pour un angle aigu, ${FX.cosA} est positif.`,
+  trigV:'On remplace chaque sin, cos et tan par sa valeur pour cet angle, puis on calcule.',
+  soh:'Dans un triangle rectangle : sin = côté opposé ÷ hypoténuse, cos = côté adjacent ÷ hypoténuse, tan = côté opposé ÷ côté adjacent.',
+  prob:'Probabilité = nombre de cas favorables ÷ nombre de cas possibles.',
+  dice2:'Avec deux dés, il y a 36 couples de résultats également probables. On compte les couples qui donnent la somme demandée et on divise par 36.',
+  coins:`Chaque pièce a 2 faces également probables, donc n pièces donnent ${FX.n2} issues. On compte les issues avec exactement le nombre de « face » demandé.`,
+  bag2:'On multiplie la probabilité pour la première boule par la probabilité pour la seconde. Après le premier tirage, il y a une boule de moins dans le sac, et une boule rouge de moins.',
+  deriv:`La dérivée de ${FX.axn} est ${FX.naxn1}, et la dérivée d’un nombre est 0. On calcule ${FX.fp}, puis on remplace x par le nombre.`,
+  arith:`Quand une quantité augmente du même nombre à chaque étape, c’est une suite arithmétique : ${FX.arith}`,
+  geom:`Dans une suite géométrique, chaque terme est le précédent multiplié par q : ${FX.geom}`,
+  arSum:`La somme des n premiers termes d’une suite arithmétique est ${FX.arSum}`,
+  grow:'Doubler, c’est multiplier par 2 à chaque fois. On multiplie la quantité de départ par 2 à la puissance du nombre d’heures.',
+  decay:`Si on perd p % chaque année, on multiplie par ${FX.decay} une fois pour chaque année.`,
+  half:'On cherche combien de demi-vies il y a dans la durée, puis on divise la quantité par 2 autant de fois.',
+  interest:`Avec des intérêts composés de p % par an, on multiplie la somme par ${FX.int} une fois pour chaque année.`,
+  dist:`La distance entre deux points est ${FX.dist}`,
+  mid:`Les coordonnées du milieu sont la moyenne des abscisses et la moyenne des ordonnées : ${FX.mid}`,
+  integ:`On cherche une primitive F(x) : pour ${FX.xn}, c’est ${FX.xn1}. Puis on calcule ${FX.Fba}.`,
+  area:'L’aire sous une courbe située au-dessus de l’axe des abscisses est égale à l’intégrale entre les deux droites.',
+  ext:`On cherche où la dérivée s’annule. Si ${FX.fpn} passe de + à −, c’est un maximum ; de − à +, un minimum. On peut aussi regarder le signe de ${FX.fpp}.`,
+  optim:'On écrit la grandeur comme une fonction d’une seule variable, on cherche où sa dérivée s’annule, puis on remplace par cette valeur.',
+  vecAdd:'On additionne les coordonnées correspondantes : x avec x et y avec y.',
+  vecK:'On multiplie chaque coordonnée de u par le nombre, puis on soustrait les coordonnées correspondantes de v.',
+  dot:'Pour le produit scalaire, on multiplie les abscisses, on multiplie les ordonnées et on additionne les résultats.',
+  vlen:`La norme du vecteur ${FX.xy} est ${FX.vlen}.`,
+  vgrid:'On compte de combien de carreaux la flèche se déplace vers la droite ou la gauche (x) et vers le haut ou le bas (y), de son départ à sa pointe.',
+  rootMD:`${FX.rootM} et ${FX.rootD}`,
+  rootSq:`Élever une racine carrée au carré l’annule : ${FX.rootSq}`,
+  rootSimp:`On écrit le nombre sous la racine comme un carré parfait multiplié par un autre nombre : ${FX.rootSimp}`,
+  negExp:`Un exposant négatif donne l’inverse : ${FX.negExp}`,
+  fracExp:`Un exposant fractionnaire est une racine : ${FX.fracExp}`,
+  log:`${FX.log1} signifie ${FX.log2} : le logarithme est l’exposant.`,
+  logDiv:`La différence de deux logarithmes de même base est le logarithme du quotient : ${FX.logDiv}`,
+  expEq:'On écrit les deux membres comme des puissances de la même base, puis on compare les exposants.',
+  cAdd:'On additionne les parties réelles entre elles et les parties imaginaires entre elles.',
+  cMul:`On multiplie chaque terme par chaque terme, comme pour développer, et on se rappelle que ${FX.i2}.`,
+  cAbs:`Le module est ${FX.cAbs}`,
+  iPow:`Les puissances de i se répètent tous les 4 : ${FX.iCyc}. On divise l’exposant par 4 et on utilise le reste.`},
+it:{
+  add:'Si parte dal numero più grande e si conta in avanti. Con numeri più grandi si sommano le unità con le unità e le decine con le decine, e si riporta 1 quando una colonna fa 10 o più.',
+  sub:'Si sottraggono le unità dalle unità e le decine dalle decine. Se la cifra in alto è più piccola, si prende in prestito 1 dalla colonna successiva. Si può anche contare dal numero più piccolo fino a quello più grande.',
+  mul:'La moltiplicazione è un’addizione ripetuta. Con numeri più grandi si moltiplica ogni cifra separatamente, poi si sommano i risultati.',
+  div:'La divisione è l’opposto della moltiplicazione: si cerca il numero che, moltiplicato per il divisore, dà il numero da dividere.',
+  ltr:'Quando tutte le operazioni sono dello stesso tipo, si calcola da sinistra a destra, un passo alla volta.',
+  ord:'Prima si calcola ciò che è tra parentesi, poi moltiplicazioni e divisioni da sinistra a destra, e infine addizioni e sottrazioni da sinistra a destra.',
+  frac:'Per sommare o sottrarre frazioni, prima si portano allo stesso denominatore. Per moltiplicare, si moltiplicano i numeratori tra loro e i denominatori tra loro. Per dividere, si moltiplica per la frazione inversa.',
+  dec:'Per sommare o sottrarre numeri decimali, si incolonnano le virgole. Per moltiplicare, si moltiplica come se la virgola non ci fosse, poi si contano le cifre dopo la virgola.',
+  neg:'Sommare un numero negativo è come sottrarre, e sottrarre un numero negativo è come sommare. Nella moltiplicazione e nella divisione, due segni uguali danno un risultato positivo e due segni diversi un risultato negativo.',
+  root:'La radice quadrata di un numero è il numero che, moltiplicato per sé stesso, dà quel numero. Le radici si calcolano prima delle altre operazioni.',
+  pow:'Una potenza significa moltiplicare la base per sé stessa tante volte quante indica l’esponente. Le potenze si calcolano prima delle altre operazioni.',
+  pctOf:'Per trovare la percentuale di un numero, si moltiplica il numero per la percentuale e si divide per 100.',
+  pctWhat:'Per sapere che percentuale è la parte rispetto al tutto, si moltiplica la parte per 100 e si divide per il tutto.',
+  pctWhole:'Il numero dato è quella percentuale del tutto. Lo si moltiplica per 100 e si divide per la percentuale.',
+  prop:'In una proporzione i prodotti in croce sono uguali. Si moltiplica in diagonale, poi si divide per trovare x.',
+  ratio:'Prima si trova il valore di una parte: si divide la quantità nota per il numero di parti che rappresenta (per il totale è la somma delle parti). Poi si moltiplica per il numero di parti che serve.',
+  wAdd:'Quando se ne ricevono altri, si somma. Si sommano le due quantità.',
+  wSub:'Per sapere quanti ne restano, si sottrae la parte tolta dalla quantità totale.',
+  wMul:'Gruppi uguali: si moltiplica il numero di gruppi per il numero di elementi in ogni gruppo.',
+  wDiv:'Divisione in parti uguali: si divide il totale per il numero di gruppi.',
+  wSteps:'Si risolve a passi, nell’ordine della storia, scrivendo un calcolo per ogni passo.',
+  disc:'Prima si trova lo sconto, che è la percentuale del prezzo. Poi lo si sottrae dal prezzo.',
+  incr:'Prima si trova l’aumento, che è la percentuale della quantità iniziale. Poi lo si aggiunge alla quantità iniziale.',
+  pctCh:'Si trova di quanto è cambiato il prezzo, si moltiplica la variazione per 100 e si divide per il prezzo iniziale.',
+  unit:'Prima si trova il prezzo di un solo oggetto, poi si moltiplica per il numero di oggetti.',
+  scale:'Si trova quante volte è più grande la nuova quantità, e si moltiplica l’altra quantità per lo stesso numero.',
+  map:`Si moltiplica la distanza sulla carta per il numero della scala e si ottengono centimetri, poi si converte in chilometri: ${FX.kmF}.`,
+  eqW:'Si chiama x il numero sconosciuto, si scrive un’equazione in base al testo e la si risolve.',
+  sysW:'Si sceglie una lettera per ogni incognita, si scrivono due equazioni in base al testo e le si risolve insieme.',
+  quadW:`Si chiama x l’incognita e si scrive un’equazione in base al testo. La si porta nella forma ${FX.q0}, la si risolve e si tiene solo la soluzione che ha senso.`,
+  perim:'Il perimetro è la somma di tutti i lati. In un rettangolo i lati opposti sono uguali; in un quadrato tutti e quattro i lati sono uguali.',
+  areaR:'L’area di un rettangolo è lunghezza × larghezza. Per un quadrato è lato × lato.',
+  rtA:'L’area di un triangolo rettangolo è il prodotto dei due lati che formano l’angolo retto, diviso 2.',
+  rectSide:'Metà del perimetro è uguale a lunghezza + larghezza. Si sottrae il lato noto dal semiperimetro.',
+  pyth:`In un triangolo rettangolo, il quadrato del lato più lungo (l’ipotenusa) è uguale alla somma dei quadrati degli altri due lati: ${FX.pyth}`,
+  triA:'L’area di un triangolo è base × altezza ÷ 2.',
+  trapA:'L’area di un trapezio è la somma delle due basi, per l’altezza, diviso 2.',
+  circA:'L’area di un cerchio è π × raggio × raggio.',
+  boxV:'Il volume di un parallelepipedo è lunghezza × larghezza × altezza.',
+  cylV:'Il volume di un cilindro è l’area di base (π × raggio × raggio) per l’altezza.',
+  lin:'Si portano i termini con x da una parte e i numeri dall’altra, cambiando il loro segno. Poi si dividono i due membri per il numero davanti a x.',
+  linP:'Si dividono i due membri per il numero davanti alle parentesi (oppure si tolgono le parentesi), poi si risolve come al solito.',
+  linF:'Si porta il numero dall’altra parte, poi si moltiplicano i due membri per il denominatore.',
+  sys:'Si moltiplicano le equazioni in modo che x abbia lo stesso coefficiente in entrambe, poi si sottraggono (o si sommano) per eliminare x. Si trova y e lo si sostituisce in una delle equazioni per trovare x.',
+  quad:`Se il coefficiente di ${FX.x2} non è 1, si divide l’equazione per esso. Poi si cercano due numeri il cui prodotto è il termine noto e la cui somma è il coefficiente di x cambiato di segno. Si può anche usare la formula risolutiva.`,
+  sqEq:'Si estrae la radice quadrata da entrambi i membri. C’è una soluzione positiva e una negativa.',
+  simp:'Si tolgono le parentesi: si moltiplica il numero esterno per ogni termine interno. Poi si sommano tra loro i termini con x e i numeri.',
+  expMul:`Nel prodotto di potenze con la stessa base si sommano gli esponenti: ${FX.expMul}`,
+  expPow:`Nella potenza di una potenza si moltiplicano gli esponenti: ${FX.expPow}`,
+  expDiv:`Nel quoziente di potenze con la stessa base si sottraggono gli esponenti: ${FX.expDiv}`,
+  expAll:'Si riunisce tutto in un’unica potenza: si sommano gli esponenti nelle moltiplicazioni e si sottraggono nelle divisioni. Poi si calcola la potenza.',
+  ineq:'Si risolve come un’equazione. Quando si moltiplicano o si dividono i due membri per un numero negativo, si inverte il verso della disuguaglianza.',
+  subst:'Si sostituisce il numero al posto di x e si calcola.',
+  slope:`La pendenza è la variazione di y divisa per la variazione di x tra i due punti: ${FX.slope}`,
+  xint:`Sull’asse x vale ${FX.y0}. Si sostituisce 0 al posto di y e si risolve.`,
+  yint:`Sull’asse y vale ${FX.x0}. Si sostituisce 0 al posto di x.`,
+  vertex:`L’ascissa del vertice è ${FX.vertex}, dove a è il coefficiente di ${FX.x2} e b quello di x.`,
+  extQ:`Il valore massimo o minimo si trova nel vertice. Se ne trova l’ascissa con ${FX.vertex} e la si sostituisce nella funzione.`,
+  sinCos:`Si usa ${FX.sc}. Per un angolo acuto, ${FX.cosA} è positivo.`,
+  trigV:'Si sostituisce ogni sin, cos e tan con il suo valore per quell’angolo, poi si calcola.',
+  soh:'In un triangolo rettangolo: sin = cateto opposto ÷ ipotenusa, cos = cateto adiacente ÷ ipotenusa, tan = cateto opposto ÷ cateto adiacente.',
+  prob:'Probabilità = numero di casi favorevoli ÷ numero di casi possibili.',
+  dice2:'Con due dadi ci sono 36 coppie di risultati ugualmente probabili. Si contano le coppie che danno la somma richiesta e si divide per 36.',
+  coins:`Ogni moneta ha 2 facce ugualmente probabili, quindi n monete danno ${FX.n2} esiti. Si contano gli esiti con esattamente il numero di «testa» richiesto.`,
+  bag2:'Si moltiplica la probabilità per la prima pallina per la probabilità per la seconda. Dopo la prima estrazione nel sacchetto c’è una pallina in meno, e una pallina rossa in meno.',
+  deriv:`La derivata di ${FX.axn} è ${FX.naxn1}, e la derivata di un numero è 0. Si trova ${FX.fp}, poi si sostituisce il numero al posto di x.`,
+  arith:`Quando una quantità cresce dello stesso numero a ogni passo, è una progressione aritmetica: ${FX.arith}`,
+  geom:`In una progressione geometrica ogni termine è il precedente per q: ${FX.geom}`,
+  arSum:`La somma dei primi n termini di una progressione aritmetica è ${FX.arSum}`,
+  grow:'Raddoppiare significa moltiplicare per 2 ogni volta. Si moltiplica la quantità iniziale per 2 elevato al numero di ore.',
+  decay:`Se ogni anno si perde il p%, si moltiplica per ${FX.decay} una volta per ogni anno.`,
+  half:'Si trova quanti tempi di dimezzamento ci sono nel periodo, poi si divide la quantità per 2 altrettante volte.',
+  interest:`Con l’interesse composto del p% annuo, si moltiplica la somma per ${FX.int} una volta per ogni anno.`,
+  dist:`La distanza tra due punti è ${FX.dist}`,
+  mid:`Le coordinate del punto medio sono la media delle ascisse e la media delle ordinate: ${FX.mid}`,
+  integ:`Si trova una primitiva F(x): per ${FX.xn} è ${FX.xn1}. Poi si calcola ${FX.Fba}.`,
+  area:'L’area sotto un grafico che sta sopra l’asse x è uguale all’integrale definito tra le due rette.',
+  ext:`Si trova dove la derivata vale 0. Dove ${FX.fpn} passa da + a − c’è un massimo; da − a +, un minimo. Si può anche controllare il segno di ${FX.fpp}.`,
+  optim:'Si scrive la grandezza come funzione di una sola variabile, si trova dove la derivata vale 0 e si sostituisce quel valore.',
+  vecAdd:'Si sommano le coordinate corrispondenti: x con x e y con y.',
+  vecK:'Si moltiplica ogni coordinata di u per il numero, poi si sottraggono le coordinate corrispondenti di v.',
+  dot:'Per il prodotto scalare si moltiplicano le ascisse, si moltiplicano le ordinate e si sommano i risultati.',
+  vlen:`Il modulo del vettore ${FX.xy} è ${FX.vlen}.`,
+  vgrid:'Si contano di quanti quadretti si sposta la freccia a destra o a sinistra (x) e in alto o in basso (y), dall’inizio alla punta.',
+  rootMD:`${FX.rootM} e ${FX.rootD}`,
+  rootSq:`Elevare al quadrato una radice quadrata la annulla: ${FX.rootSq}`,
+  rootSimp:`Si scrive il numero sotto radice come un quadrato perfetto per un altro numero: ${FX.rootSimp}`,
+  negExp:`Un esponente negativo indica il reciproco: ${FX.negExp}`,
+  fracExp:`Un esponente frazionario è una radice: ${FX.fracExp}`,
+  log:`${FX.log1} significa ${FX.log2}: il logaritmo è l’esponente.`,
+  logDiv:`La differenza di due logaritmi con la stessa base è il logaritmo del quoziente: ${FX.logDiv}`,
+  expEq:'Si scrivono i due membri come potenze della stessa base, poi si confrontano gli esponenti.',
+  cAdd:'Si sommano tra loro le parti reali e tra loro le parti immaginarie.',
+  cMul:`Si moltiplica ogni termine per ogni termine, come quando si tolgono le parentesi, e si ricorda che ${FX.i2}.`,
+  cAbs:`Il modulo è ${FX.cAbs}`,
+  iPow:`Le potenze di i si ripetono ogni 4: ${FX.iCyc}. Si divide l’esponente per 4 e si usa il resto.`},
+ru:{
+  add:'Начните с большего числа и досчитайте дальше. С большими числами складывайте единицы с единицами и десятки с десятками, а когда в столбце получается 10 или больше, переносите 1 в следующий разряд.',
+  sub:'Вычитайте единицы из единиц и десятки из десятков. Если верхняя цифра меньше, займите 1 из следующего разряда. Можно также досчитать от меньшего числа до большего.',
+  mul:'Умножение — это повторное сложение. С большими числами умножайте каждую цифру отдельно, а потом сложите результаты.',
+  div:'Деление — действие, обратное умножению: найдите число, которое при умножении на делитель даёт делимое.',
+  ltr:'Когда все действия одного вида, считайте слева направо, по одному шагу.',
+  ord:'Сначала выполните действия в скобках, затем умножение и деление слева направо, и в конце сложение и вычитание слева направо.',
+  frac:'Чтобы сложить или вычесть дроби, сначала приведите их к общему знаменателю. При умножении перемножьте числители и знаменатели. При делении умножьте на обратную дробь.',
+  dec:'При сложении и вычитании десятичных дробей записывайте запятую под запятой. При умножении умножайте как целые числа, а потом отделите столько знаков после запятой, сколько их было в множителях.',
+  neg:'Прибавить отрицательное число — то же, что вычесть, а вычесть отрицательное — то же, что прибавить. При умножении и делении одинаковые знаки дают плюс, а разные — минус.',
+  root:'Квадратный корень из числа — это число, которое при умножении само на себя даёт это число. Корни вычисляйте раньше других действий.',
+  pow:'Степень — это произведение основания на само себя столько раз, сколько указывает показатель. Степени вычисляйте раньше других действий.',
+  pctOf:'Чтобы найти процент от числа, умножьте число на процент и разделите на 100.',
+  pctWhat:'Чтобы узнать, сколько процентов часть составляет от целого, умножьте часть на 100 и разделите на целое.',
+  pctWhole:'Данное число — это указанный процент от целого. Умножьте его на 100 и разделите на процент.',
+  prop:'В пропорции произведения крест-накрест равны. Перемножьте по диагонали, а затем разделите, чтобы найти x.',
+  ratio:'Сначала найдите величину одной части: разделите известное количество на число частей, которое ему соответствует (для всего количества это сумма частей отношения). Затем умножьте на нужное число частей.',
+  wAdd:'Если добавили ещё, нужно сложить. Сложите два количества.',
+  wSub:'Чтобы узнать, сколько осталось, вычтите взятую часть из всего количества.',
+  wMul:'Равные группы: умножьте число групп на количество в каждой группе.',
+  wDiv:'Поровну: разделите всё количество на число групп.',
+  wSteps:'Решайте по действиям, в том порядке, в каком всё происходит в задаче, и записывайте пример для каждого действия.',
+  disc:'Сначала найдите скидку — это процент от цены. Затем вычтите её из цены.',
+  incr:'Сначала найдите прибавку — это процент от исходной величины. Затем прибавьте её к исходной величине.',
+  pctCh:'Найдите, на сколько изменилась цена, умножьте изменение на 100 и разделите на исходную цену.',
+  unit:'Сначала найдите цену одного предмета, затем умножьте на число предметов.',
+  scale:'Найдите, во сколько раз новое количество больше, и умножьте другое количество на то же число.',
+  map:`Умножьте расстояние на карте на число масштаба — получатся сантиметры, а затем переведите их в километры: ${FX.kmR}.`,
+  eqW:'Обозначьте неизвестное число через x, составьте по условию уравнение и решите его.',
+  sysW:'Обозначьте каждое неизвестное буквой, составьте по условию два уравнения и решите их вместе.',
+  quadW:`Обозначьте неизвестное через x и составьте по условию уравнение. Приведите его к виду ${FX.q0}, решите и оставьте только тот ответ, который подходит по смыслу.`,
+  perim:'Периметр — это сумма всех сторон. У прямоугольника противоположные стороны равны, у квадрата равны все четыре стороны.',
+  areaR:'Площадь прямоугольника — это длина × ширина. Для квадрата — сторона × сторона.',
+  rtA:'Площадь прямоугольного треугольника — это произведение двух сторон, образующих прямой угол, делённое на 2.',
+  rectSide:'Половина периметра равна длине + ширине. Вычтите известную сторону из половины периметра.',
+  pyth:`В прямоугольном треугольнике квадрат самой длинной стороны (гипотенузы) равен сумме квадратов двух других сторон: ${FX.pyth}`,
+  triA:'Площадь треугольника — это основание × высота ÷ 2.',
+  trapA:'Площадь трапеции — это сумма оснований, умноженная на высоту и делённая на 2.',
+  circA:'Площадь круга — это π × радиус × радиус.',
+  boxV:'Объём прямоугольного параллелепипеда — это длина × ширина × высота.',
+  cylV:'Объём цилиндра — это площадь основания (π × радиус × радиус), умноженная на высоту.',
+  lin:'Перенесите члены с x в одну часть, а числа — в другую, меняя их знак. Затем разделите обе части на число перед x.',
+  linP:'Разделите обе части на число перед скобками (или раскройте скобки), а затем решайте как обычно.',
+  linF:'Перенесите число в другую часть, затем умножьте обе части на знаменатель.',
+  sys:'Умножьте уравнения так, чтобы коэффициенты при x стали одинаковыми, и вычтите (или сложите) их, чтобы избавиться от x. Найдите y и подставьте его в одно из уравнений, чтобы найти x.',
+  quad:`Если коэффициент при ${FX.x2} не равен 1, разделите на него уравнение. Затем найдите два числа, произведение которых равно свободному члену, а сумма — коэффициенту при x с противоположным знаком. Можно также воспользоваться формулой корней.`,
+  sqEq:'Извлеките квадратный корень из обеих частей. Помните, что есть положительное и отрицательное решения.',
+  simp:'Раскройте скобки: умножьте число перед скобкой на каждый член в скобках. Затем приведите подобные: сложите отдельно члены с x и отдельно числа.',
+  expMul:`При умножении степеней с одинаковым основанием показатели складываются: ${FX.expMul}`,
+  expPow:`При возведении степени в степень показатели перемножаются: ${FX.expPow}`,
+  expDiv:`При делении степеней с одинаковым основанием показатели вычитаются: ${FX.expDiv}`,
+  expAll:'Сведите всё к одной степени: при умножении складывайте показатели, при делении вычитайте. Затем вычислите степень.',
+  ineq:'Решайте как уравнение. При умножении или делении обеих частей на отрицательное число меняйте знак неравенства на противоположный.',
+  subst:'Подставьте число вместо x и вычислите.',
+  slope:`Угловой коэффициент — это изменение y, делённое на изменение x между двумя точками: ${FX.slope}`,
+  xint:`На оси x выполняется ${FX.y0}. Подставьте 0 вместо y и решите уравнение.`,
+  yint:`На оси y выполняется ${FX.x0}. Подставьте 0 вместо x.`,
+  vertex:`Абсцисса вершины равна ${FX.vertex}, где a — коэффициент при ${FX.x2}, а b — коэффициент при x.`,
+  extQ:`Наибольшее или наименьшее значение достигается в вершине. Найдите её абсциссу по формуле ${FX.vertex} и подставьте в функцию.`,
+  sinCos:`Воспользуйтесь тождеством ${FX.sc}. Для острого угла ${FX.cosA} положителен.`,
+  trigV:'Замените каждый sin, cos и tan его значением для этого угла, а затем вычислите.',
+  soh:'В прямоугольном треугольнике: sin = противолежащий катет ÷ гипотенуза, cos = прилежащий катет ÷ гипотенуза, tan = противолежащий катет ÷ прилежащий катет.',
+  prob:'Вероятность = число благоприятных исходов ÷ число всех возможных исходов.',
+  dice2:'При броске двух костей есть 36 равновозможных пар результатов. Посчитайте пары с нужной суммой и разделите на 36.',
+  coins:`У каждой монеты 2 равновозможные стороны, поэтому у n монет ${FX.n2} исходов. Посчитайте исходы, в которых орёл выпадает ровно нужное число раз.`,
+  bag2:'Умножьте вероятность для первого шара на вероятность для второго. После того как вынули первый шар, в мешке на один шар меньше и на один красный шар меньше.',
+  deriv:`Производная ${FX.axn} равна ${FX.naxn1}, а производная числа равна 0. Найдите ${FX.fp}, затем подставьте число вместо x.`,
+  arith:`Если величина каждый раз увеличивается на одно и то же число, это арифметическая прогрессия: ${FX.arith}`,
+  geom:`В геометрической прогрессии каждый член равен предыдущему, умноженному на q: ${FX.geom}`,
+  arSum:`Сумма первых n членов арифметической прогрессии: ${FX.arSum}`,
+  grow:'Удвоение — это умножение на 2 каждый раз. Умножьте начальное количество на 2 в степени, равной числу часов.',
+  decay:`Если каждый год теряется p %, умножайте на ${FX.decay} один раз за каждый год.`,
+  half:'Найдите, сколько периодов полураспада укладывается в это время, и разделите количество на 2 столько же раз.',
+  interest:`При сложных процентах (p % годовых) умножайте сумму на ${FX.int} один раз за каждый год.`,
+  dist:`Расстояние между двумя точками: ${FX.dist}`,
+  mid:`Координаты середины отрезка — это среднее абсцисс и среднее ординат: ${FX.mid}`,
+  integ:`Найдите первообразную F(x): для ${FX.xn} это ${FX.xn1}. Затем вычислите ${FX.Fba}.`,
+  area:'Площадь под графиком, лежащим выше оси x, равна определённому интегралу между двумя прямыми.',
+  ext:`Найдите, где производная равна 0. Если ${FX.fpn} меняет знак с + на −, это максимум, а с − на + — минимум. Можно также проверить знак ${FX.fpp}.`,
+  optim:'Запишите величину как функцию одной переменной, найдите, где её производная равна 0, и подставьте это значение.',
+  vecAdd:'Сложите соответствующие координаты: x с x, y с y.',
+  vecK:'Умножьте каждую координату u на число, а затем вычтите соответствующие координаты v.',
+  dot:'Для скалярного произведения перемножьте абсциссы, перемножьте ординаты и сложите результаты.',
+  vlen:`Длина вектора ${FX.xy} равна ${FX.vlen}.`,
+  vgrid:'Посчитайте, на сколько клеток стрелка смещается вправо или влево (x) и вверх или вниз (y) от начала до конца.',
+  rootMD:`${FX.rootM} и ${FX.rootD}`,
+  rootSq:`Возведение квадратного корня в квадрат убирает корень: ${FX.rootSq}`,
+  rootSimp:`Представьте число под корнем как полный квадрат, умноженный на другое число: ${FX.rootSimp}`,
+  negExp:`Отрицательный показатель означает обратное число: ${FX.negExp}`,
+  fracExp:`Дробный показатель — это корень: ${FX.fracExp}`,
+  log:`${FX.log1} означает ${FX.log2}: логарифм — это показатель степени.`,
+  logDiv:`Разность логарифмов с одинаковым основанием равна логарифму частного: ${FX.logDiv}`,
+  expEq:'Запишите обе части как степени с одинаковым основанием и приравняйте показатели.',
+  cAdd:'Сложите отдельно действительные и отдельно мнимые части.',
+  cMul:`Умножьте каждый член на каждый, как при раскрытии скобок, и помните, что ${FX.i2}.`,
+  cAbs:`Модуль равен ${FX.cAbs}`,
+  iPow:`Степени i повторяются через каждые 4: ${FX.iCyc}. Разделите показатель на 4 и возьмите остаток.`}};
+const HT=k=>(HX[LG]||HX.en)[k]??HX.en[k]??'';
 let LG='he';
 const LD=()=>LANGS[LG];
 const T=(k,p={})=>{const f=LD().t[k]??LANGS.he.t[k];return typeof f==='function'?f(p):f};
@@ -831,6 +1348,67 @@ const MON=()=>LD().mon,uS=k=>' '+LD().u[k];
 const TRI=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25]];
 const cmA=x=>({k:'n',v:F(x),suf:uS('cm'),pos:true}),cm2A=x=>({k:'n',v:F(x),suf:uS('cm2'),pos:true}),monA=x=>({k:'n',v:F(x),...MON(),pos:true});
 
+/* hints and worked solutions: each question carries h (hint keys) and s (solution lines; a line given as an array is a list of pieces that may wrap) */
+const PN=n=>n<0?`(${sN(n)})`:sN(n),SG=n=>n<0?` ${MI} ${-n}`:` + ${n}`,DV=a=>` <span class="sn">| ÷ ${PN(a)}</span>`;
+const frR=(n,d)=>{if(d===1)return sN(n);const v=F(n,d);return fr(sN(n),sN(d))+(v.n===n&&v.d===d?'':' = '+numH(v))};
+const pctS=(p,b)=>[`${b} × ${p} = ${b*p}`,`${b*p} ÷ 100 = ${b*p/100}`];
+const binom=(n,k)=>`(<span class="fr nb"><span>${n}</span><span>${k}</span></span>)`;
+/* arithmetic: the order of operations, one kind of step per line */
+const rot=t=>{if(!t.op)return t;while((t.op==='+'||t.op==='×')&&t.r.op&&prec(t.r.op)===prec(t.op)){const r=t.r;t.l={op:t.op,l:t.l,r:r.l};t.op=r.op;t.r=r.r}rot(t.l);rot(t.r);return t};
+const exSteps=(t0,dec)=>{const t=rot(JSON.parse(JSON.stringify(t0,(k,v)=>k==='seq'?undefined:v))),lf=v=>({v,h:numH(v,dec),neg:v.n<0,k:'i'}),out=[disp(t).h];
+  const L=leaves(t);if(L.some(l=>l.k==='r'||l.k==='p')){L.forEach(l=>{if(l.k==='r'||l.k==='p')Object.assign(l,lf(l.v))});out.push('= '+disp(t).h)}
+  while(t.op){const rs=[],walk=(nd,p,rgt,d)=>{if(!nd.op)return;const q=p&&(prec(nd.op)<prec(p.op)||(prec(nd.op)===prec(p.op)&&rgt&&(p.op==='−'||p.op==='÷'))),e=d+(q?1:0);
+      if(!nd.l.op&&!nd.r.op)rs.push({nd,e,c:prec(nd.op)});else{walk(nd.l,nd,false,e);walk(nd.r,nd,true,e)}};
+    walk(t,null,false,0);const E=Math.max(...rs.map(r=>r.e)),C=Math.max(...rs.filter(r=>r.e===E).map(r=>r.c));
+    rs.filter(r=>r.e===E&&r.c===C).forEach(({nd})=>{const v=ap(nd.op,nd.l.v,nd.r.v);delete nd.op;delete nd.l;delete nd.r;Object.assign(nd,lf(v))});
+    out.push('= '+disp(t).h)}
+  return out};
+const exH=(t,s,v)=>{const L=leaves(t),os=[],w=n=>{if(n.op){os.push(n.op);w(n.l);w(n.r)}};w(t);
+  const ks=new Set(L.map(l=>l.k||'i')),ng=L.some(l=>l.v.n<0)||v.n<0,h=[];
+  if(s.p||new Set(os.map(prec)).size>1)h.push('ord');else if(os.length>1)h.push('ltr');else if(os.length&&ks.size===1&&ks.has('i')&&!ng)h.push({'+':'add','−':'sub','×':'mul','÷':'div'}[os[0]]);
+  [['f','frac'],['d','dec'],['r','root'],['p','pow']].forEach(([k,x])=>{if(ks.has(k))h.push(x)});if(ng)h.push('neg');
+  return h.length?h:['ltr']};
+/* equations */
+const linS=(a,b,c,d)=>{const o=[],A=a-c,B=d-b;if(b||c)o.push(`${poly([[a,1],[-c,1]])} = ${poly([[d,0],[-b,0]])}`);o.push(`${poly([[A,1]])} = ${sN(B)}`);if(A!==1)o.push(`x = ${sN(B)} ÷ ${PN(A)} = ${numH(F(B,A))}`);return o};
+const parS=(a,b,k)=>[...(a===1?[]:[`x${SG(b)} = ${sN(k)} ÷ ${PN(a)} = ${sN(k/a)}`]),`x = ${sN(k/a)}${SG(-b)} = ${sN(k/a-b)}`];
+const fac=r=>r?`(x${SG(-r)})`:'x',facs=(p,q)=>q===0?fac(q)+fac(p):fac(p)+fac(q);
+const quadS=(r1,r2,mon)=>{const[p,q]=r1<r2?[r1,r2]:[r2,r1];return[...(mon?[`${poly([[1,2],[-(p+q),1],[p*q,0]])} = 0`]:[]),`${facs(p,q)} = 0`,[`x<sub>1</sub> = ${sN(p)},`,`x<sub>2</sub> = ${sN(q)}`]]};
+const sysS=(a1,b1,c1,a2,b2,c2)=>{const g=gcd(a1,a2),m1=Math.abs(a2)/g,m2=Math.abs(a1)/g,ad=Math.sign(a1)!==Math.sign(a2),o=[],E=(a,b,c)=>`${lin2(a,b)} = ${sN(c)}`,lb=s=>`<span class="sn">${s}</span> `;
+  if(m1!==1)o.push(lb(`(1) · ${m1}:`)+E(a1*m1,b1*m1,c1*m1));
+  if(m2!==1)o.push(lb(`(2) · ${m2}:`)+E(a2*m2,b2*m2,c2*m2));
+  const B=ad?b1*m1+b2*m2:b1*m1-b2*m2,C=ad?c1*m1+c2*m2:c1*m1-c2*m2,y=C/B,x=(c1-b1*y)/a1;
+  o.push(lb(ad?'(1) + (2):':`(1) ${MI} (2):`)+`${poly([[B,1]],'y')} = ${sN(C)}`);
+  if(B!==1)o.push(`y = ${sN(C)} ÷ ${PN(B)} = ${sN(y)}`);
+  o.push(`${poly([[a1,1]])} + ${PN(b1)} · ${PN(y)} = ${sN(c1)}`,`${poly([[a1,1]])} = ${sN(c1)}${SG(-b1*y)} = ${sN(c1-b1*y)}`);
+  if(a1!==1)o.push(`x = ${sN(c1-b1*y)} ÷ ${PN(a1)} = ${sN(x)}`);
+  return o};
+/* substituting a number into terms [[coefficient, power], ...] */
+const sbs=(ts,x)=>{const t=ts.filter(([c])=>c);if(!t.length)return'0';const sv=t.map(([c,p])=>c*x**p),sum=sv.reduce((a,b)=>a+b,0);
+  const a=t.map(([c,p],i)=>{const C=Math.abs(c),bd=p===0?''+C:(C===1?'':C+' · ')+PN(x)+(p>1?sup(p):'');return(i?(c<0?` ${MI} `:' + '):(c<0?MI:''))+bd}).join('');
+  const b=sv.map((v,i)=>i?SG(v):sN(v)).join('');
+  return[a,b,sN(sum)].filter((z,i,r)=>z!==r[i-1]).join(' = ')};
+const slopeS=(x1,y1,x2,y2)=>[`m = ${fr(`${sN(y2)} ${MI} ${PN(y1)}`,`${sN(x2)} ${MI} ${PN(x1)}`)} = ${frR(y2-y1,x2-x1)}`];
+const distS=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,s2=sup(2);return[`d = ${rt(`(${sN(x2)} ${MI} ${PN(x1)})${s2} + (${sN(y2)} ${MI} ${PN(y1)})${s2}`)}`,`= ${rt(`${PN(dx)}${s2} + ${PN(dy)}${s2}`)} = ${rt(`${dx*dx} + ${dy*dy}`)}`,`= ${rt(dx*dx+dy*dy)} = ${Math.sqrt(dx*dx+dy*dy)}`]};
+const midS=(x1,y1,x2,y2)=>[`M = (${fr(`${sN(x1)} + ${PN(x2)}`,2)}, ${fr(`${sN(y1)} + ${PN(y2)}`,2)})`,`= (${numH(F(x1+x2,2))}, ${numH(F(y1+y2,2))})`];
+const lenS=(lab,X,Y)=>{const s2=sup(2);return[`${lab} = ${rt(`${PN(X)}${s2} + ${PN(Y)}${s2}`)} = ${rt(`${X*X} + ${Y*Y}`)} = ${rt(X*X+Y*Y)} = ${Math.sqrt(X*X+Y*Y)}`]};
+const arSumS=(a,d,n)=>[`S<sub>${n}</sub> = ${fr(`${n} · (2 · ${a} + (${n} ${MI} 1) · ${d})`,2)}`,`= ${fr(`${n} · ${2*a+(n-1)*d}`,2)} = ${n*(2*a+(n-1)*d)/2}`];
+const cxT=ts=>ts.filter(([v])=>v).map(([v,u],i)=>{const a=Math.abs(v),b=u&&a===1?u:a+u;return i?(v<0?` ${MI} `:' + ')+b:(v<0?MI:'')+b}).join('');
+/* solution lines: break only between the parts of a chain of = or ⇒ */
+const segs=l=>{if(Array.isArray(l))return l;const p=[];let d=0,c='';
+  for(let i=0;i<l.length;i++){const ch=l[i];if(ch==='<'&&/[a-z\/]/i.test(l[i+1]||''))d+=l[i+1]==='/'?-1:1;
+    if(!d&&(l.startsWith(' = ',i)||l.startsWith(' ⇒ ',i))){p.push(c);c=l.substr(i+1,2);i+=2;continue}c+=ch}
+  p.push(c);const bare=x=>(x||'').replace(/^[=⇒] /,'');return p.filter((x,i)=>!i||bare(x)!==bare(p[i-1]))};
+/* a part too long for one line wraps only before an operator outside brackets (inside them too, for a long bracket): each term is an unbreakable piece */
+const glue=x=>{const cut=(x,L)=>{const ps=[];let c='',d=0,e=0,tg=0;
+  for(let i=0;i<x.length;i++){const ch=x[i];if(tg){c+=ch;if(ch==='>')tg=0;continue}
+    if(ch==='<'&&/[a-z\/]/i.test(x[i+1]||'')){tg=1;e+=x[i+1]==='/'?-1:1;c+=ch;continue}
+    if(ch==='(')d++;else if(ch===')')d--;
+    if(ch===' '&&d<=L&&!e&&/^ [+−×·÷] $/.test(x.substr(i,3))&&c.trim()&&!/^[=⇒]$/.test(c.trim())){ps.push(c);c=x[i+1]+'\u00a0';i+=2;continue}
+    c+=ch}
+  ps.push(c);return ps.flatMap(p=>L<3&&p.replace(/<[a-z\/][^>]*>/gi,'').length>24?cut(p,L+1):[p])};
+  return cut(x,0).map(p=>`<span class="pc">${p.replace(/^([=⇒]) /,'$1\u00a0')}</span>`).join(' ')};
+const solR=s=>s.filter((l,i)=>!i||JSON.stringify(l)!==JSON.stringify(s[i-1])).map(l=>`<div class="ln" dir="ltr">${segs(l).map(x=>`<span>${glue(x)}</span>`).join('')}</div>`).join('');
+
 /* generators: track, type, need(S), make(S, free), weight */
 const G=[];
 const reg=(tr,type,need,make,w=1)=>G.push({tr,type,need,make,w});
@@ -841,29 +1419,29 @@ reg('a','תרגילים',S=>opsOf(S).length>0,S=>{
   const D=S.D,lim=10**D-1,ops=opsOf(S),n=+pick([...S.counts]),par=S.ops.has('סוגריים')&&n>=3;
   const c={int:true,pos:true,neg:false,dl:lim,max:1e6,md:1,leaf:()=>{const k=rdD(D);return{v:F(k),h:''+k}},mk:d=>({v:F(d),h:''+d})};
   for(let i=0;i<400;i++){const tp=par&&i<300,t=tp?rtree(n,ops):flat(n,ops);
-    try{const v=assign(t,c),s=disp(t);if(tp&&!s.p)continue;return{m:s.h+' = '+Q,A:{k:'n',v,pos:true,wrong:ltr(t)}}}catch(e){if(e!==0)throw e}}
+    try{const v=assign(t,c),s=disp(t);if(tp&&!s.p)continue;return{m:s.h+' = '+Q,A:{k:'n',v,pos:true,wrong:ltr(t)},h:exH(t,s,v),s:exSteps(t)}}catch(e){if(e!==0)throw e}}
   throw 0},2);
 reg('a','תרגילים',top('אחוזים'),S=>{const p=pick([10,20,25,50,75,5,15,30,40,60,80]),st=100/gcd(p,100),topV=Math.max(200,10**S.D-1),b=st*R(1,Math.max(1,Math.floor(topV/st)));
-  return{t:T('pctOf',{p:m(p+'%'),pn:p,b:m(b)}),A:{k:'n',v:F(b*p/100),pos:true}}});
+  return{t:T('pctOf',{p:m(p+'%'),pn:p,b:m(b)}),A:{k:'n',v:F(b*p/100),pos:true},h:'pctOf',s:pctS(p,b)}});
 const WA=[
-  {ops:['חיבור'],n:2,mk:D=>{const w=who(),a=rdD(D),b=rdD(D);return{t:T('waAdd',{w,a,b}),v:a+b}}},
-  {ops:['חיסור'],n:2,mk:D=>{const a=Math.max(rdD(D),3),b=R(1,a-1);return{t:T('waSub',{a,b}),v:a-b}}},
-  {ops:['כפל'],n:2,mk:D=>{const a=R(2,Math.min(10**D-1,12)),b=rdD(D);return{t:T('waMul',{a,b}),v:a*b}}},
-  {ops:['חילוק'],n:2,mk:D=>{const b=R(2,Math.min(10**D-1,12)),q=R(2,Math.max(2,Math.min(10**D-1,40)));return{t:T('waDiv',{n:b*q,b}),v:q}}},
-  {ops:['חיבור','חיסור'],n:3,mk:D=>{const a=Math.max(rdD(D),5),b=R(1,a-1),c=rdD(D);return{t:T('waAddSub',{a,b,c}),v:a-b+c}}},
-  {ops:['חיסור','כפל'],n:3,mk:D=>{const w=who(),a=R(2,9),b=R(2,20),c=[20,50,100,200].find(x=>x>=a*b);return{t:T('waSubMul',{w,a,b,c}),v:c-a*b,mon:1}}},
-  {ops:['חיבור','כפל'],n:3,mk:D=>{const a=R(2,12),b=R(2,9),c=R(1,9);return{t:T('waAddMul',{a,b,c}),v:a*b+c}}},
-  {ops:['חיסור','חילוק'],n:3,mk:D=>{const w=who(),c=R(2,6),q=R(2,Math.max(2,Math.min(10**D-1,50))),b=R(1,Math.max(1,Math.min(10**D-1,50)));return{t:T('waSubDiv',{w,n:c*q+b,b,c}),v:q,mon:1}}},
+  {ops:['חיבור'],n:2,mk:D=>{const w=who(),a=rdD(D),b=rdD(D);return{t:T('waAdd',{w,a,b}),v:a+b,h:'wAdd',s:[`${a} + ${b} = ${a+b}`]}}},
+  {ops:['חיסור'],n:2,mk:D=>{const a=Math.max(rdD(D),3),b=R(1,a-1);return{t:T('waSub',{a,b}),v:a-b,h:'wSub',s:[`${a} ${MI} ${b} = ${a-b}`]}}},
+  {ops:['כפל'],n:2,mk:D=>{const a=R(2,Math.min(10**D-1,12)),b=rdD(D);return{t:T('waMul',{a,b}),v:a*b,h:'wMul',s:[`${b} × ${a} = ${a*b}`]}}},
+  {ops:['חילוק'],n:2,mk:D=>{const b=R(2,Math.min(10**D-1,12)),q=R(2,Math.max(2,Math.min(10**D-1,40)));return{t:T('waDiv',{n:b*q,b}),v:q,h:'wDiv',s:[`${b*q} ÷ ${b} = ${q}`]}}},
+  {ops:['חיבור','חיסור'],n:3,mk:D=>{const a=Math.max(rdD(D),5),b=R(1,a-1),c=rdD(D);return{t:T('waAddSub',{a,b,c}),v:a-b+c,h:'wSteps',s:[`${a} ${MI} ${b} = ${a-b}`,`${a-b} + ${c} = ${a-b+c}`]}}},
+  {ops:['חיסור','כפל'],n:3,mk:D=>{const w=who(),a=R(2,9),b=R(2,20),c=[20,50,100,200].find(x=>x>=a*b);return{t:T('waSubMul',{w,a,b,c}),v:c-a*b,mon:1,h:'wSteps',s:[`${a} × ${b} = ${a*b}`,`${c} ${MI} ${a*b} = ${c-a*b}`]}}},
+  {ops:['חיבור','כפל'],n:3,mk:D=>{const a=R(2,12),b=R(2,9),c=R(1,9);return{t:T('waAddMul',{a,b,c}),v:a*b+c,h:'wSteps',s:[`${a} × ${b} = ${a*b}`,`${a*b} + ${c} = ${a*b+c}`]}}},
+  {ops:['חיסור','חילוק'],n:3,mk:D=>{const w=who(),c=R(2,6),q=R(2,Math.max(2,Math.min(10**D-1,50))),b=R(1,Math.max(1,Math.min(10**D-1,50)));return{t:T('waSubDiv',{w,n:c*q+b,b,c}),v:q,mon:1,h:'wSteps',s:[`${c*q+b} ${MI} ${b} = ${c*q}`,`${c*q} ÷ ${c} = ${q}`]}}},
   {ops:['אחוזים'],n:2,mk:D=>{const i=R(0,3),p=pick([10,20,25,50]),st=100/gcd(p,100),a=st*R(2,Math.max(2,Math.floor(Math.max(10**D-1,99)/st))),ds=a*p/100;
-    return coin()?{t:T('waPct1',{i,a,p}),v:ds,mon:1}:{t:T('waPct2',{i,a,p}),v:a-ds,mon:1}}},
-  {ops:['אחוזים'],n:2,mk:D=>{const p=pick([10,20,25,50,75]),st=100/gcd(p,100),n=st*R(1,Math.max(1,Math.floor(Math.min(Math.max(10**D-1,40),400)/st)));return{t:T('waPct3',{n,p}),v:n*p/100}}}];
-reg('a','בעיות',S=>WA.some(w=>w.ops.every(o=>S.ops.has(o))),S=>{let ws=WA.filter(w=>w.ops.every(o=>S.ops.has(o)));const c=ws.filter(w=>S.counts.has(''+w.n));if(c.length)ws=c;const r=pick(ws).mk(S.D);return{t:r.t,A:r.mon?monA(r.v):{k:'n',v:F(r.v),pos:true}}},1.5);
+    return coin()?{t:T('waPct1',{i,a,p}),v:ds,mon:1,h:'pctOf',s:pctS(p,a)}:{t:T('waPct2',{i,a,p}),v:a-ds,mon:1,h:'disc',s:[...pctS(p,a),`${a} ${MI} ${ds} = ${a-ds}`]}}},
+  {ops:['אחוזים'],n:2,mk:D=>{const p=pick([10,20,25,50,75]),st=100/gcd(p,100),n=st*R(1,Math.max(1,Math.floor(Math.min(Math.max(10**D-1,40),400)/st)));return{t:T('waPct3',{n,p}),v:n*p/100,h:'pctOf',s:pctS(p,n)}}}];
+reg('a','בעיות',S=>WA.some(w=>w.ops.every(o=>S.ops.has(o))),S=>{let ws=WA.filter(w=>w.ops.every(o=>S.ops.has(o)));const c=ws.filter(w=>S.counts.has(''+w.n));if(c.length)ws=c;const r=pick(ws).mk(S.D);return{t:r.t,A:r.mon?monA(r.v):{k:'n',v:F(r.v),pos:true},h:r.h,s:r.s}},1.5);
 reg('a','גאומטריה',()=>true,S=>{const L=S.D===1?9:20,v=R(0,5);
-  if(v===0){const a=R(2,L),b=R(2,L);return coin()?{t:T('rectP'),fig:figRect(a,b,''+a,''+b),A:cmA(2*(a+b))}:{t:T('rectA'),fig:figRect(a,b,''+a,''+b),A:cm2A(a*b)}}
-  if(v===1){const s=R(2,L);return coin()?{t:T('sqP'),fig:figRect(1,1,''+s,''+s),A:cmA(4*s)}:{t:T('sqA'),fig:figRect(1,1,''+s,''+s),A:cm2A(s*s)}}
-  if(v===2){const a=R(2,L),b=2*R(1,Math.floor(L/2));return{t:T('rtA'),fig:figPoly([[0,0],[b,0],[0,a]],[''+b,null,''+a],{right:0}),A:cm2A(a*b/2)}}
-  if(v===3){const a=R(3,L),b=R(3,L),c=R(Math.abs(a-b)+1,a+b-1);return{t:T('triP'),fig:figTri3(a,b,c),A:cmA(a+b+c)}}
-  const a=R(2,L),b=R(2,L);return{t:T('rectSide',{P:2*(a+b)}),fig:figRect(a,b,''+a,'?'),A:cmA(b)}});
+  if(v===0){const a=R(2,L),b=R(2,L);return coin()?{t:T('rectP'),fig:figRect(a,b,''+a,''+b),A:cmA(2*(a+b)),h:'perim',s:[`2 × (${a} + ${b}) = 2 × ${a+b} = ${2*(a+b)}`]}:{t:T('rectA'),fig:figRect(a,b,''+a,''+b),A:cm2A(a*b),h:'areaR',s:[`${a} × ${b} = ${a*b}`]}}
+  if(v===1){const e=R(2,L);return coin()?{t:T('sqP'),fig:figRect(1,1,''+e,''+e),A:cmA(4*e),h:'perim',s:[`4 × ${e} = ${4*e}`]}:{t:T('sqA'),fig:figRect(1,1,''+e,''+e),A:cm2A(e*e),h:'areaR',s:[`${e} × ${e} = ${e*e}`]}}
+  if(v===2){const a=R(2,L),b=2*R(1,Math.floor(L/2));return{t:T('rtA'),fig:figPoly([[0,0],[b,0],[0,a]],[''+b,null,''+a],{right:0}),A:cm2A(a*b/2),h:'rtA',s:[`${b} × ${a} ÷ 2 = ${a*b} ÷ 2 = ${a*b/2}`]}}
+  if(v===3){const a=R(3,L),b=R(3,L),c=R(Math.abs(a-b)+1,a+b-1);return{t:T('triP'),fig:figTri3(a,b,c),A:cmA(a+b+c),h:'perim',s:[`${a} + ${b} + ${c} = ${a+b+c}`]}}
+  const a=R(2,L),b=R(2,L);return{t:T('rectSide',{P:2*(a+b)}),fig:figRect(a,b,''+a,'?'),A:cmA(b),h:'rectSide',s:[`${2*(a+b)} ÷ 2 = ${a+b}`,`${a+b} ${MI} ${a} = ${b}`]}});
 
 /* ---- track b ---- */
 /* only negatives: × and ÷ alone need an odd count of numbers (3 or more) for a negative answer */
@@ -886,177 +1464,182 @@ reg('b','תרגילים',S=>(opsOf(S).length>0||S.ops.has('חזקות'))&&(!S.no
   for(let i=0;i<500;i++){const tp=par&&i<350,t=n===1?{}:tp?rtree(n,ops):flat(n,ops);
     try{const v=assign(t,c),s=disp(t);if(tp&&!s.p)continue;if(special.length&&!leaves(t).some(l=>special.includes(l.k)))continue;if(style==='d'&&(places(v)<0||places(v)>3))continue;
       if(no&&(v.n>=0||leaves(t).some(l=>l.v.n>=0)))continue;
-      return{m:s.h+' = '+Q,A:{k:'n',v,dec:style==='d',mix:!!style,wrong:ltr(t),ng:no}}}catch(e){if(e!==0)throw e}}
+      return{m:s.h+' = '+Q,A:{k:'n',v,dec:style==='d',mix:!!style,wrong:ltr(t),ng:no},h:exH(t,s,v),s:exSteps(t,style==='d')}}catch(e){if(e!==0)throw e}}
   throw 0},2);
 reg('b','תרגילים',top('אחוזים'),()=>{const p=pick([5,10,12,15,20,25,30,40,60,75,80]),st=100/gcd(p,100),b=st*R(1,Math.max(1,Math.floor(600/st))),x=b*p/100,v=R(0,2);
-  if(v===0)return{t:T('pctOf',{p:m(p+'%'),pn:p,b:m(b)}),A:{k:'n',v:F(x),pos:true}};
-  if(v===1)return{t:T('pctWhat',{x:m(x),b:m(b)}),A:{k:'n',v:F(p),suf:'%',pos:true}};
-  return{t:T('pctWhole',{p:m(p+'%'),pn:p,x:m(x)}),A:{k:'n',v:F(b),pos:true}}});
+  if(v===0)return{t:T('pctOf',{p:m(p+'%'),pn:p,b:m(b)}),A:{k:'n',v:F(x),pos:true},h:'pctOf',s:pctS(p,b)};
+  if(v===1)return{t:T('pctWhat',{x:m(x),b:m(b)}),A:{k:'n',v:F(p),suf:'%',pos:true},h:'pctWhat',s:[`${x} × 100 = ${x*100}`,`${x*100} ÷ ${b} = ${p}%`]};
+  return{t:T('pctWhole',{p:m(p+'%'),pn:p,x:m(x)}),A:{k:'n',v:F(b),pos:true},h:'pctWhole',s:[`${x} × 100 = ${x*100}`,`${x*100} ÷ ${p} = ${b}`]}});
 reg('b','תרגילים',top('יחס ופרופורציה'),()=>{
-  if(coin()){const x=R(2,12),a=R(2,12),k=R(2,6);if(x===a)throw 0;return{t:T('propSolve'),m:`${fr('x',a)} = ${fr(x*k,a*k)}`,A:{k:'n',v:F(x),pre:'x = '}}}
-  const p=R(1,5),q=R(1,5),k=R(2,15);if(p===q)throw 0;return{t:T('ratioSplit',{n:(p+q)*k,r:m(p+':'+q)}),A:{k:'n',v:F(Math.max(p,q)*k),pos:true}}});
+  if(coin()){const x=R(2,12),a=R(2,12),k=R(2,6);if(x===a)throw 0;return{t:T('propSolve'),m:`${fr('x',a)} = ${fr(x*k,a*k)}`,A:{k:'n',v:F(x),pre:'x = '},h:'prop',s:[`${a*k}x = ${a} × ${x*k}`,`${a*k}x = ${a*x*k}`,`x = ${a*x*k} ÷ ${a*k} = ${x}`]}}
+  const p=R(1,5),q=R(1,5),k=R(2,15);if(p===q)throw 0;const g=Math.max(p,q);return{t:T('ratioSplit',{n:(p+q)*k,r:m(p+':'+q)}),A:{k:'n',v:F(g*k),pos:true},h:'ratio',s:[`${p} + ${q} = ${p+q}`,`${(p+q)*k} ÷ ${p+q} = ${k}`,`${g} × ${k} = ${g*k}`]}});
 reg('b','משוואות',top('משוואה בנעלם אחד'),S=>{const neg=S.nums.has('שליליים'),par=S.ops.has('סוגריים');
-  if(S.nums.has('שברים')&&coin(.25)){const a=R(2,9);let c;do{c=R(1,30)}while(c%a===0);return{t:T('solve'),m:S.no?`${sN(-a)}x = ${sN(-c)}`:`${a}x = ${c}`,A:{k:'n',v:F(c,a),pre:'x = ',mix:true}}}
+  if(S.nums.has('שברים')&&coin(.25)){const a=R(2,9);let c;do{c=R(1,30)}while(c%a===0);const q=S.no?`${sN(-a)}x = ${sN(-c)}`:`${a}x = ${c}`;return{t:T('solve'),m:q,A:{k:'n',v:F(c,a),pre:'x = ',mix:true},h:'lin',s:[q,...linS(S.no?-a:a,0,0,S.no?-c:c)]}}
   if(S.no)for(let i=0;i<200;i++){const a=-R(2,9),x=nz(-9,12),v=R(0,par?2:1),A={k:'n',v:F(x),pre:'x = '};
-    if(v===0){const b=-R(1,20),c=a*x+b;if(c<0)return{t:T('solve'),m:`${poly([[a,1],[b,0]])} = ${sN(c)}`,A}}
-    else if(v===1){const c=-R(1,-a-1),b=-R(1,10),d=a*x+b-c*x;if(d<0)return{t:T('solve'),m:`${poly([[a,1],[b,0]])} = ${poly([[c,1],[d,0]])}`,A}}
-    else{const b=-R(1,9),k=a*(x+b);if(k<0)return{t:T('solve'),m:`${sN(a)}(x ${MI} ${-b}) = ${sN(k)}`,A}}}
+    if(v===0){const b=-R(1,20),c=a*x+b;if(c<0){const q=`${poly([[a,1],[b,0]])} = ${sN(c)}`;return{t:T('solve'),m:q,A,h:'lin',s:[q,...linS(a,b,0,c)]}}}
+    else if(v===1){const c=-R(1,-a-1),b=-R(1,10),d=a*x+b-c*x;if(d<0){const q=`${poly([[a,1],[b,0]])} = ${poly([[c,1],[d,0]])}`;return{t:T('solve'),m:q,A,h:'lin',s:[q,...linS(a,b,c,d)]}}}
+    else{const b=-R(1,9),k=a*(x+b);if(k<0){const q=`${sN(a)}(x ${MI} ${-b}) = ${sN(k)}`;return{t:T('solve'),m:q,A,h:'linP',s:[q,...parS(a,b,k)]}}}}
   const x=neg?nz(-9,9):R(1,12),a=R(2,9),v=R(0,par?2:1);
-  if(v===0){const b=neg?nz(-20,20):R(1,20);return{t:T('solve'),m:`${poly([[a,1],[b,0]])} = ${sN(a*x+b)}`,A:{k:'n',v:F(x),pre:'x = ',pos:!neg}}}
-  if(v===1){const c=R(1,a-1),b=neg?R(-10,10):R(0,10),d=a*x+b-c*x;return{t:T('solve'),m:`${poly([[a,1],[b,0]])} = ${poly([[c,1],[d,0]])}`,A:{k:'n',v:F(x),pre:'x = ',pos:!neg}}}
-  const b=neg?nz(-9,9):R(1,9);return{t:T('solve'),m:`${a}(x ${b<0?MI:'+'} ${Math.abs(b)}) = ${sN(a*(x+b))}`,A:{k:'n',v:F(x),pre:'x = ',pos:!neg}}});
+  if(v===0){const b=neg?nz(-20,20):R(1,20),q=`${poly([[a,1],[b,0]])} = ${sN(a*x+b)}`;return{t:T('solve'),m:q,A:{k:'n',v:F(x),pre:'x = ',pos:!neg},h:'lin',s:[q,...linS(a,b,0,a*x+b)]}}
+  if(v===1){const c=R(1,a-1),b=neg?R(-10,10):R(0,10),d=a*x+b-c*x,q=`${poly([[a,1],[b,0]])} = ${poly([[c,1],[d,0]])}`;return{t:T('solve'),m:q,A:{k:'n',v:F(x),pre:'x = ',pos:!neg},h:'lin',s:[q,...linS(a,b,c,d)]}}
+  const b=neg?nz(-9,9):R(1,9),q=`${a}(x ${b<0?MI:'+'} ${Math.abs(b)}) = ${sN(a*(x+b))}`;return{t:T('solve'),m:q,A:{k:'n',v:F(x),pre:'x = ',pos:!neg},h:'linP',s:[q,...parS(a,b,a*(x+b))]}});
 reg('b','משוואות',top('שתי משוואות בשני נעלמים'),S=>{if(S.no)for(let i=0;i<200;i++){const x=nz(-6,9),y=nz(-6,9),a1=-R(1,5),b1=-R(1,5),a2=-R(1,5),b2=-R(1,5),c1=a1*x+b1*y,c2=a2*x+b2*y;
-    if(c1<0&&c2<0&&a1*b2-a2*b1!==0)return{t:T('solveSys'),m:`<span class="sys">${lin2(a1,b1)} = ${sN(c1)}<br>${lin2(a2,b2)} = ${sN(c2)}</span>`,A:{k:'p',f:'xy',v:[F(x),F(y)]}}}
+    if(c1<0&&c2<0&&a1*b2-a2*b1!==0)return{t:T('solveSys'),m:`<span class="sys">${lin2(a1,b1)} = ${sN(c1)}<br>${lin2(a2,b2)} = ${sN(c2)}</span>`,A:{k:'p',f:'xy',v:[F(x),F(y)]},h:'sys',s:sysS(a1,b1,c1,a2,b2,c2)}}
   const neg=S.nums.has('שליליים'),x=neg?R(-6,9):R(1,9),y=neg?R(-6,9):R(1,9),c=()=>neg?nz(-5,5):R(1,5);let a1,b1,a2,b2;do{a1=c();b1=c();a2=c();b2=c()}while(a1*b2-a2*b1===0);
-  return{t:T('solveSys'),m:`<span class="sys">${lin2(a1,b1)} = ${sN(a1*x+b1*y)}<br>${lin2(a2,b2)} = ${sN(a2*x+b2*y)}</span>`,A:{k:'p',f:'xy',v:[F(x),F(y)]}}});
+  return{t:T('solveSys'),m:`<span class="sys">${lin2(a1,b1)} = ${sN(a1*x+b1*y)}<br>${lin2(a2,b2)} = ${sN(a2*x+b2*y)}</span>`,A:{k:'p',f:'xy',v:[F(x),F(y)]},h:'sys',s:sysS(a1,b1,a1*x+b1*y,a2,b2,a2*x+b2*y)}});
 reg('b','משוואות',top('משוואה ריבועית'),S=>{const neg=S.nums.has('שליליים');let r1=neg?R(-9,9):R(1,9),r2;do{r2=neg?R(-9,9):R(1,9)}while(r2===r1);
   if(S.no){r1=R(2,9);r2=-R(1,r1-1)}
-  return{t:T('solve'),m:`${poly([[1,2],[-(r1+r2),1],[r1*r2,0]])} = 0`,A:{k:'p',f:'roots',un:1,v:[F(r1),F(r2)]}}});
+  const q=`${poly([[1,2],[-(r1+r2),1],[r1*r2,0]])} = 0`;return{t:T('solve'),m:q,A:{k:'p',f:'roots',un:1,v:[F(r1),F(r2)]},h:'quad',s:[q,...quadS(r1,r2)]}});
 reg('b','בעיות',top('אחוזים'),()=>{const p=pick([10,20,25,30,40,50]),st=100/gcd(p,100),v=R(0,3);
-  if(v===0){const i=R(0,3),a=st*R(2,Math.floor(2000/st));return{t:T('bPct0',{i,a,p}),A:monA(a*(100-p)/100)}}
-  if(v===1){const a=R(50,150)*100;return{t:T('bPct1',{a,p}),A:monA(a*(100+p)/100)}}
-  if(v===2){const n=st*R(1,Math.max(1,Math.floor(60/st)));return{t:T('bPct2',{n,p}),A:{k:'n',v:F(n*p/100),pos:true}}}
-  const a=st*R(1,Math.max(1,Math.floor(500/st)));return{t:T('bPct3',{a,b:a*(100+p)/100}),A:{k:'n',v:F(p),suf:'%',pos:true}}});
+  if(v===0){const i=R(0,3),a=st*R(2,Math.floor(2000/st)),ds=a*p/100;return{t:T('bPct0',{i,a,p}),A:monA(a-ds),h:'disc',s:[...pctS(p,a),`${a} ${MI} ${ds} = ${a-ds}`]}}
+  if(v===1){const a=R(50,150)*100,up=a*p/100;return{t:T('bPct1',{a,p}),A:monA(a+up),h:'incr',s:[...pctS(p,a),`${a} + ${up} = ${a+up}`]}}
+  if(v===2){const n=st*R(1,Math.max(1,Math.floor(60/st)));return{t:T('bPct2',{n,p}),A:{k:'n',v:F(n*p/100),pos:true},h:'pctOf',s:pctS(p,n)}}
+  const a=st*R(1,Math.max(1,Math.floor(500/st))),b=a*(100+p)/100;return{t:T('bPct3',{a,b}),A:{k:'n',v:F(p),suf:'%',pos:true},h:'pctCh',s:[`${b} ${MI} ${a} = ${b-a}`,`${b-a} × 100 = ${(b-a)*100}`,`${(b-a)*100} ÷ ${a} = ${p}%`]}});
 reg('b','בעיות',top('יחס ופרופורציה'),()=>{const v=R(0,3);
-  if(v===0){const p=R(1,5),q=R(1,5),k=R(2,8);if(p===q)throw 0;return{t:T('bRat0',{r:m(p+':'+q),n:p*k}),A:{k:'n',v:F(q*k),pos:true}}}
-  if(v===1){const u=R(3,15),a=R(2,6),b=R(2,12);if(a===b)throw 0;return{t:T('bRat1',{a,c:a*u,b}),A:monA(b*u)}}
-  if(v===2){const x=R(2,6),a=R(2,6),k=R(2,4);return{t:T('bRat2',{a,x,n:a*k}),A:{k:'n',v:F(x*k),pos:true}}}
-  const s=pick([50000,100000,200000]),c=s===50000?2*R(1,15):R(2,30);return{t:T('bRat3',{s:m('1:'+s),c}),A:{k:'n',v:F(c*s/100000),suf:uS('km'),pos:true}}});
+  if(v===0){const p=R(1,5),q=R(1,5),k=R(2,8);if(p===q)throw 0;return{t:T('bRat0',{r:m(p+':'+q),n:p*k}),A:{k:'n',v:F(q*k),pos:true},h:'ratio',s:[`${p*k} ÷ ${p} = ${k}`,`${q} × ${k} = ${q*k}`]}}
+  if(v===1){const u=R(3,15),a=R(2,6),b=R(2,12);if(a===b)throw 0;return{t:T('bRat1',{a,c:a*u,b}),A:monA(b*u),h:'unit',s:[`${a*u} ÷ ${a} = ${u}`,`${b} × ${u} = ${b*u}`]}}
+  if(v===2){const x=R(2,6),a=R(2,6),k=R(2,4);return{t:T('bRat2',{a,x,n:a*k}),A:{k:'n',v:F(x*k),pos:true},h:'scale',s:[`${a*k} ÷ ${a} = ${k}`,`${x} × ${k} = ${x*k}`]}}
+  const sc=pick([50000,100000,200000]),c=sc===50000?2*R(1,15):R(2,30);return{t:T('bRat3',{s:m('1:'+sc),c}),A:{k:'n',v:F(c*sc/100000),suf:uS('km'),pos:true},h:'map',s:[`${c} × ${sc} = ${c*sc}${uS('cm')}`,`${c*sc} ÷ 100000 = ${c*sc/100000}${uS('km')}`]}});
 reg('b','בעיות',top('משוואה בנעלם אחד'),()=>{const w=who(),v=R(0,2);
-  if(v===0){const x=R(2,20),a=R(2,6),b=R(1,20);return{t:T('bLin0',{w,a,b,r:a*x+b}),A:{k:'n',v:F(x),pos:true}}}
-  if(v===1){const y=R(5,15),k=R(3,5);return{t:T('bLin1',{k,s:y*(k+1)}),A:{k:'n',v:F(y),pos:true}}}
-  const x=R(5,30),d=R(2,10);return{t:T('bLin2',{w,n:3*x+3*d,d}),A:{k:'n',v:F(x),pos:true}}});
+  if(v===0){const x=R(2,20),a=R(2,6),b=R(1,20),r=a*x+b;return{t:T('bLin0',{w,a,b,r}),A:{k:'n',v:F(x),pos:true},h:'eqW',s:[`${a}x + ${b} = ${r}`,`${a}x = ${r} ${MI} ${b} = ${a*x}`,`x = ${a*x} ÷ ${a} = ${x}`]}}
+  if(v===1){const y=R(5,15),k=R(3,5),s=y*(k+1);return{t:T('bLin1',{k,s}),A:{k:'n',v:F(y),pos:true},h:'eqW',s:[`x + ${k}x = ${s}`,`${k+1}x = ${s}`,`x = ${s} ÷ ${k+1} = ${y}`]}}
+  const x=R(5,30),d=R(2,10),n=3*x+3*d;return{t:T('bLin2',{w,n,d}),A:{k:'n',v:F(x),pos:true},h:'eqW',s:[`x + (x + ${d}) + (x + ${2*d}) = ${n}`,`3x + ${3*d} = ${n}`,`3x = ${n} ${MI} ${3*d} = ${3*x}`,`x = ${3*x} ÷ 3 = ${x}`]}});
 reg('b','בעיות',top('שתי משוואות בשני נעלמים'),()=>{
-  if(coin()){const cw=R(2,15),hn=R(2,20);return{t:T('bSys0',{h:cw+hn,l:4*cw+2*hn}),A:{k:'n',v:F(cw),pos:true}}}
-  const ad=R(5,40),kd=R(5,40),pa=R(6,12)*5,pk=R(2,pa/5-1)*5;return{t:T('bSys1',{n:ad+kd,pa,pk,r:ad*pa+kd*pk}),A:{k:'n',v:F(ad),pos:true}}});
+  if(coin()){const cw=R(2,15),hn=R(2,20),hd=cw+hn,lg=4*cw+2*hn;return{t:T('bSys0',{h:hd,l:lg}),A:{k:'n',v:F(cw),pos:true},h:'sysW',s:[`x + y = ${hd}`,`4x + 2y = ${lg}`,`4x + 2(${hd} ${MI} x) = ${lg}`,`2x + ${2*hd} = ${lg}`,`2x = ${lg} ${MI} ${2*hd} = ${lg-2*hd}`,`x = ${lg-2*hd} ÷ 2 = ${cw}`]}}
+  const ad=R(5,40),kd=R(5,40),pa=R(6,12)*5,pk=R(2,pa/5-1)*5,n=ad+kd,r=ad*pa+kd*pk;return{t:T('bSys1',{n,pa,pk,r}),A:{k:'n',v:F(ad),pos:true},h:'sysW',s:[`x + y = ${n}`,`${pa}x + ${pk}y = ${r}`,`${pa}x + ${pk}(${n} ${MI} x) = ${r}`,`${pa-pk}x + ${pk*n} = ${r}`,`${pa-pk}x = ${r} ${MI} ${pk*n} = ${r-pk*n}`,`x = ${r-pk*n} ÷ ${pa-pk} = ${ad}`]}});
 reg('b','בעיות',top('משוואה ריבועית'),()=>{
-  if(coin()){const w=R(2,12),d=R(1,6);return{t:T('bQ0',{A:w*(w+d),d}),A:{k:'n',v:F(w),suf:uS('cm'),pos:true}}}
-  const n=R(3,20);return{t:T('bQ1',{P:n*(n+1)}),A:{k:'n',v:F(n),pos:true}}});
-reg('b','גאומטריה',top('פיתגורס'),()=>{const T3=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25]]),u=R(0,2),lab=T3.map((x,i)=>i===u?'?':''+x);
-  return{t:T('pyth'),fig:figPoly([[0,0],[T3[1],0],[0,T3[0]]],[lab[1],lab[2],lab[0]],{right:0}),A:{k:'n',v:F(T3[u]),pos:true}}});
+  if(coin()){const w=R(2,12),d=R(1,6),ar=w*(w+d);return{t:T('bQ0',{A:ar,d}),A:{k:'n',v:F(w),suf:uS('cm'),pos:true},h:'quadW',s:[`x(x + ${d}) = ${ar}`,`${poly([[1,2],[d,1],[-ar,0]])} = 0`,`(x ${MI} ${w})(x + ${w+d}) = 0`,`x > 0 ⇒ x = ${w}`]}}
+  const n=R(3,20),P=n*(n+1);return{t:T('bQ1',{P}),A:{k:'n',v:F(n),pos:true},h:'quadW',s:[`x(x + 1) = ${P}`,`${poly([[1,2],[1,1],[-P,0]])} = 0`,`(x ${MI} ${n})(x + ${n+1}) = 0`,`x > 0 ⇒ x = ${n}`]}});
+reg('b','גאומטריה',top('פיתגורס'),()=>{const T3=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25]]),u=R(0,2),lab=T3.map((x,i)=>i===u?'?':''+x),[a,b,c]=T3,s2=sup(2);
+  const s=u===2?[`${Q}${s2} = ${a}${s2} + ${b}${s2} = ${a*a} + ${b*b} = ${c*c}`,`${Q} = ${rt(c*c)} = ${c}`]:(()=>{const k=u===0?b:a,x=T3[u];return[`${Q}${s2} = ${c}${s2} ${MI} ${k}${s2} = ${c*c} ${MI} ${k*k} = ${x*x}`,`${Q} = ${rt(x*x)} = ${x}`]})();
+  return{t:T('pyth'),fig:figPoly([[0,0],[T3[1],0],[0,T3[0]]],[lab[1],lab[2],lab[0]],{right:0}),A:{k:'n',v:F(T3[u]),pos:true},h:'pyth',s}});
 reg('b','גאומטריה',top('שטחים ונפחים'),()=>{const v=R(0,4);
-  if(v===0){const b=2*R(2,9),h=R(2,12),ax=R(1,b-1);return{t:T('triA'),fig:figPoly([[0,0],[b,0],[ax,h]],[''+b,null,null],{h:{x:ax,y:h,l:''+h}}),A:cm2A(b*h/2)}}
-  if(v===1){const a=R(2,8),b=a+2*R(1,4);let h=R(2,10);if((a+b)*h%2)h++;const o=(b-a)/2;return{t:T('trapA'),fig:figPoly([[0,0],[b,0],[o+a,h],[o,h]],[''+b,null,''+a,null],{h:{x:o,y:h,l:''+h}}),A:cm2A((a+b)*h/2)}}
-  if(v===2){const r=R(2,12);return{t:T('circA'),fig:figCircle(''+r),A:{k:'n',v:F(r*r),suf:'π',pos:true}}}
-  if(v===3){const a=R(2,10),b=R(2,10),c=R(2,10);return{t:T('boxV'),fig:figBox(''+a,''+b,''+c),A:{k:'n',v:F(a*b*c),suf:uS('cm3'),pos:true}}}
-  const r=R(2,6),h=R(2,10);return{t:T('cylV'),fig:figCyl(''+r,''+h),A:{k:'n',v:F(r*r*h),suf:'π',pos:true}}});
+  if(v===0){const b=2*R(2,9),h=R(2,12),ax=R(1,b-1);return{t:T('triA'),fig:figPoly([[0,0],[b,0],[ax,h]],[''+b,null,null],{h:{x:ax,y:h,l:''+h}}),A:cm2A(b*h/2),h:'triA',s:[`${b} × ${h} ÷ 2 = ${b*h} ÷ 2 = ${b*h/2}`]}}
+  if(v===1){const a=R(2,8),b=a+2*R(1,4);let h=R(2,10);if((a+b)*h%2)h++;const o=(b-a)/2;return{t:T('trapA'),fig:figPoly([[0,0],[b,0],[o+a,h],[o,h]],[''+b,null,''+a,null],{h:{x:o,y:h,l:''+h}}),A:cm2A((a+b)*h/2),h:'trapA',s:[`(${b} + ${a}) × ${h} ÷ 2 = ${a+b} × ${h} ÷ 2 = ${(a+b)*h/2}`]}}
+  if(v===2){const r=R(2,12);return{t:T('circA'),fig:figCircle(''+r),A:{k:'n',v:F(r*r),suf:'π',pos:true},h:'circA',s:[`π × ${r} × ${r} = ${r*r}π`]}}
+  if(v===3){const a=R(2,10),b=R(2,10),c=R(2,10);return{t:T('boxV'),fig:figBox(''+a,''+b,''+c),A:{k:'n',v:F(a*b*c),suf:uS('cm3'),pos:true},h:'boxV',s:[`${a} × ${b} × ${c} = ${a*b*c}`]}}
+  const r=R(2,6),h=R(2,10);return{t:T('cylV'),fig:figCyl(''+r,''+h),A:{k:'n',v:F(r*r*h),suf:'π',pos:true},h:'cylV',s:[`π × ${r} × ${r} × ${h} = ${r*r*h}π`]}});
 
 /* ---- track c ---- */
-reg('c','תרגילים',top('פישוט ביטויים'),S=>{const n=+pick([...S.counts]),gN=Math.max(1,n-1);let A=0,B=0;const parts=[];
-  for(let i=0;i<gN;i++){const k=nz(-6,6),q=nz(-9,9);A+=k;B+=k*q;const inner=`(x ${q<0?MI:'+'} ${Math.abs(q)})`,kk=Math.abs(k)===1?'':Math.abs(k);parts.push(i?` ${k<0?MI:'+'} ${kk}${inner}`:`${k<0?MI:''}${kk}${inner}`)}
-  const lo=nz(-9,9),lx=coin();if(lx)A+=lo;else B+=lo;parts.push(` ${lo<0?MI:'+'} ${lx?(Math.abs(lo)===1?'':Math.abs(lo))+'x':Math.abs(lo)}`);
-  if(!A)throw 0;return{t:T('simplify'),m:parts.join(''),A:{k:'p',f:'lin',v:[F(A),F(B)]}}});
+reg('c','תרגילים',top('פישוט ביטויים'),S=>{const n=+pick([...S.counts]),gN=Math.max(1,n-1);let A=0,B=0;const parts=[],ex=[];
+  for(let i=0;i<gN;i++){const k=nz(-6,6),q=nz(-9,9);A+=k;B+=k*q;ex.push([k,1],[k*q,0]);const inner=`(x ${q<0?MI:'+'} ${Math.abs(q)})`,kk=Math.abs(k)===1?'':Math.abs(k);parts.push(i?` ${k<0?MI:'+'} ${kk}${inner}`:`${k<0?MI:''}${kk}${inner}`)}
+  const lo=nz(-9,9),lx=coin();if(lx)A+=lo;else B+=lo;ex.push([lo,lx?1:0]);parts.push(` ${lo<0?MI:'+'} ${lx?(Math.abs(lo)===1?'':Math.abs(lo))+'x':Math.abs(lo)}`);
+  if(!A)throw 0;const q=parts.join('');return{t:T('simplify'),m:q,A:{k:'p',f:'lin',v:[F(A),F(B)]},h:'simp',s:[q,'= '+poly(ex),'= '+poly([[A,1],[B,0]])]}});
 reg('c','משוואות',top('משוואה ממעלה ראשונה'),()=>{const x=R(-10,10),v=R(0,2);
-  if(v===0){const a=nz(-9,9);let c;do{c=nz(-9,9)}while(c===a);const b=R(-15,15),d=a*x+b-c*x;return{t:T('solve'),m:`${poly([[a,1],[b,0]])} = ${poly([[c,1],[d,0]])}`,A:{k:'n',v:F(x),pre:'x = '}}}
-  if(v===1){const a=pick([2,3,4,5]),b=nz(-9,9),xx=a*R(-5,5);return{t:T('solve'),m:`${fr('x',a)} ${b<0?MI:'+'} ${Math.abs(b)} = ${sN(xx/a+b)}`,A:{k:'n',v:F(xx),pre:'x = '}}}
-  const a=nz(-6,6),b=nz(-9,9);return{t:T('solve'),m:`${kx(a)}(x ${b<0?'+':MI} ${Math.abs(b)}) = ${sN(a*(x-b))}`,A:{k:'n',v:F(x),pre:'x = '}}});
+  if(v===0){const a=nz(-9,9);let c;do{c=nz(-9,9)}while(c===a);const b=R(-15,15),d=a*x+b-c*x,q=`${poly([[a,1],[b,0]])} = ${poly([[c,1],[d,0]])}`;return{t:T('solve'),m:q,A:{k:'n',v:F(x),pre:'x = '},h:'lin',s:[q,...linS(a,b,c,d)]}}
+  if(v===1){const a=pick([2,3,4,5]),b=nz(-9,9),xx=a*R(-5,5),r=xx/a+b,q=`${fr('x',a)} ${b<0?MI:'+'} ${Math.abs(b)} = ${sN(r)}`;return{t:T('solve'),m:q,A:{k:'n',v:F(xx),pre:'x = '},h:'linF',s:[q,`${fr('x',a)} = ${sN(r)}${SG(-b)} = ${sN(r-b)}`,`x = ${sN(r-b)} · ${a} = ${sN(xx)}`]}}
+  const a=nz(-6,6),b=nz(-9,9),q=`${kx(a)}(x ${b<0?'+':MI} ${Math.abs(b)}) = ${sN(a*(x-b))}`;return{t:T('solve'),m:q,A:{k:'n',v:F(x),pre:'x = '},h:'linP',s:[q,...parS(a,-b,a*(x-b))]}});
 reg('c','משוואות',top('משוואה ריבועית'),()=>{
-  if(coin(.25)){const r=R(2,12);return{t:T('solve'),m:`x${sup(2)} = ${r*r}`,A:{k:'p',f:'roots',un:1,v:[F(-r),F(r)]}}}
+  if(coin(.25)){const r=R(2,12),q=`x${sup(2)} = ${r*r}`;return{t:T('solve'),m:q,A:{k:'p',f:'roots',un:1,v:[F(-r),F(r)]},h:'sqEq',s:[q,`x = ±${rt(r*r)} = ±${r}`,[`x<sub>1</sub> = ${MI}${r},`,`x<sub>2</sub> = ${r}`]]}}
   const a=pick([1,1,2,-1,3]),r1=R(-9,9);let r2;do{r2=R(-9,9)}while(r2===r1);
-  return{t:T('solve'),m:`${poly([[a,2],[-a*(r1+r2),1],[a*r1*r2,0]])} = 0`,A:{k:'p',f:'roots',un:1,v:[F(r1),F(r2)]}}});
+  const q=`${poly([[a,2],[-a*(r1+r2),1],[a*r1*r2,0]])} = 0`;return{t:T('solve'),m:q,A:{k:'p',f:'roots',un:1,v:[F(r1),F(r2)]},h:'quad',s:[a===1?q:q+DV(a),...quadS(r1,r2,a!==1)]}});
 reg('c','תרגילים',top('חוקי חזקות'),S=>{const v=R(0,3),a=R(2,9),b=R(2,9);
-  if(v===0)return{t:T('exp'),m:`x${sup(a)} · x${sup(b)} = x${sup(Q)}`,A:{k:'n',v:F(a+b)}};
-  if(v===1)return{t:T('exp'),m:`(x${sup(a)})${sup(b)} = x${sup(Q)}`,A:{k:'n',v:F(a*b)}};
-  if(v===2)return{t:T('exp'),m:`x${sup(a)} ÷ x${sup(b)} = x${sup(Q)}`,A:{k:'n',v:F(a-b)}};
-  const n=Math.min(+pick([...S.counts]),4),base=pick([2,3]),e0=R(1,5);let e=e0,h=`${base}${sup(e0)}`;
-  for(let i=1;i<n;i++){const k=R(1,4);if(coin()&&e-k>=0){e-=k;h+=` ÷ ${base}${sup(k)}`}else{e+=k;h+=` · ${base}${sup(k)}`}}
-  if(e>(base===2?10:6))throw 0;return{t:T('calc'),m:h+' = '+Q,A:{k:'n',v:F(base**e)}}});
+  if(v===0)return{t:T('exp'),m:`x${sup(a)} · x${sup(b)} = x${sup(Q)}`,A:{k:'n',v:F(a+b)},h:'expMul',s:[`x${sup(a)} · x${sup(b)} = x${sup(`${a} + ${b}`)} = x${sup(a+b)}`]};
+  if(v===1)return{t:T('exp'),m:`(x${sup(a)})${sup(b)} = x${sup(Q)}`,A:{k:'n',v:F(a*b)},h:'expPow',s:[`(x${sup(a)})${sup(b)} = x${sup(`${a} · ${b}`)} = x${sup(a*b)}`]};
+  if(v===2)return{t:T('exp'),m:`x${sup(a)} ÷ x${sup(b)} = x${sup(Q)}`,A:{k:'n',v:F(a-b)},h:'expDiv',s:[`x${sup(a)} ÷ x${sup(b)} = x${sup(`${a} ${MI} ${b}`)} = x${sup(sN(a-b))}`]};
+  const n=Math.min(+pick([...S.counts]),4),base=pick([2,3]),e0=R(1,5);let e=e0,h=`${base}${sup(e0)}`,ee=''+e0;
+  for(let i=1;i<n;i++){const k=R(1,4);if(coin()&&e-k>=0){e-=k;h+=` ÷ ${base}${sup(k)}`;ee+=` ${MI} ${k}`}else{e+=k;h+=` · ${base}${sup(k)}`;ee+=` + ${k}`}}
+  if(e>(base===2?10:6))throw 0;return{t:T('calc'),m:h+' = '+Q,A:{k:'n',v:F(base**e)},h:'expAll',s:[`${h} = ${base}${sup(ee)}`,`= ${base}${sup(e)} = ${base**e}`]}});
 reg('c','משוואות',top('אי-שוויונות'),(S,free)=>{const a=nz(-6,6),k=R(-8,8),b=R(-12,12),strict=coin(.6),op=coin()?'>':'<';
   const sym=o=>strict?o:(o==='>'?'≥':'≤'),flip=o=>o==='>'?'<':'>',res=a>0?op:flip(op),qm=`${poly([[a,1],[b,0]])} ${sym(op)} ${sN(a*k+b)}`;
-  if(free){const big=res==='<';return{t:T('ineqInt',{big}),m:qm,A:{k:'n',v:F(strict?(big?k-1:k+1):k)}}}
+  const s=[qm,`${poly([[a,1]])} ${sym(op)} ${sN(a*k)}`+(a===1?'':DV(a)),`x ${sym(res)} ${sN(k)}`];
+  if(free){const big=res==='<',ans=strict?(big?k-1:k+1):k;s[2]+=` ⇒ x = ${sN(ans)}`;return{t:T('ineqInt',{big}),m:qm,A:{k:'n',v:F(ans)},h:'ineq',s}}
   const f=(o,v)=>`x ${sym(o)} ${sN(v)}`,right=f(res,k);
-  return{t:T('ineqSolve'),m:qm,A:{k:'s',v:right,wrong:[f(flip(res),k),f(res,-k),f(flip(res),-k),f(res,k+1),f(res,k-1),f(flip(res),k+1)].filter((x,i,arr)=>x!==right&&arr.indexOf(x)===i)}}});
+  return{t:T('ineqSolve'),m:qm,A:{k:'s',v:right,wrong:[f(flip(res),k),f(res,-k),f(flip(res),-k),f(res,k+1),f(res,k-1),f(flip(res),k+1)].filter((x,i,arr)=>x!==right&&arr.indexOf(x)===i)},h:'ineq',s}});
 reg('c','תרגילים',top('פונקציה קווית'),()=>{const v=R(0,3),a=nz(-5,5),b=R(-9,9);
-  if(v===0){const k=R(-5,5);return{t:T('given',{f:m('f(x) = '+poly([[a,1],[b,0]]))}),m:`f(${sN(k)}) = ${Q}`,A:{k:'n',v:F(a*k+b)}}}
-  if(v===1){const x1=R(-5,3),x2=x1+R(1,4),y1=R(-6,6),y2=y1+a*(x2-x1);return{t:T('slope2',{A:m(`(${sN(x1)}, ${sN(y1)})`),B:m(`(${sN(x2)}, ${sN(y2)})`)}),A:{k:'n',v:F(a),pre:'m = '}}}
-  if(v===2){const r=R(-6,6);return{t:T('xint'),m:`y = ${poly([[a,1],[-a*r,0]])}`,A:{k:'n',v:F(r),pre:'x = '}}}
-  return{t:T('yint'),m:`y = ${poly([[a,1],[b,0]])}`,A:{k:'n',v:F(b),pre:'y = '}}});
-reg('c','תרגילים',top('פונקציה ריבועית'),()=>{const a=pick([1,-1,2]),h=R(-5,5),k=R(-9,9),b=-2*a*h,c=a*h*h+k,f=`f(x) = ${poly([[a,2],[b,1],[c,0]])}`,v=R(0,2);
-  if(v===0)return{t:T('vertexX'),m:f,A:{k:'n',v:F(h),pre:'x = '}};
-  if(v===1)return{t:T('extVal',{min:a>0}),m:f,A:{k:'n',v:F(k)}};
-  const t=R(-4,4);return{t:T('given',{f:m(f)}),m:`f(${sN(t)}) = ${Q}`,A:{k:'n',v:F(a*t*t+b*t+c)}}});
+  if(v===0){const k=R(-5,5);return{t:T('given',{f:m('f(x) = '+poly([[a,1],[b,0]]))}),m:`f(${sN(k)}) = ${Q}`,A:{k:'n',v:F(a*k+b)},h:'subst',s:[`f(${sN(k)}) = ${sbs([[a,1],[b,0]],k)}`]}}
+  if(v===1){const x1=R(-5,3),x2=x1+R(1,4),y1=R(-6,6),y2=y1+a*(x2-x1);return{t:T('slope2',{A:m(`(${sN(x1)}, ${sN(y1)})`),B:m(`(${sN(x2)}, ${sN(y2)})`)}),A:{k:'n',v:F(a),pre:'m = '},h:'slope',s:slopeS(x1,y1,x2,y2)}}
+  if(v===2){const r=R(-6,6);return{t:T('xint'),m:`y = ${poly([[a,1],[-a*r,0]])}`,A:{k:'n',v:F(r),pre:'x = '},h:'xint',s:[`0 = ${poly([[a,1],[-a*r,0]])}`,...linS(a,-a*r,0,0)]}}
+  return{t:T('yint'),m:`y = ${poly([[a,1],[b,0]])}`,A:{k:'n',v:F(b),pre:'y = '},h:'yint',s:[`y = ${sbs([[a,1],[b,0]],0)}`]}});
+reg('c','תרגילים',top('פונקציה ריבועית'),()=>{const a=pick([1,-1,2]),h=R(-5,5),k=R(-9,9),b=-2*a*h,c=a*h*h+k,f=`f(x) = ${poly([[a,2],[b,1],[c,0]])}`,v=R(0,2),ts=[[a,2],[b,1],[c,0]];
+  const vx=`x = ${fr(MI+'b','2a')} = ${fr(sN(-b),`2 · ${PN(a)}`)} = ${sN(h)}`;
+  if(v===0)return{t:T('vertexX'),m:f,A:{k:'n',v:F(h),pre:'x = '},h:'vertex',s:[vx]};
+  if(v===1)return{t:T('extVal',{min:a>0}),m:f,A:{k:'n',v:F(k)},h:'extQ',s:[vx,`f(${sN(h)}) = ${sbs(ts,h)}`]};
+  const t=R(-4,4);return{t:T('given',{f:m(f)}),m:`f(${sN(t)}) = ${Q}`,A:{k:'n',v:F(a*t*t+b*t+c)},h:'subst',s:[`f(${sN(t)}) = ${sbs(ts,t)}`]}});
 const TV=[['sin',30,F(1,2)],['cos',60,F(1,2)],['sin',90,F(1)],['cos',0,F(1)],['tan',45,F(1)],['sin',0,F(0)],['cos',90,F(0)],['sin',150,F(1,2)],['cos',120,F(-1,2)],['cos',180,F(-1)],['sin',270,F(-1)],['tan',135,F(-1)]];
 reg('c','תרגילים',top('טריגונומטריה'),S=>{
-  if(coin(.3)){const[a,b,c]=pick(TRI);return{t:T('sinCos',{s:m(`sin α = ${fr(a,c)}`),c:m('cos α')}),A:{k:'n',v:F(b,c),mix:true}}}
-  const n=Math.min(+pick([...S.counts]),3);let s=F(0),h='';
-  for(let i=0;i<n;i++){const[fn,ang,val]=pick(TV),k=nz(-3,3),kk=Math.abs(k)===1?'':Math.abs(k)+'·';s=add(s,mul(F(k),val));h+=(i?(k<0?` ${MI} `:' + '):(k<0?MI:''))+`${kk}${fn} ${ang}°`}
-  return{t:T('calc'),m:h+' = '+Q,A:{k:'n',v:s,mix:true}}});
+  if(coin(.3)){const[a,b,c]=pick(TRI);return{t:T('sinCos',{s:m(`sin α = ${fr(a,c)}`),c:m('cos α')}),A:{k:'n',v:F(b,c),mix:true},h:'sinCos',s:[`cos α = ${rt(`1 ${MI} sin${sup(2)}α`)}`,`= ${rt(`1 ${MI} (${fr(a,c)})${sup(2)}`)} = ${rt(fr(c*c-a*a,c*c))}`,'= '+frR(b,c)]}}
+  const n=Math.min(+pick([...S.counts]),3);let s=F(0),h='',hv='';
+  for(let i=0;i<n;i++){const[fn,ang,val]=pick(TV),k=nz(-3,3),kk=Math.abs(k)===1?'':Math.abs(k)+'·',sg=i?(k<0?` ${MI} `:' + '):(k<0?MI:'');s=add(s,mul(F(k),val));h+=sg+`${kk}${fn} ${ang}°`;hv+=sg+(Math.abs(k)===1?'':Math.abs(k)+' · ')+(val.n<0?`(${numH(val)})`:numH(val))}
+  return{t:T('calc'),m:h+' = '+Q,A:{k:'n',v:s,mix:true},h:'trigV',s:[h,'= '+hv,'= '+numH(s)]}});
 reg('c','גאומטריה',top('טריגונומטריה'),()=>{const v=R(0,2);
-  if(v===0){const c=2*R(2,10);return{t:T('marked'),fig:figPoly([[0,0],[1.732,0],[0,1]],[null,''+c,'?'],{right:0,ang:{v:1,l:'30°'}}),A:{k:'n',v:F(c/2),pos:true}}}
-  if(v===1){const c=2*R(2,10);return{t:T('marked'),fig:figPoly([[0,0],[1,0],[0,1.732]],['?',''+c,null],{right:0,ang:{v:1,l:'60°'}}),A:{k:'n',v:F(c/2),pos:true}}}
-  const[a,b,c]=pick(TRI),fn=pick(['sin','cos','tan']),val=fn==='sin'?F(a,c):fn==='cos'?F(b,c):F(a,b);
-  return{t:T('whatIs',{x:m(fn+' α')}),fig:figPoly([[0,0],[b,0],[0,a]],[''+b,''+c,''+a],{right:0,ang:{v:1,l:'α'}}),A:{k:'n',v:val,mix:true}}});
-const DIE=[F(1,2),F(1,2),F(1,3),F(1,3),F(1,2),F(1,3),F(1,6)];
+  if(v===0){const c=2*R(2,10);return{t:T('marked'),fig:figPoly([[0,0],[1.732,0],[0,1]],[null,''+c,'?'],{right:0,ang:{v:1,l:'30°'}}),A:{k:'n',v:F(c/2),pos:true},h:'soh',s:[`${Q} = ${c} · sin 30° = ${c} · ${fr(1,2)} = ${c/2}`]}}
+  if(v===1){const c=2*R(2,10);return{t:T('marked'),fig:figPoly([[0,0],[1,0],[0,1.732]],['?',''+c,null],{right:0,ang:{v:1,l:'60°'}}),A:{k:'n',v:F(c/2),pos:true},h:'soh',s:[`${Q} = ${c} · cos 60° = ${c} · ${fr(1,2)} = ${c/2}`]}}
+  const[a,b,c]=pick(TRI),fn=pick(['sin','cos','tan']),nd=fn==='sin'?[a,c]:fn==='cos'?[b,c]:[a,b],val=F(...nd);
+  return{t:T('whatIs',{x:m(fn+' α')}),fig:figPoly([[0,0],[b,0],[0,a]],[''+b,''+c,''+a],{right:0,ang:{v:1,l:'α'}}),A:{k:'n',v:val,mix:true},h:'soh',s:[`${fn} α = ${frR(...nd)}`]}});
+const DIE=[F(1,2),F(1,2),F(1,3),F(1,3),F(1,2),F(1,3),F(1,6)],DIEW=[[2,4,6],[1,3,5],[5,6],[1,2],[2,3,5],[3,6],[6]];
 reg('c','בעיות',top('הסתברות'),()=>{const v=R(0,4);
-  if(v===0){const i=R(0,DIE.length-1);return{t:T('die',{i}),A:{k:'n',v:DIE[i],mix:true}}}
-  if(v===1){const s=R(2,12);return{t:T('dice2',{s}),A:{k:'n',v:F(6-Math.abs(7-s),36),mix:true}}}
-  if(v===2){const n=pick([2,3,4]),k=R(1,n);let C=1;for(let i=1;i<=k;i++)C=C*(n-i+1)/i;return{t:T('coins',{n,k}),A:{k:'n',v:F(C,2**n),mix:true}}}
+  if(v===0){const i=R(0,DIE.length-1);return{t:T('die',{i}),A:{k:'n',v:DIE[i],mix:true},h:'prob',s:[`{${DIEW[i].join(', ')}}`,`P = ${frR(DIEW[i].length,6)}`]}}
+  if(v===1){const s=R(2,12),pr=[];for(let a=1;a<=6;a++)if(s-a>=1&&s-a<=6)pr.push(`(${a}, ${s-a})`);return{t:T('dice2',{s}),A:{k:'n',v:F(6-Math.abs(7-s),36),mix:true},h:'dice2',s:['6 · 6 = 36',pr.map((x,i)=>x+(i<pr.length-1?',':'')),`P = ${frR(pr.length,36)}`]}}
+  if(v===2){const n=pick([2,3,4]),k=R(1,n);let C=1;for(let i=1;i<=k;i++)C=C*(n-i+1)/i;return{t:T('coins',{n,k}),A:{k:'n',v:F(C,2**n),mix:true},h:'coins',s:[`2${sup(n)} = ${2**n}`,`${binom(n,k)} = ${C}`,`P = ${frR(C,2**n)}`]}}
   const r=R(2,9),b=R(2,9);
-  if(v===3)return{t:T('bag1',{r,b}),A:{k:'n',v:F(r,r+b),mix:true}};
-  return{t:T('bag2',{r,b}),A:{k:'n',v:F(r*(r-1),(r+b)*(r+b-1)),mix:true}}});
+  if(v===3)return{t:T('bag1',{r,b}),A:{k:'n',v:F(r,r+b),mix:true},h:'prob',s:[`P = ${fr(r,`${r} + ${b}`)} = ${frR(r,r+b)}`]};
+  return{t:T('bag2',{r,b}),A:{k:'n',v:F(r*(r-1),(r+b)*(r+b-1)),mix:true},h:'bag2',s:[`P = ${fr(r,r+b)} · ${fr(r-1,r+b-1)} = ${frR(r*(r-1),(r+b)*(r+b-1))}`]}});
 reg('c','תרגילים',top('נגזרות'),S=>{const n=Math.min(+pick([...S.counts]),5),ps=shuffle([4,3,2,1,0]).slice(0,n).sort((a,b)=>b-a);if(!ps.some(p=>p>0))throw 0;
-  const ts=ps.map(p=>[nz(-6,6),p]),k=R(-3,3),d=ts.reduce((s,[c,p])=>s+(p?c*p*k**(p-1):0),0);
-  return{t:T('given',{f:m('f(x) = '+poly(ts))}),m:`f′(${sN(k)}) = ${Q}`,A:{k:'n',v:F(d)}}});
+  const ts=ps.map(p=>[nz(-6,6),p]),k=R(-3,3),d=ts.reduce((s,[c,p])=>s+(p?c*p*k**(p-1):0),0),dts=ts.filter(([,p])=>p).map(([c,p])=>[c*p,p-1]);
+  return{t:T('given',{f:m('f(x) = '+poly(ts))}),m:`f′(${sN(k)}) = ${Q}`,A:{k:'n',v:F(d)},h:'deriv',s:[`f′(x) = ${poly(dts)}`,`f′(${sN(k)}) = ${sbs(dts,k)}`]}});
 reg('c','תרגילים',top('סדרות'),()=>{const v=R(0,2);
-  if(v===0){const a=R(-10,20),d=nz(-5,9),n=R(5,20);return{t:T('arith',{a1:m(`a<sub>1</sub> = ${sN(a)}`),d:m(`d = ${sN(d)}`),an:m(`a<sub>${n}</sub>`)}),A:{k:'n',v:F(a+(n-1)*d)}}}
-  if(v===1){const a=R(1,5),q=pick([2,3,-2]),n=R(3,7);return{t:T('geom',{a1:m(`a<sub>1</sub> = ${a}`),q:m(`q = ${sN(q)}`),an:m(`a<sub>${n}</sub>`)}),A:{k:'n',v:F(a*q**(n-1))}}}
-  const a=R(1,15),d=R(1,6),n=R(5,15);return{t:T('arSum',{a1:m(`a<sub>1</sub> = ${a}`),d:m(`d = ${d}`),n}),A:{k:'n',v:F(n*(2*a+(n-1)*d)/2)}}});
+  if(v===0){const a=R(-10,20),d=nz(-5,9),n=R(5,20);return{t:T('arith',{a1:m(`a<sub>1</sub> = ${sN(a)}`),d:m(`d = ${sN(d)}`),an:m(`a<sub>${n}</sub>`)}),A:{k:'n',v:F(a+(n-1)*d)},h:'arith',s:[`a<sub>${n}</sub> = ${sN(a)} + (${n} ${MI} 1) · ${PN(d)} = ${sN(a)}${SG((n-1)*d)} = ${sN(a+(n-1)*d)}`]}}
+  if(v===1){const a=R(1,5),q=pick([2,3,-2]),n=R(3,7);return{t:T('geom',{a1:m(`a<sub>1</sub> = ${a}`),q:m(`q = ${sN(q)}`),an:m(`a<sub>${n}</sub>`)}),A:{k:'n',v:F(a*q**(n-1))},h:'geom',s:[`a<sub>${n}</sub> = ${a} · ${PN(q)}${sup(n-1)} = ${a} · ${PN(q**(n-1))} = ${sN(a*q**(n-1))}`]}}
+  const a=R(1,15),d=R(1,6),n=R(5,15);return{t:T('arSum',{a1:m(`a<sub>1</sub> = ${a}`),d:m(`d = ${d}`),n}),A:{k:'n',v:F(n*(2*a+(n-1)*d)/2)},h:'arSum',s:arSumS(a,d,n)}});
 reg('c','בעיות',top('סדרות'),()=>{const w=who();
-  if(coin()){const a=R(8,20),d=R(1,4),n=R(8,25);return{t:T('rows',{a,d,n}),A:{k:'n',v:F(a+(n-1)*d),pos:true}}}
-  const a=R(2,10)*10,d=R(1,5)*10,n=R(4,12);return{t:T('save',{w,a,d,n}),A:monA(n*(2*a+(n-1)*d)/2)}});
+  if(coin()){const a=R(8,20),d=R(1,4),n=R(8,25);return{t:T('rows',{a,d,n}),A:{k:'n',v:F(a+(n-1)*d),pos:true},h:'arith',s:[`a<sub>${n}</sub> = ${a} + (${n} ${MI} 1) · ${d} = ${a} + ${(n-1)*d} = ${a+(n-1)*d}`]}}
+  const a=R(2,10)*10,d=R(1,5)*10,n=R(4,12);return{t:T('save',{w,a,d,n}),A:monA(n*(2*a+(n-1)*d)/2),h:'arSum',s:arSumS(a,d,n)}});
 reg('c','בעיות',top('גדילה ודעיכה'),()=>{const v=R(0,3);
-  if(v===0){const a=R(1,9)*10,t=R(2,6);return{t:T('bact',{a,t}),A:{k:'n',v:F(a*2**t),pos:true}}}
-  if(v===1){const V=R(2,15)*10000;return{t:T('car',{V}),A:monA(V*81/100)}}
-  if(v===2){const k=R(2,4),h=R(2,30),mm=2**k*R(1,20);return{t:T('half',{h,mm,t:h*k}),A:{k:'n',v:F(mm/2**k),suf:uS('g'),pos:true}}}
-  const P=R(1,50)*1000,r=pick([10,20]);return{t:T('interest',{P,r}),A:monA(P*(100+r)**2/10000)}});
+  if(v===0){const a=R(1,9)*10,t=R(2,6);return{t:T('bact',{a,t}),A:{k:'n',v:F(a*2**t),pos:true},h:'grow',s:[`${a} · 2${sup(t)} = ${a} · ${2**t} = ${a*2**t}`]}}
+  if(v===1){const V=R(2,15)*10000;return{t:T('car',{V}),A:monA(V*81/100),h:'decay',s:[`${V} · 0.9${sup(2)} = ${V} · 0.81 = ${V*81/100}`]}}
+  if(v===2){const k=R(2,4),h=R(2,30),mm=2**k*R(1,20);return{t:T('half',{h,mm,t:h*k}),A:{k:'n',v:F(mm/2**k),suf:uS('g'),pos:true},h:'half',s:[`${h*k} ÷ ${h} = ${k}`,`${mm} ÷ 2${sup(k)} = ${mm} ÷ ${2**k} = ${mm/2**k}`]}}
+  const P=R(1,50)*1000,r=pick([10,20]);return{t:T('interest',{P,r}),A:monA(P*(100+r)**2/10000),h:'interest',s:[`${P} · ${r===10?'1.1':'1.2'}${sup(2)} = ${P} · ${r===10?'1.21':'1.44'} = ${P*(100+r)**2/10000}`]}});
 const PT=(x,y)=>m(`(${sN(x)}, ${sN(y)})`);
 reg('c','תרגילים',top('גאומטריה אנליטית'),()=>{const[a,b,c]=pick(TRI.slice(0,4)),v=R(0,2),x1=R(-5,5),y1=R(-5,5);
-  if(v===0){const x2=x1+(coin()?a:-a),y2=y1+(coin()?b:-b);return{t:T('dist',{A:PT(x1,y1),B:PT(x2,y2)}),A:{k:'n',v:F(c),pos:true}}}
-  if(v===1){const X=x1+2*R(-4,4),Y=y1+2*R(-4,4);if(X===x1&&Y===y1)throw 0;return{t:T('mid',{A:PT(x1,y1),B:PT(X,Y)}),A:{k:'p',f:'pt',v:[F((x1+X)/2),F((y1+Y)/2)]}}}
-  const dx=nz(-5,5),dy=R(-6,6);return{t:T('slope',{A:PT(x1,y1),B:PT(x1+dx,y1+dy)}),A:{k:'n',v:F(dy,dx),mix:true}}});
+  if(v===0){const x2=x1+(coin()?a:-a),y2=y1+(coin()?b:-b);return{t:T('dist',{A:PT(x1,y1),B:PT(x2,y2)}),A:{k:'n',v:F(c),pos:true},h:'dist',s:distS(x1,y1,x2,y2)}}
+  if(v===1){const X=x1+2*R(-4,4),Y=y1+2*R(-4,4);if(X===x1&&Y===y1)throw 0;return{t:T('mid',{A:PT(x1,y1),B:PT(X,Y)}),A:{k:'p',f:'pt',v:[F((x1+X)/2),F((y1+Y)/2)]},h:'mid',s:midS(x1,y1,X,Y)}}
+  const dx=nz(-5,5),dy=R(-6,6);return{t:T('slope',{A:PT(x1,y1),B:PT(x1+dx,y1+dy)}),A:{k:'n',v:F(dy,dx),mix:true},h:'slope',s:slopeS(x1,y1,x1+dx,y1+dy)}});
 reg('c','גאומטריה',top('גאומטריה אנליטית'),()=>{
-  if(coin()){const[a,b,c]=pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10]]),x=R(-6,6-a),y=R(-6,6-b);return{t:T('distAB'),fig:figPlane([{x,y,l:'A'},{x:x+a,y:y+b,l:'B'}],{seg:1}),A:{k:'n',v:F(c),pos:true}}}
-  const x=R(-6,2),y=R(-6,2),X=x+2*R(1,2),Y=y+2*R(0,2);return{t:T('midAB'),fig:figPlane([{x,y,l:'A'},{x:X,y:Y,l:'B'}],{seg:1}),A:{k:'p',f:'pt',v:[F((x+X)/2),F((y+Y)/2)]}}});
+  if(coin()){const[a,b,c]=pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10]]),x=R(-6,6-a),y=R(-6,6-b);return{t:T('distAB'),fig:figPlane([{x,y,l:'A'},{x:x+a,y:y+b,l:'B'}],{seg:1}),A:{k:'n',v:F(c),pos:true},h:'dist',s:distS(x,y,x+a,y+b)}}
+  const x=R(-6,2),y=R(-6,2),X=x+2*R(1,2),Y=y+2*R(0,2);return{t:T('midAB'),fig:figPlane([{x,y,l:'A'},{x:X,y:Y,l:'B'}],{seg:1}),A:{k:'p',f:'pt',v:[F((x+X)/2),F((y+Y)/2)]},h:'mid',s:midS(x,y,X,Y)}});
 reg('c','תרגילים',top('אינטגרלים'),S=>{const n=Math.min(+pick([...S.counts]),4),ps=shuffle([3,2,1,0]).slice(0,n).sort((a,b)=>b-a),ts=ps.map(p=>[nz(-3,3)*(p+1),p]),a=R(-2,1),b=a+R(1,3);
-  const Fv=x=>ts.reduce((s,[c,p])=>s+c/(p+1)*x**(p+1),0);
-  return{t:T('calc'),m:`${intg(a,b)}(${poly(ts)}) dx = ${Q}`,A:{k:'n',v:F(Math.round(Fv(b)-Fv(a)))}}});
-reg('c','בעיות',top('אינטגרלים'),()=>{const k=pick([1,2,3]),b=k===3?R(1,4):3*R(1,2);
-  return{t:T('area',{f:m(`f(x) = ${k===1?'':k}x${sup(2)}`),a:m('x = 0'),b:m(`x = ${b}`)}),A:{k:'n',v:F(k*b**3/3),pos:true}}});
-reg('c','תרגילים',top('חקירת פונקציות'),()=>{const p=R(-4,3),q=p+R(1,4),c=R(-5,5),mn=coin();
-  return{t:T('extX',{min:mn}),m:`f(x) = ${poly([[2,3],[-3*(p+q),2],[6*p*q,1],[c,0]])}`,A:{k:'n',v:F(mn?q:p),pre:'x = '}}});
+  const Fv=x=>ts.reduce((s,[c,p])=>s+c/(p+1)*x**(p+1),0),Ft=ts.map(([c,p])=>[c/(p+1),p+1]),Fa=Math.round(Fv(a)),Fb=Math.round(Fv(b));
+  return{t:T('calc'),m:`${intg(a,b)}(${poly(ts)}) dx = ${Q}`,A:{k:'n',v:F(Fb-Fa)},h:'integ',s:[`F(x) = ${poly(Ft)}`,`F(${sN(b)}) = ${sbs(Ft,b)}`,`F(${sN(a)}) = ${sbs(Ft,a)}`,`F(${sN(b)}) ${MI} F(${sN(a)}) = ${sN(Fb)} ${MI} ${PN(Fa)} = ${sN(Fb-Fa)}`]}});
+reg('c','בעיות',top('אינטגרלים'),()=>{const k=pick([1,2,3]),b=k===3?R(1,4):3*R(1,2),kk=k===1?'':k;
+  return{t:T('area',{f:m(`f(x) = ${kk}x${sup(2)}`),a:m('x = 0'),b:m(`x = ${b}`)}),A:{k:'n',v:F(k*b**3/3),pos:true},h:'area',s:[`F(x) = ${fr(`${kk}x${sup(3)}`,3)}`,`S = F(${b}) ${MI} F(0) = ${fr(`${k===1?'':k+' · '}${b}${sup(3)}`,3)} ${MI} 0 = ${k*b**3/3}`]}});
+reg('c','תרגילים',top('חקירת פונקציות'),()=>{const p=R(-4,3),q=p+R(1,4),c=R(-5,5),mn=coin(),x=mn?q:p;
+  return{t:T('extX',{min:mn}),m:`f(x) = ${poly([[2,3],[-3*(p+q),2],[6*p*q,1],[c,0]])}`,A:{k:'n',v:F(x),pre:'x = '},h:'ext',
+    s:[`f′(x) = ${poly([[6,2],[-6*(p+q),1],[6*p*q,0]])} = 6${facs(p,q)}`,[`f′(x) = 0 ⇒`,`x<sub>1</sub> = ${sN(p)},`,`x<sub>2</sub> = ${sN(q)}`],`f″(x) = ${poly([[12,1],[-6*(p+q),0]])}`,`f″(${sN(x)}) = ${sN(6*(2*x-p-q))} ${mn?'>':'<'} 0 ⇒ x = ${sN(x)}`]}});
 reg('c','בעיות',top('חקירת פונקציות'),()=>{const v=R(0,2);
-  if(v===0){const s=2*R(4,20);return{t:T('maxProd',{s}),A:{k:'n',v:F((s/2)**2),pos:true}}}
-  const P=4*R(3,25);if(v===1)return{t:T('fence',{P}),A:{k:'n',v:F((P/4)**2),suf:uS('m2'),pos:true}};
-  return{t:T('fenceWall',{P}),A:{k:'n',v:F(P*P/8),suf:uS('m2'),pos:true}}});
+  if(v===0){const sm=2*R(4,20),hf=sm/2;return{t:T('maxProd',{s:sm}),A:{k:'n',v:F(hf**2),pos:true},h:'optim',s:[`f(x) = x(${sm} ${MI} x) = ${sm}x ${MI} x${sup(2)}`,`f′(x) = ${sm} ${MI} 2x = 0 ⇒ x = ${hf}`,`${hf} · ${hf} = ${hf**2}`]}}
+  const P=4*R(3,25);if(v===1)return{t:T('fence',{P}),A:{k:'n',v:F((P/4)**2),suf:uS('m2'),pos:true},h:'optim',s:[`S(x) = x(${P/2} ${MI} x)`,`S′(x) = ${P/2} ${MI} 2x = 0 ⇒ x = ${P/4}`,`S = ${P/4} · ${P/4} = ${(P/4)**2}`]};
+  return{t:T('fenceWall',{P}),A:{k:'n',v:F(P*P/8),suf:uS('m2'),pos:true},h:'optim',s:[`S(x) = x(${P} ${MI} 2x)`,`S′(x) = ${P} ${MI} 4x = 0 ⇒ x = ${P/4}`,`S = ${P/4} · ${P/2} = ${P*P/8}`]}});
 reg('c','תרגילים',top('וקטורים'),()=>{const a=nz(-6,6),b=R(-6,6),c=R(-6,6),d=nz(-6,6),u=m(`u = (${sN(a)}, ${sN(b)})`),w=m(`v = (${sN(c)}, ${sN(d)})`),v=R(0,3),t=T('vecs',{u,v:w});
-  if(v===0)return{t,m:`u + v = ${Q}`,A:{k:'p',f:'vec',v:[F(a+c),F(b+d)]}};
-  if(v===1){const k=nz(-3,3);return{t,m:`${kx(k)}u ${MI} v = ${Q}`,A:{k:'p',f:'vec',v:[F(k*a-c),F(k*b-d)]}}}
-  if(v===2)return{t,m:`u · v = ${Q}`,A:{k:'n',v:F(a*c+b*d)}};
-  const[x,y,z]=pick(TRI.slice(0,4));return{t:T('vec1',{u:m(`u = (${sN(coin()?x:-x)}, ${sN(coin()?y:-y)})`)}),m:`|u| = ${Q}`,A:{k:'n',v:F(z),pos:true}}});
+  if(v===0)return{t,m:`u + v = ${Q}`,A:{k:'p',f:'vec',v:[F(a+c),F(b+d)]},h:'vecAdd',s:[`u + v = (${sN(a)} + ${PN(c)}, ${sN(b)} + ${PN(d)}) = (${sN(a+c)}, ${sN(b+d)})`]};
+  if(v===1){const k=nz(-3,3);return{t,m:`${kx(k)}u ${MI} v = ${Q}`,A:{k:'p',f:'vec',v:[F(k*a-c),F(k*b-d)]},h:'vecK',s:[`${kx(k)}u = (${sN(k*a)}, ${sN(k*b)})`,`${kx(k)}u ${MI} v = (${sN(k*a)} ${MI} ${PN(c)}, ${sN(k*b)} ${MI} ${PN(d)}) = (${sN(k*a-c)}, ${sN(k*b-d)})`]}}
+  if(v===2)return{t,m:`u · v = ${Q}`,A:{k:'n',v:F(a*c+b*d)},h:'dot',s:[`u · v = ${sN(a)} · ${PN(c)} + ${PN(b)} · ${PN(d)} = ${sN(a*c)}${SG(b*d)} = ${sN(a*c+b*d)}`]};
+  const[x,y,z]=pick(TRI.slice(0,4)),X=coin()?x:-x,Y=coin()?y:-y;return{t:T('vec1',{u:m(`u = (${sN(X)}, ${sN(Y)})`)}),m:`|u| = ${Q}`,A:{k:'n',v:F(z),pos:true},h:'vlen',s:lenS('|u|',X,Y)}});
 reg('c','גאומטריה',top('וקטורים'),()=>{
-  if(coin()){const[x,y,z]=pick([[3,4,5],[4,3,5]]);return{t:T('vecLen'),fig:figPlane([],{vec:[coin()?x:-x,coin()?y:-y]}),A:{k:'n',v:F(z),pos:true}}}
-  const X=nz(-5,5),Y=nz(-5,5);return{t:T('vecComp'),fig:figPlane([],{vec:[X,Y]}),A:{k:'p',f:'vec',v:[F(X),F(Y)]}}});
+  if(coin()){const[x,y,z]=pick([[3,4,5],[4,3,5]]),X=coin()?x:-x,Y=coin()?y:-y;return{t:T('vecLen'),fig:figPlane([],{vec:[X,Y]}),A:{k:'n',v:F(z),pos:true},h:['vgrid','vlen'],s:[`v = (${sN(X)}, ${sN(Y)})`,...lenS('|v|',X,Y)]}}
+  const X=nz(-5,5),Y=nz(-5,5);return{t:T('vecComp'),fig:figPlane([],{vec:[X,Y]}),A:{k:'p',f:'vec',v:[F(X),F(Y)]},h:'vgrid',s:[`(0, 0) → (${sN(X)}, ${sN(Y)})`,`v = (${sN(X)}, ${sN(Y)})`]}});
 reg('c','תרגילים',hasN('שורשים'),()=>{const k=R(2,6),q=pick([2,3,5,6,7]),v=R(0,3);
-  if(v===0)return{t:T('calc'),m:`${rt(k*k*q)} · ${rt(q)} = ${Q}`,A:{k:'n',v:F(k*q)}};
-  if(v===1)return{t:T('calc'),m:`${rt(k*k*q)} ÷ ${rt(q)} = ${Q}`,A:{k:'n',v:F(k)}};
-  if(v===2){const a=R(2,30);return{t:T('calc'),m:`(${rt(a)})${sup(2)} = ${Q}`,A:{k:'n',v:F(a)}}}
-  return{t:T('missing'),m:`${rt(k*k*q)} = ${Q}${rt(q)}`,A:{k:'n',v:F(k)}}},.5);
+  if(v===0)return{t:T('calc'),m:`${rt(k*k*q)} · ${rt(q)} = ${Q}`,A:{k:'n',v:F(k*q)},h:'rootMD',s:[`${rt(k*k*q)} · ${rt(q)} = ${rt(`${k*k*q} · ${q}`)} = ${rt(k*k*q*q)} = ${k*q}`]};
+  if(v===1)return{t:T('calc'),m:`${rt(k*k*q)} ÷ ${rt(q)} = ${Q}`,A:{k:'n',v:F(k)},h:'rootMD',s:[`${rt(k*k*q)} ÷ ${rt(q)} = ${rt(`${k*k*q} ÷ ${q}`)} = ${rt(k*k)} = ${k}`]};
+  if(v===2){const a=R(2,30);return{t:T('calc'),m:`(${rt(a)})${sup(2)} = ${Q}`,A:{k:'n',v:F(a)},h:'rootSq',s:[`(${rt(a)})${sup(2)} = ${a}`]}}
+  return{t:T('missing'),m:`${rt(k*k*q)} = ${Q}${rt(q)}`,A:{k:'n',v:F(k)},h:'rootSimp',s:[`${rt(k*k*q)} = ${rt(`${k*k} · ${q}`)} = ${rt(k*k)} · ${rt(q)} = ${k}${rt(q)}`]}},.5);
 reg('c','תרגילים',hasN('חזקות שליליות ושבריות'),()=>{const v=R(0,3);
-  if(v===0){const b=pick([2,3,4,5,10]),e=R(1,3);return{t:T('calc'),m:`${b}${sup(MI+e)} = ${Q}`,A:{k:'n',v:F(1,b**e),mix:true}}}
-  if(v===1){const p=R(1,4),q=R(p+1,6),e=R(1,2);if(gcd(p,q)>1)throw 0;return{t:T('calc'),m:`(${fr(p,q)})${sup(MI+e)} = ${Q}`,A:{k:'n',v:F(q**e,p**e),mix:true}}}
-  const r=R(2,4),q=pick([2,3]),p=R(1,q===2?3:2);if(p%q===0)throw 0;const ng=v===3;
-  return{t:T('calc'),m:`${r**q}${sup((ng?MI:'')+p+'/'+q)} = ${Q}`,A:{k:'n',v:ng?F(1,r**p):F(r**p),mix:true}}},.5);
+  if(v===0){const b=pick([2,3,4,5,10]),e=R(1,3);return{t:T('calc'),m:`${b}${sup(MI+e)} = ${Q}`,A:{k:'n',v:F(1,b**e),mix:true},h:'negExp',s:[`${b}${sup(MI+e)} = ${fr(1,e===1?b:b+sup(e))} = ${fr(1,b**e)}`]}}
+  if(v===1){const p=R(1,4),q=R(p+1,6),e=R(1,2);if(gcd(p,q)>1)throw 0;return{t:T('calc'),m:`(${fr(p,q)})${sup(MI+e)} = ${Q}`,A:{k:'n',v:F(q**e,p**e),mix:true},h:'negExp',s:[`(${fr(p,q)})${sup(MI+e)} = ${e===1?fr(q,p):`(${fr(q,p)})${sup(e)}`} = ${numH(F(q**e,p**e))}`]}}
+  const r=R(2,4),q=pick([2,3]),p=R(1,q===2?3:2);if(p%q===0)throw 0;const ng=v===3,bs=r**q,rq=q===2?rt(bs):`∛<span class="rad">${bs}</span>`,pw=p===1?rq:`(${rq})${sup(p)}`,rp=p===1?''+r:r+sup(p);
+  return{t:T('calc'),m:`${bs}${sup((ng?MI:'')+p+'/'+q)} = ${Q}`,A:{k:'n',v:ng?F(1,r**p):F(r**p),mix:true},h:ng?['negExp','fracExp']:'fracExp',
+    s:[ng?`${bs}${sup(MI+p+'/'+q)} = ${fr(1,`${bs}${sup(p+'/'+q)}`)} = ${fr(1,pw)} = ${fr(1,rp)} = ${fr(1,r**p)}`:`${bs}${sup(p+'/'+q)} = ${pw} = ${rp} = ${r**p}`]}},.5);
 reg('c','תרגילים',hasN('לוגריתמים'),()=>{const b=pick([2,3,5,10]),L=x=>b===10?`log ${x}`:`log<sub>${b}</sub> ${x}`,mx=b===2?6:4,v=R(0,4);
-  if(v===0){const k=R(1,mx);return{t:T('calc'),m:`${L(b**k)} = ${Q}`,A:{k:'n',v:F(k)}}}
-  if(v===1){const k=R(1,3);return{t:T('calc'),m:`${L(fr(1,b**k))} = ${Q}`,A:{k:'n',v:F(-k)}}}
-  if(v===2){const i=R(1,2),j=R(1,2);return{t:T('calc'),m:`${L(b**i)} + ${L(b**j)} = ${Q}`,A:{k:'n',v:F(i+j)}}}
-  if(v===3){const i=R(1,3),t=pick([3,7].filter(x=>x!==b));return{t:T('calc'),m:`${L(t*b**i)} ${MI} ${L(t)} = ${Q}`,A:{k:'n',v:F(i)}}}
-  const k=R(2,mx);return{t:T('solve'),m:`${b}${sup('x')} = ${b**k}`,A:{k:'n',v:F(k),pre:'x = '}}},.5);
+  if(v===0){const k=R(1,mx);return{t:T('calc'),m:`${L(b**k)} = ${Q}`,A:{k:'n',v:F(k)},h:'log',s:[`${b}${sup(k)} = ${b**k}`,`${L(b**k)} = ${k}`]}}
+  if(v===1){const k=R(1,3);return{t:T('calc'),m:`${L(fr(1,b**k))} = ${Q}`,A:{k:'n',v:F(-k)},h:['log','negExp'],s:[`${fr(1,b**k)} = ${b}${sup(MI+k)}`,`${L(fr(1,b**k))} = ${MI}${k}`]}}
+  if(v===2){const i=R(1,2),j=R(1,2);return{t:T('calc'),m:`${L(b**i)} + ${L(b**j)} = ${Q}`,A:{k:'n',v:F(i+j)},h:'log',s:[`${L(b**i)} + ${L(b**j)} = ${i} + ${j} = ${i+j}`]}}
+  if(v===3){const i=R(1,3),t=pick([3,7].filter(x=>x!==b));return{t:T('calc'),m:`${L(t*b**i)} ${MI} ${L(t)} = ${Q}`,A:{k:'n',v:F(i)},h:'logDiv',s:[`${L(t*b**i)} ${MI} ${L(t)} = ${L(fr(t*b**i,t))} = ${L(b**i)} = ${i}`]}}
+  const k=R(2,mx);return{t:T('solve'),m:`${b}${sup('x')} = ${b**k}`,A:{k:'n',v:F(k),pre:'x = '},h:'expEq',s:[`${b**k} = ${b}${sup(k)}`,`${b}${sup('x')} = ${b}${sup(k)} ⇒ x = ${k}`]}},.5);
 reg('c','תרגילים',hasN('מרוכבים'),()=>{const a=R(-6,6),b=nz(-6,6),c=R(-6,6),d=nz(-6,6),v=R(0,3);
-  if(v===0)return{t:T('calc'),m:`(${cx(a,b)}) + (${cx(c,d)}) = ${Q}`,A:{k:'p',f:'cx',v:[F(a+c),F(b+d)]}};
-  if(v===1)return{t:T('calc'),m:`(${cx(a,b)})(${cx(c,d)}) = ${Q}`,A:{k:'p',f:'cx',v:[F(a*c-b*d),F(a*d+b*c)]}};
-  if(v===2){const[x,y,z]=pick(TRI.slice(0,4));return{t:T('calc'),m:`|${cx(coin()?x:-x,coin()?y:-y)}| = ${Q}`,A:{k:'n',v:F(z),pos:true}}}
-  const n=R(2,25),r=[[1,0],[0,1],[-1,0],[0,-1]][n%4];return{t:T('calc'),m:`i${sup(n)} = ${Q}`,A:{k:'p',f:'cx',v:[F(r[0]),F(r[1])]}}},.5);
+  if(v===0)return{t:T('calc'),m:`(${cx(a,b)}) + (${cx(c,d)}) = ${Q}`,A:{k:'p',f:'cx',v:[F(a+c),F(b+d)]},h:'cAdd',s:[`(${sN(a)} + ${PN(c)}) + (${sN(b)} + ${PN(d)})i = ${cx(a+c,b+d)}`]};
+  if(v===1)return{t:T('calc'),m:`(${cx(a,b)})(${cx(c,d)}) = ${Q}`,A:{k:'p',f:'cx',v:[F(a*c-b*d),F(a*d+b*c)]},h:'cMul',s:[`(${cx(a,b)})(${cx(c,d)})`,`= ${cxT([[a*c,''],[a*d,'i'],[b*c,'i'],[b*d,'i'+sup(2)]])} <span class="sn">(i${sup(2)} = ${MI}1)</span>`,`= ${cx(a*c-b*d,a*d+b*c)}`]};
+  if(v===2){const[x,y,z]=pick(TRI.slice(0,4)),X=coin()?x:-x,Y=coin()?y:-y;return{t:T('calc'),m:`|${cx(X,Y)}| = ${Q}`,A:{k:'n',v:F(z),pos:true},h:'cAbs',s:lenS(`|${cx(X,Y)}|`,X,Y)}}
+  const n=R(2,25),r=[[1,0],[0,1],[-1,0],[0,-1]][n%4];return{t:T('calc'),m:`i${sup(n)} = ${Q}`,A:{k:'p',f:'cx',v:[F(r[0]),F(r[1])]},h:'iPow',s:[`${n} = 4 · ${Math.floor(n/4)} + ${n%4}`,`i${sup(n)} = i${sup(n%4)} = ${cx(r[0],r[1])}`]}},.5);
 
 /* ---- settings model ---- */
 const TY_A=['תרגילים','בעיות','גאומטריה'],TY_BC=['תרגילים','משוואות','בעיות','גאומטריה'];
@@ -1135,7 +1718,7 @@ const start=()=>{const xm=xwOn();rd={cfg:cfgKey(),S:sets(st),gens:xm?[]:elig(st)
 const genQ=()=>{const{gens,S}=rd,tot=gens.reduce((s,x)=>s+x.w,0);
   for(let i=0;i<40;i++){let r=Math.random()*tot,gn=gens[gens.length-1];for(const x of gens){r-=x.w;if(r<=0){gn=x;break}}
     try{const q=gn.make(S,!S.k),sig=(q.t||'')+(q.m||'')+(q.fig||'');if(sig===rd.last&&i<39)continue;rd.last=sig;return q}catch(e){if(e!==0)console.error(e)}}
-  return{m:'2 + 3 = '+Q,A:{k:'n',v:F(5)}}};
+  return{m:'2 + 3 = '+Q,A:{k:'n',v:F(5)},h:'add',s:['2 + 3 = 5']}};
 const plain=h=>h.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
 const KD={bs:'⌫','-':MI},KL={bs:'kbs','-':'kmi','/':'ksl','.':'kdot'};
 const kpH=()=>`<div class="kp" dir="ltr">${['1','2','3','bs','4','5','6','/','7','8','9','-','.','0'].map(k=>`<button type="button" class="k" data-k="${k}"${KL[k]?` aria-label="${UI(KL[k])}"`:''}>${KD[k]||k}</button>`).join('')}<button type="button" class="k go" data-k="ok">${UI('check')}</button></div>`;
@@ -1156,6 +1739,7 @@ const head=()=>{if(rd.xw){const p=rd.xw.pl.filter(t=>t!=null).length;$('pnum').i
 const nq=()=>{clr();if(rd.i>=rd.n){summary();return}
   xMode(false);rd.lg=LG;const q=rd.q=genQ(),A=q.A;rd.ans=false;rd.buf=['',''];rd.act=0;head();
   $('qt').innerHTML=q.t||'';$('qt').classList.toggle('big',!q.m&&!q.fig);$('qm').innerHTML=q.m||'';$('qf').innerHTML=q.fig||'';
+  $('hintb').hidden=![].concat(q.h||[]).length;$('hint').hidden=true;$('hint').innerHTML='';$('sol').hidden=true;$('sol').innerHTML='';
   $('fb').hidden=true;$('next').hidden=true;
   const k=rd.S.k||(A.k==='s'?5:0);
   if(k){const o=rd.opts=makeChoices(A,k),short=o.every(x=>plain(fmtA(A,x)).length<=9);
@@ -1164,8 +1748,9 @@ const nq=()=>{clr();if(rd.i>=rd.n){summary();return}
   else{rd.opts=null;$('choices').innerHTML='';$('free').innerHTML=`<div class="frow" dir="ltr">${freeHTML(A)}</div>${kpH()}`;paintF()}
   requestAnimationFrame(fit)};
 const done=good=>{rd.ans=true;if(good)rd.ok++;rd.i++;const A=rd.q.A,fb=$('fb');
-  fb.className='fb '+(good?'ok':'bad');fb.innerHTML=good?UI('ok'):`${UI('bad')} <span class="m" dir="ltr">${fmtA(A,A.v)}</span>`;fb.hidden=false;head();
-  const nx=$('next');nx.textContent=rd.i>=rd.n?UI('toSum'):UI('next');nx.classList.toggle('auto',good);nx.hidden=false;nx.focus({preventScroll:true});
+  fb.className='fb '+(good?'ok':'bad');fb.innerHTML=good?UI('ok'):`${UI('bad')} <span class="m" dir="ltr">${fmtA(A,A.v)}</span>`;fb.hidden=false;head();$('hintb').hidden=true;
+  if(!good&&rd.q.s&&rd.q.s.length){$('sol').innerHTML=`<h3>${UI('solH')}</h3>`+solR(rd.q.s);$('sol').hidden=false}
+  const nx=$('next');nx.textContent=rd.i>=rd.n?UI('toSum'):UI('next');nx.classList.toggle('auto',good);nx.hidden=false;nx.focus({preventScroll:true});if(!good)requestAnimationFrame(()=>nx.scrollIntoView({block:'nearest',behavior:'smooth'}));
   if(good)tmr=setTimeout(()=>{tmr=0;nq()},2000)};
 const pickC=i=>{if(rd.ans)return;const A=rd.q.A,good=same(A,rd.opts[i],A.v),bs=[...$('choices').children];
   bs.forEach((x,j)=>{x.disabled=true;if(same(A,rd.opts[j],A.v))x.classList.add('ok')});if(!good)bs[i].classList.add('bad');done(good)};
@@ -1209,7 +1794,7 @@ const canGo=()=>xwOn()?xCfg(sets(st)).ops.length>0:elig(st).length>0;
 const xf=v=>v<0?MI+(-v):''+v;
 let supp=false,dg=null,asr=0;
 const xMode=on=>{$('play').classList.toggle('xwm',on);$('sheet').classList.toggle('xwm',on);$('ans').classList.toggle('xwm',on);
-  ['qt','qm','qf','choices','free'].forEach(id=>{$(id).hidden=on});['xw','xhint','xbank'].forEach(id=>{$(id).hidden=!on});$('xask').hidden=true};
+  ['qt','qm','qf','choices','free'].forEach(id=>{$(id).hidden=on});['xw','xhint','xbank'].forEach(id=>{$(id).hidden=!on});$('xask').hidden=true;if(on)['hintb','hint','sol'].forEach(id=>{$(id).hidden=true})};
 const sizeXW=()=>{const X=rd&&rd.xw;if(!X||$('play').hidden)return;
   const s=Math.max(24,Math.min(60,Math.floor(($('sheet').clientWidth-4)/X.W))),g=$('xw').style,fz=n=>Math.max(10,Math.min(s*.5,(s-8)/(.6*n)))+'px';
   g.setProperty('--w',X.W);g.setProperty('--cs',s+'px');g.setProperty('--cf',s*.5+'px');
@@ -1378,12 +1963,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lgm').hidden){e
 $('choices').addEventListener('click',e=>{const b=e.target.closest('.ch');if(b)pickC(+b.dataset.i)});
 $('free').addEventListener('click',e=>{if(rd.ans)return;const f=e.target.closest('.fld');if(f){rd.act=+f.dataset.f;paintF();return}const k=e.target.closest('.k');if(k)press(k.dataset.k)});
 $('next').addEventListener('click',()=>nq());
+$('hintb').addEventListener('click',()=>{if(!rd||!rd.q||rd.ans)return;const h=$('hint');h.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><div>'+[].concat(rd.q.h||[]).map(k=>'<p>'+HT(k)+'</p>').join('')+'</div>';h.hidden=false;$('hintb').hidden=true;h.focus({preventScroll:true})});
 $('gear').addEventListener('click',()=>goto('set'));
 $('again').addEventListener('click',()=>start());
 $('toset').addEventListener('click',()=>goto('set'));
 document.addEventListener('keydown',e=>{if($('play').hidden||!rd||e.metaKey||e.ctrlKey||e.altKey)return;
   if(rd.xw){if(rd.ans&&e.key==='Enter'){e.preventDefault();nq()}else if(e.key==='Escape'&&rd.xw.sel!=null){rd.xw.sel=null;renderXW()}return}
   if(!rd.q)return;
+  if(e.target.id==='hintb'&&(e.key==='Enter'||e.key===' '))return;
   if(rd.ans){if(e.key==='Enter'){e.preventDefault();nq()}return}
   if(rd.opts){const n=+e.key;if(n>=1&&n<=rd.opts.length)pickC(n-1);return}
   const mp={Backspace:'bs',Enter:'ok','-':'-','/':'/','.':'.'},k=/^\d$/.test(e.key)?e.key:mp[e.key];

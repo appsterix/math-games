@@ -13,6 +13,7 @@ A phone-friendly web app for practicing math, from first-grade arithmetic to hig
 - **Exercises, equations, word problems and geometry.** Geometry questions come with a drawing.
 - **Three answer modes.** Choose from 3 answers, choose from 5 answers, or type the answer on the built-in keypad (whole numbers, decimals and fractions).
 - **Feedback.** Each answer is marked correct or incorrect, and a wrong answer shows the correct one. A score counter runs during the round. After a correct answer the app moves to the next question after 2 seconds. Rounds of 10, 20 or 30 questions end with a summary.
+- **Hints and solutions (Q&A).** The Hint button gives a general tip on how to solve the question, without giving away the answer; using it doesn't affect the score. After a wrong answer, the app shows how to solve the question, step by step.
 - **Five languages.** English, Hebrew, French, Italian and Russian. Switch with the globe button at the top of the settings screen. Hebrew uses a right-to-left layout.
 - **Back to the start at any time.** The Home button on the practice screen goes back to the settings, and you can resume the round from there.
 
