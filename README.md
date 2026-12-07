@@ -19,7 +19,8 @@ A phone-friendly web app for practicing math, from first-grade arithmetic to hig
 - **Variety in every round.** A question is never the same kind as the one before it (another method, topic or story) when your options allow more than one kind, and the kinds take turns during the round.
 - **Three answer modes.** Choose from 3 answers, choose from 5 answers, or type the answer on the built-in keypad (whole numbers, decimals and fractions).
 - **Feedback.** Each answer is marked correct or incorrect, and a wrong answer shows the correct one. A score counter runs during the round. After a correct answer the app moves to the next question after 2 seconds. Rounds of 10, 20 or 30 questions end with a summary.
-- **Hints and solutions (Questions & exercises).** The Hint button gives a general tip on how to solve the question, without giving away the answer; using it doesn't affect the score. After a wrong answer, the app shows how to solve the question, step by step.
+- **Hints and solutions (Questions & exercises).** The Hint button gives a general tip on how to solve the question, without giving away the answer; tap it again to hide the hint. Using it doesn't affect the score. After a wrong answer, the app shows how to solve the question, step by step.
+- **Notes (Questions & exercises).** The Notes button opens a scratch area under the question: draw with a finger on the notebook grid, or type. The eraser clears what you see. Notes are never checked or saved; each new question starts with the notes closed and empty.
 - **Five languages.** English, Hebrew, French, Italian and Russian. Switch with the globe button at the top of the settings screen. Hebrew uses a right-to-left layout.
 - **Back to the start at any time.** The Home button on the practice screen goes back to the settings, and you can resume the round from there.
 
