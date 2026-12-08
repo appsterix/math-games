@@ -140,6 +140,7 @@ sup,sub{font-size:.6em;line-height:0}
 .fb.ok{background:var(--okBg);color:var(--ok);font-weight:500}
 .fb.bad{background:var(--badBg);color:var(--red)}
 .fb .m{font-weight:700}
+.smi{display:inline-block;vertical-align:-5px;margin-inline-end:6px}
 .hintb{all:unset;box-sizing:border-box;cursor:pointer;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--pen);font-size:16px;font-weight:500}
 .hintb:hover{border-color:var(--pen)}
 .tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
@@ -175,8 +176,8 @@ sup,sub{font-size:.6em;line-height:0}
 :root{--xl:#8f96a6;--fill2:#dfe6ff}
 @supports (color:light-dark(#000,#fff)){:root{--xl:light-dark(#8f96a6,#5d6797);--fill2:light-dark(#dfe6ff,#27346f)}}
 .seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tb.md{min-height:64px}
-.tb.md b{font-size:21px;line-height:1.15}
+.tb.md{min-height:64px;padding-inline:2px}
+.tb.md b{font-size:clamp(14px,4.2vw,18px);line-height:1.15;hyphens:auto}
 .tb:disabled,.lv:disabled,.chip:disabled{opacity:.35;cursor:default}
 .grp.off h3{opacity:.45}
 #play.xwm{background-image:none;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
@@ -209,6 +210,33 @@ sup,sub{font-size:.6em;line-height:0}
 .tl.src{opacity:.35}
 .tl.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;min-width:0;padding:0;box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .ans.xwm{position:sticky;bottom:0;z-index:5;background:var(--paper);padding-block:8px;gap:8px}
+/* picture mode: the picture fills in one line per correct answer; the guess panel shows four small drawings with names */
+.pbox{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pic{display:block;width:264px;max-width:100%;height:auto;aspect-ratio:11/8;overflow:visible}
+.pfr{fill:none;stroke:var(--line);stroke-width:.06;stroke-dasharray:.25 .18}
+.pk{fill:none;stroke:var(--pen);stroke-width:.11;stroke-linecap:round;stroke-linejoin:round}
+.pk.new{stroke-dasharray:1 2;animation:pen .7s ease-in-out both}
+@keyframes pen{from{stroke-dashoffset:1.05}to{stroke-dashoffset:0}}
+.gb{background:var(--hi);color:var(--hiInk);border-color:var(--hi)}
+.gb:hover{border-color:var(--hiInk)}
+.gb:disabled{opacity:.4;cursor:default;border-color:var(--hi)}
+.gb[aria-expanded=true]{background:var(--pen);color:var(--penInk);border-color:var(--pen)}
+.guess{align-self:stretch;display:flex;flex-direction:column;gap:8px;padding:8px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+.gq{margin:0;text-align:center;font-weight:500;color:var(--ink)}
+.gopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gop{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 8px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--pen);text-align:center}
+.gop span{font-size:15px;font-weight:500;line-height:1.2;color:var(--ink);hyphens:auto}
+.gop:hover:not(:disabled){border-color:var(--pen)}
+.gop:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.gop.no{cursor:default;opacity:.45}
+.gop.no span{text-decoration:line-through}
+.gop.no::after{content:'';position:absolute;inset-inline:10px;top:50%;height:2px;background:var(--red);transform:rotate(-14deg)}
+.gop.ok{border-color:var(--ok);background:var(--okBg)}
+.gop.sel{border-color:var(--pen);background:var(--fill)}
+.gop.lk{cursor:default;opacity:.7}
+.th{display:block;width:72px;height:auto;aspect-ratio:11/8}
+.th path{fill:none;stroke:currentColor;stroke-width:.3;stroke-linecap:round;stroke-linejoin:round}
+.gmsg{margin:0;text-align:center;font-size:15px;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#next.auto::after{display:none}}
 </style>
 </head>
@@ -218,7 +246,7 @@ sup,sub{font-size:.6em;line-height:0}
     <div class="top"><div class="lgw"><button type="button" id="lgb" class="lgb" aria-expanded="false" aria-controls="lgm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="lgn">עברית</span><svg class="car" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="lgm" class="lgm" hidden></div></div></div>
     <div class="stk hd"><svg class="appi" width="44" height="44" viewBox="0 0 512 512" aria-hidden="true"><clipPath id="appc"><rect width="512" height="512" rx="112"/></clipPath><g clip-path="url(#appc)"><rect width="512" height="512" fill="#1f3fc4"/><path d="M64 0V512M128 0V512M192 0V512M256 0V512M320 0V512M384 0V512M448 0V512M0 64H512M0 128H512M0 192H512M0 256H512M0 320H512M0 384H512M0 448H512" stroke="#fff" stroke-opacity=".18" stroke-width="5"/></g><path d="M176 185a80 80 0 1 1 120 69c-26 15-40 30-40 59v14" fill="none" stroke="#ffd84d" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="403" r="32" fill="#ffd84d"/></svg><h1 data-i="title">משחקי מתמטיקה</h1></div>
     <h2 class="lbl" data-i="mode">מצב משחק</h2>
-    <div class="seg two" id="mode"></div>
+    <div class="seg" id="mode"></div>
     <h2 class="lbl" data-i="lvl">רמת קושי</h2>
     <div class="lvls" id="lvl"></div>
     <section class="opts">
@@ -238,13 +266,14 @@ sup,sub{font-size:.6em;line-height:0}
     <div class="prog"><div class="pt"><span id="pnum"></span><span id="pscore"></span></div><div class="trk"><i id="pfill"></i></div></div>
     <button type="button" id="gear" aria-label="דף הבית" data-ia="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button>
   </div>
-  <div class="sheet" id="sheet"><div id="xw" dir="ltr" role="group" hidden></div><div id="qt" class="qt"></div><div id="qm" class="qm" dir="ltr"></div><div id="qf" class="qf"></div><div id="tools" class="tools"><button type="button" id="hintb" class="hintb" aria-expanded="false" aria-controls="hint" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span data-i="hint">רמז</span></button><button type="button" id="nb" class="hintb" aria-expanded="false" aria-controls="notes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span data-i="notes">טיוטה</span></button></div><div id="hint" class="hint" role="note" tabindex="-1" hidden></div><div id="notes" class="notes" hidden><div class="nbar"><div class="nseg" role="group"><button type="button" class="nm" data-nm="d" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c2.5-4 4.5-4 5.5-1.5S11 17 13 13s4-6 8-3"/></svg><span data-i="nDraw">ציור</span></button><button type="button" class="nm" data-nm="t" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span data-i="nType">הקלדה</span></button></div><button type="button" id="nclr" class="nm nclr" data-ia="nClr" data-it="nClr" aria-label="ניקוי" title="ניקוי"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></button></div><canvas id="ncv" class="ncv" role="img" data-ia="nCv" aria-label="אזור ציור לטיוטה"></canvas><textarea id="ntx" class="ntx" dir="auto" rows="8" spellcheck="false" autocomplete="off" data-ia="nPh" data-ip="nPh" aria-label="אפשר לכתוב כאן" placeholder="אפשר לכתוב כאן" hidden></textarea></div></div>
+  <div class="sheet" id="sheet"><div id="xw" dir="ltr" role="group" hidden></div><div id="pbox" class="pbox" hidden><svg id="pic" class="pic" viewBox="-0.5 -0.5 11 8" role="img" data-ia="pImg" aria-label="תמונה שמצטיירת קו אחר קו"></svg><button type="button" id="gb" class="hintb gb" aria-expanded="false" aria-controls="guess"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i="guess">ניחוש</span></button><div id="guess" class="guess" hidden><p class="gq" data-i="gQ">מה בתמונה?</p><div id="gopts" class="gopts"></div><p id="gmsg" class="gmsg" role="status" hidden></p></div></div><div id="qt" class="qt"></div><div id="qm" class="qm" dir="ltr"></div><div id="qf" class="qf"></div><div id="tools" class="tools"><button type="button" id="hintb" class="hintb" aria-expanded="false" aria-controls="hint" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span data-i="hint">רמז</span></button><button type="button" id="nb" class="hintb" aria-expanded="false" aria-controls="notes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span data-i="notes">טיוטה</span></button></div><div id="hint" class="hint" role="note" tabindex="-1" hidden></div><div id="notes" class="notes" hidden><div class="nbar"><div class="nseg" role="group"><button type="button" class="nm" data-nm="d" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c2.5-4 4.5-4 5.5-1.5S11 17 13 13s4-6 8-3"/></svg><span data-i="nDraw">ציור</span></button><button type="button" class="nm" data-nm="t" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span data-i="nType">הקלדה</span></button></div><button type="button" id="nclr" class="nm nclr" data-ia="nClr" data-it="nClr" aria-label="ניקוי" title="ניקוי"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></button></div><canvas id="ncv" class="ncv" role="img" data-ia="nCv" aria-label="אזור ציור לטיוטה"></canvas><textarea id="ntx" class="ntx" dir="auto" rows="8" spellcheck="false" autocomplete="off" data-ia="nPh" data-ip="nPh" aria-label="אפשר לכתוב כאן" placeholder="אפשר לכתוב כאן" hidden></textarea></div></div>
   <div class="ans" id="ans">
     <p id="xhint" class="xhint" hidden></p>
     <div id="xbank" dir="ltr" role="group" hidden></div>
     <div id="choices"></div>
     <div id="free"></div>
     <div id="fb" class="fb" role="status" hidden></div>
+    <div id="gfb" class="fb" role="status" hidden></div>
     <div id="sol" class="sol" hidden></div>
     <div id="xask" class="xask" hidden><button type="button" id="xfix" class="btn btnP" data-i="xwFix">אתקן בעצמי</button><button type="button" id="xshow" class="btn xsec" data-i="xwShow">הצגת התשובות</button></div>
     <button type="button" id="next" class="btn btnP" hidden>הבא</button>
@@ -340,12 +369,14 @@ const assign=(nd,c)=>{
   if(!nd.op){if(!nd.v)Object.assign(nd,c.leaf());return nd.v}
   const L=assign(nd.l,c);
   if(!nd.r.op&&!nd.r.v){
-    if(nd.op==='÷'&&c.int){if(!isInt(L))throw 0;const x=Math.abs(L.n),ds=[];for(let d=2;d<=Math.min(c.dl,x||c.dl);d++)if(x%d===0)ds.push(d);if(!ds.length)throw 0;let pool=ds.filter(d=>d!==x);if(!pool.length)pool=ds;const sm=pool.filter(d=>d<=99);let d=pick(sm.length?sm:pool);if(c.no||(c.neg&&coin(.3)))d=-d;Object.assign(nd.r,c.mk(d))}
+    if(nd.op==='÷'&&c.int){if(!isInt(L))throw 0;const x=Math.abs(L.n),ds=[];for(let d=2;d<=Math.min(c.tt?9:c.dl,x||c.dl);d++)if(x%d===0)ds.push(d);if(!ds.length)throw 0;let pool=ds.filter(d=>d!==x);if(!pool.length)pool=ds;const sm=pool.filter(d=>d<=99);let d=pick(sm.length?sm:pool);if(c.no||(c.neg&&coin(.3)))d=-d;Object.assign(nd.r,c.mk(d))}
     else if(nd.op==='−'&&c.pos&&c.int){const x=L.n;if(x<1)throw 0;Object.assign(nd.r,c.mk(R(1,Math.min(x,c.dl))))}
     else Object.assign(nd.r,c.leaf());
   }
   const Rv=assign(nd.r,c);
   if(nd.op==='÷'&&!Rv.n)throw 0;
+  /* times table (Very easy): one number of a product, and the divisor, is single-digit */
+  if(c.tt&&(nd.op==='×'&&Math.abs(L.n/L.d)>9&&Math.abs(Rv.n/Rv.d)>9||nd.op==='÷'&&Math.abs(Rv.n/Rv.d)>9))throw 0;
   const v=ap(nd.op,L,Rv);
   if(c.int&&!isInt(v))throw 0;
   if(c.pos&&v.n<0)throw 0;
@@ -355,6 +386,7 @@ const ltr=t=>{if(!t.seq)return[];const{L,O}=t.seq;try{let v=L[0].v;O.forEach((o,
 const OPM=[['חיבור','+'],['חיסור','−'],['כפל','×'],['חילוק','÷']];
 const opsOf=S=>OPM.filter(([t])=>S.ops.has(t)).map(x=>x[1]);
 const rdD=D=>{const k=R(1,D);return R(k===1?1:10**(k-1),10**k-1)};
+const rd2=D=>{let v;do v=rdD(D);while(v<2);return v};
 
 /* drawings */
 const f1=v=>Math.round(v*10)/10;
@@ -402,7 +434,7 @@ const enP=(n,a,b)=>n===1?a:b,frP=(n,a,b)=>n<2?a:b;
 const USD=n=>'$'+n,EUR=n=>n+' €',RUB=n=>n+' ₽';
 const itV=n=>/^(8\d?|1[18])$/.test(''+n),iD=n=>itV(n)?"dell'":'del ',iL=n=>itV(n)?"l'":'il ';
 const g=(w,a,b)=>w.f?b:a;
-const OK=['תרגילים','בעיות','גאומטריה','משוואות','חד-ספרתי','עד דו-ספרתי','עד תלת-ספרתי','ללא הגבלה','חיבור','חיסור','כפל','חילוק','סוגריים','אחוזים','חזקות','משוואה בנעלם אחד','יחס ופרופורציה','שתי משוואות בשני נעלמים','משוואה ריבועית','פיתגורס','שטחים ונפחים','שלמים','שליליים','שברים','עשרוניים','שורשים','חזקות שליליות ושבריות','לוגריתמים','מרוכבים','פישוט ביטויים','משוואה ממעלה ראשונה','חוקי חזקות','אי-שוויונות','פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות','נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית','אינטגרלים','חקירת פונקציות','וקטורים','בחירה מתוך 3','בחירה מתוך 5','חופשי','סוג','ספרות','כמות מספרים','סוגי מספרים','כמות איברים','פעולות','פעולות ונושאים','סוגי מספרים (בנוסף לממשיים)','אופן מענה','תרגילים בסבב','מצב משחק','שאלות ותרגילים','תשבץ','חיוביים או שליליים','חיוביים','היקף ושטח','חוקי שורשים'];
+const OK=['תרגילים','בעיות','גאומטריה','משוואות','חד-ספרתי','עד דו-ספרתי','עד תלת-ספרתי','ללא הגבלה','חיבור','חיסור','כפל','חילוק','סוגריים','אחוזים','חזקות','משוואה בנעלם אחד','יחס ופרופורציה','שתי משוואות בשני נעלמים','משוואה ריבועית','פיתגורס','שטחים ונפחים','שלמים','שליליים','שברים','עשרוניים','שורשים','חזקות שליליות ושבריות','לוגריתמים','מרוכבים','פישוט ביטויים','משוואה ממעלה ראשונה','חוקי חזקות','אי-שוויונות','פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות','נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית','אינטגרלים','חקירת פונקציות','וקטורים','בחירה מתוך 3','בחירה מתוך 5','חופשי','סוג','ספרות','כמות מספרים','סוגי מספרים','כמות איברים','פעולות','פעולות ונושאים','סוגי מספרים (בנוסף לממשיים)','אופן מענה','תרגילים בסבב','מצב משחק','שאלות ותרגילים','תשבץ','חיוביים או שליליים','חיוביים','היקף ושטח','חוקי שורשים','השלמת צורות','תמונות בסבב'];
 const om=a=>Object.fromEntries(OK.map((k,i)=>[k,a[i]]));
 const HE_IT=[['חולצה',1],['משחק',0],['תיק',0],['ספר',0]];
 const EN_IT=[['A T-shirt','the T-shirt'],['A board game','the board game'],['A backpack','the backpack'],['A book','the book']];
@@ -415,10 +447,10 @@ he:{name:'עברית',dir:'rtl',lv:['קל מאוד','קל','בינוני','קש�
   names:[['איתי','יונתן','עומר','דניאל','אורי'],['נועה','מאיה','תמר','שירה','ליה']],
   mon:{suf:' ₪'},u:{cm:'ס״מ',cm2:'סמ״ר',cm3:'סמ״ק',km:'ק״מ',m2:'מ״ר',g:'גרם'},o:null,
   ui:{title:'משחקי מתמטיקה',lang:'שפה',lvl:'רמת קושי',mode:'מצב משחק',opts:'אפשרויות',warn:'אין תרגילים שמתאימים לאפשרויות שבחרת. כדאי להוסיף סוג או נושא.',resume:'חזרה לסבב',start:'התחלה',settings:'הגדרות',home:'דף הבית',hint:'רמז',solH:'דרך הפתרון',notes:'טיוטה',nDraw:'ציור',nType:'הקלדה',nClr:'ניקוי',nPh:'אפשר לכתוב כאן',nCv:'אזור ציור לטיוטה',
-    ex:(i,n)=>`תרגיל <b>${i}</b> מתוך ${n}`,sc:k=>`נכונות: <b>${k}</b>`,next:'הבא',toSum:'לסיכום',ok:'נכון!',bad:'לא נכון. התשובה הנכונה:',need1:'יש להקליד מספר',need2:'יש להקליד מספר בכל אחת מהתיבות',
+    ex:(i,n)=>`תרגיל <b>${i}</b> מתוך ${n}`,sc:k=>`נכונות: <b>${k}</b>`,next:'הבא',toSum:'לסיכום',ok:'נכון!',bad:'טעות. התשובה הנכונה:',need1:'יש להקליד מספר',need2:'יש להקליד מספר בכל אחת מהתיבות',
     kbs:'מחיקה',kmi:'מינוס',ksl:'קו שבר',kdot:'נקודה עשרונית',check:'בדיקה',ans:'תשובה',
     done:'סיימת את הסבב',outOf:(k,n)=>`מתוך ${n} תשובות נכונות`,pct:p=>`${p}% הצלחה`,again:'סבב נוסף',
-    xwPl:(k,n)=>`שובצו <b>${k}</b> מתוך ${n}`,xwHint:'יש לגרור מספר לתיבה ריקה, או להקיש על המספר ואז על התיבה',xwAll:'הכול נכון!',xwErr:'יש טעות בתשבץ.',xwStill:'עדיין יש טעות בתשבץ.',xwFix:'אתקן בעצמי',xwShow:'הצגת התשובות',xwFixing:'יש טעות בתשבץ. אפשר להזיז מספרים כדי לתקן.',xwRes:(k,n)=>`${k} מתוך ${n} נכונים. המספרים הנכונים מופיעים בתשבץ.`,xwBlank:'תיבה ריקה',xwBack:v=>`${v}, החזרה למאגר`,xwBk:'מאגר המספרים',xwWarn:'יש לבחור לפחות פעולה אחת.'},
+    xwPl:(k,n)=>`שובצו <b>${k}</b> מתוך ${n}`,xwHint:'יש לגרור מספר לתיבה ריקה, או להקיש על המספר ואז על התיבה',xwAll:'הכול נכון!',xwErr:'יש טעות בתשבץ.',xwStill:'עדיין יש טעות בתשבץ.',xwFix:'אתקן בעצמי',xwShow:'הצגת התשובות',xwFixing:'יש טעות בתשבץ. אפשר להזיז מספרים כדי לתקן.',xwRes:(k,n)=>`${k} מתוך ${n} נכונים. המספרים הנכונים מופיעים בתשבץ.`,xwBlank:'תיבה ריקה',xwBack:v=>`${v}, החזרה למאגר`,xwBk:'מאגר המספרים',xwWarn:'יש לבחור לפחות פעולה אחת.',pPic:(k,n)=>`תמונה <b>${k}</b> מתוך ${n}`,guess:'ניחוש',gQ:'מה בתמונה?',gOk:n=>`ניחשת נכון: ${n}`,gBad:n=>`הניחוש "${n}" לא נכון. אפשר לנחש שוב.`,gWait:'הניחוש ייבדק אחרי התשובה הנכונה הבאה.',pDone:'כל הקווים צוירו. מה בתמונה?',pNext:'לתמונה הבאה',pImg:'תמונה שמצטיירת קו אחר קו',pn:{house:'בית',tent:'אוהל',castle:'טירה',lighthouse:'מגדלור',car:'מכונית',sailboat:'סירת מפרש',rocket:'רקטה',airplane:'מטוס',bicycle:'אופניים',balloon:'כדור פורח',tree:'עץ',sun:'שמש',flower:'פרח',mountains:'הרים',moon:'ירח',cactus:'קקטוס',fish:'דג',cat:'חתול',butterfly:'פרפר',snail:'חילזון',bird:'ציפור',mug:'ספל',umbrella:'מטרייה',key:'מפתח',envelope:'מעטפה',kite:'עפיפון',glasses:'משקפיים',chair:'כיסא',ladder:'סולם',gift:'מתנה'}},
   t:{
     pctOf:({p,b})=>`כמה הם ${p} מתוך ${b}?`,
     waAdd:({w,a,b})=>`ל${w.n} היו ${a} מדבקות, ו${g(w,'הוא קיבל','היא קיבלה')} עוד ${b}. כמה מדבקות יש ל${w.n} עכשיו?`,
@@ -501,12 +533,12 @@ he:{name:'עברית',dir:'rtl',lv:['קל מאוד','קל','בינוני','קש�
 en:{name:'English',dir:'ltr',lv:['Very easy','Easy','Medium','Hard','Very hard'],
   names:[['Noah','Liam','Ethan','Jack','Ben'],['Emma','Olivia','Ava','Mia','Lily']],
   mon:{pre:'$'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
-  o:om(['Exercises','Word problems','Geometry','Equations','1 digit','Up to 2 digits','Up to 3 digits','No limit','Addition','Subtraction','Multiplication','Division','Parentheses','Percentages','Powers','Equations in one unknown','Ratio & proportion','Two equations, two unknowns','Quadratic equations','Pythagoras','Areas & volumes','Whole numbers','Negatives','Fractions','Decimals','Roots','Negative & fractional powers','Logarithms','Complex numbers','Simplifying expressions','Linear equations','Laws of exponents','Inequalities','Linear functions','Quadratic functions','Trigonometry','Probability','Derivatives','Sequences','Growth & decay','Analytic geometry','Integrals','Function analysis','Vectors','Choose from 3','Choose from 5','Type the answer','Type','Digits','How many numbers','Number types','Number of terms','Operations','Operations & topics','Number types (beyond the reals)','Answer mode','Exercises per round','Game mode','Questions & exercises','Crossword','Positive or negative','Positives','Perimeter & area','Laws of roots']),
+  o:om(['Exercises','Word problems','Geometry','Equations','1 digit','Up to 2 digits','Up to 3 digits','No limit','Addition','Subtraction','Multiplication','Division','Parentheses','Percentages','Powers','Equations in one unknown','Ratio & proportion','Two equations, two unknowns','Quadratic equations','Pythagoras','Areas & volumes','Whole numbers','Negatives','Fractions','Decimals','Roots','Negative & fractional powers','Logarithms','Complex numbers','Simplifying expressions','Linear equations','Laws of exponents','Inequalities','Linear functions','Quadratic functions','Trigonometry','Probability','Derivatives','Sequences','Growth & decay','Analytic geometry','Integrals','Function analysis','Vectors','Choose from 3','Choose from 5','Type the answer','Type','Digits','How many numbers','Number types','Number of terms','Operations','Operations & topics','Number types (beyond the reals)','Answer mode','Exercises per round','Game mode','Questions & exercises','Crossword','Positive or negative','Positives','Perimeter & area','Laws of roots','Complete the picture','Pictures per round']),
   ui:{title:'Math Games',lang:'Language',lvl:'Difficulty',mode:'Game mode',opts:'Options',warn:'No exercises match the options you chose. Try adding a type or a topic.',resume:'Back to round',start:'Start',settings:'Settings',home:'Home',hint:'Hint',solH:'How to solve it',notes:'Notes',nDraw:'Draw',nType:'Type',nClr:'Clear',nPh:'Write here',nCv:'Drawing area for notes',
     ex:(i,n)=>`Exercise <b>${i}</b> of ${n}`,sc:k=>`Correct: <b>${k}</b>`,next:'Next',toSum:'See results',ok:'Correct!',bad:'Incorrect. The correct answer:',need1:'Type a number',need2:'Type a number in each box',
     kbs:'Delete',kmi:'Minus',ksl:'Fraction bar',kdot:'Decimal point',check:'Check',ans:'Answer',
     done:'Round complete',outOf:(k,n)=>`out of ${n} correct`,pct:p=>`${p}% correct`,again:'Another round',
-    xwPl:(k,n)=>`Placed <b>${k}</b> of ${n}`,xwHint:'Drag a number into an empty box, or tap the number and then the box',xwAll:'All correct!',xwErr:'There\'s a mistake in the grid.',xwStill:'There\'s still a mistake in the grid.',xwFix:'I\'ll fix it',xwShow:'Show the answers',xwFixing:'There\'s a mistake in the grid. Move numbers to fix it.',xwRes:(k,n)=>`${k} of ${n} correct. The correct numbers are shown in the grid.`,xwBlank:'Empty box',xwBack:v=>`${v}, return to the bank`,xwBk:'Number bank',xwWarn:'Choose at least one operation.'},
+    xwPl:(k,n)=>`Placed <b>${k}</b> of ${n}`,xwHint:'Drag a number into an empty box, or tap the number and then the box',xwAll:'All correct!',xwErr:'There\'s a mistake in the grid.',xwStill:'There\'s still a mistake in the grid.',xwFix:'I\'ll fix it',xwShow:'Show the answers',xwFixing:'There\'s a mistake in the grid. Move numbers to fix it.',xwRes:(k,n)=>`${k} of ${n} correct. The correct numbers are shown in the grid.`,xwBlank:'Empty box',xwBack:v=>`${v}, return to the bank`,xwBk:'Number bank',xwWarn:'Choose at least one operation.',pPic:(k,n)=>`Picture <b>${k}</b> of ${n}`,guess:'Guess',gQ:'What is the picture?',gOk:n=>`You guessed it: ${n}`,gBad:n=>`Your guess, ${n}, isn't it. You can guess again.`,gWait:'Your guess is checked after your next correct answer.',pDone:'All the lines are drawn. What is the picture?',pNext:'Next picture',pImg:'A picture drawn line by line',pn:{house:'House',tent:'Tent',castle:'Castle',lighthouse:'Lighthouse',car:'Car',sailboat:'Sailboat',rocket:'Rocket',airplane:'Airplane',bicycle:'Bicycle',balloon:'Hot-air balloon',tree:'Tree',sun:'Sun',flower:'Flower',mountains:'Mountains',moon:'Moon',cactus:'Cactus',fish:'Fish',cat:'Cat',butterfly:'Butterfly',snail:'Snail',bird:'Bird',mug:'Mug',umbrella:'Umbrella',key:'Key',envelope:'Envelope',kite:'Kite',glasses:'Glasses',chair:'Chair',ladder:'Ladder',gift:'Gift'}},
   t:{
     pctOf:({p,b})=>`What is ${p} of ${b}?`,
     waAdd:({w,a,b})=>`${w.n} had ${a} ${enP(a,'sticker','stickers')}, and then ${g(w,'he','she')} got ${b} more. How many stickers does ${w.n} have now?`,
@@ -589,12 +621,12 @@ en:{name:'English',dir:'ltr',lv:['Very easy','Easy','Medium','Hard','Very hard']
 fr:{name:'Français',dir:'ltr',lv:['Très facile','Facile','Moyen','Difficile','Très difficile'],
   names:[['Hugo','Lucas','Louis','Jules','Gabriel'],['Léa','Chloé','Manon','Camille','Inès']],
   mon:{suf:' €'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
-  o:om(['Exercices','Problèmes','Géométrie','Équations','1 chiffre','Jusqu\'à 2 chiffres','Jusqu\'à 3 chiffres','Sans limite','Addition','Soustraction','Multiplication','Division','Parenthèses','Pourcentages','Puissances','Équations à une inconnue','Rapports et proportions','Systèmes de deux équations','Équations du second degré','Pythagore','Aires et volumes','Entiers','Négatifs','Fractions','Décimaux','Racines','Puissances négatives et fractionnaires','Logarithmes','Nombres complexes','Simplification d\'expressions','Équations du premier degré','Règles des puissances','Inéquations','Fonctions affines','Fonctions du second degré','Trigonométrie','Probabilités','Dérivées','Suites','Croissance et décroissance','Géométrie analytique','Intégrales','Étude de fonctions','Vecteurs','Choix parmi 3','Choix parmi 5','Réponse libre','Type','Chiffres','Combien de nombres','Types de nombres','Nombre de termes','Opérations','Opérations et thèmes','Types de nombres (en plus des réels)','Mode de réponse','Exercices par série','Mode de jeu','Questions et exercices','Mots croisés','Positifs ou négatifs','Positifs','Périmètre et aire','Règles des racines']),
+  o:om(['Exercices','Problèmes','Géométrie','Équations','1 chiffre','Jusqu\'à 2 chiffres','Jusqu\'à 3 chiffres','Sans limite','Addition','Soustraction','Multiplication','Division','Parenthèses','Pourcentages','Puissances','Équations à une inconnue','Rapports et proportions','Systèmes de deux équations','Équations du second degré','Pythagore','Aires et volumes','Entiers','Négatifs','Fractions','Décimaux','Racines','Puissances négatives et fractionnaires','Logarithmes','Nombres complexes','Simplification d\'expressions','Équations du premier degré','Règles des puissances','Inéquations','Fonctions affines','Fonctions du second degré','Trigonométrie','Probabilités','Dérivées','Suites','Croissance et décroissance','Géométrie analytique','Intégrales','Étude de fonctions','Vecteurs','Choix parmi 3','Choix parmi 5','Réponse libre','Type','Chiffres','Combien de nombres','Types de nombres','Nombre de termes','Opérations','Opérations et thèmes','Types de nombres (en plus des réels)','Mode de réponse','Exercices par série','Mode de jeu','Questions et exercices','Mots croisés','Positifs ou négatifs','Positifs','Périmètre et aire','Règles des racines','Compléter le dessin','Dessins par série']),
   ui:{title:'Jeux de maths',lang:'Langue',lvl:'Difficulté',mode:'Mode de jeu',opts:'Options',warn:'Aucun exercice ne correspond à tes choix. Ajoute un type ou un thème.',resume:'Reprendre la série',start:'Commencer',settings:'Réglages',home:'Accueil',hint:'Indice',solH:'Comment résoudre',notes:'Brouillon',nDraw:'Dessiner',nType:'Taper',nClr:'Effacer',nPh:'Écrivez ici',nCv:'Zone de dessin du brouillon',
     ex:(i,n)=>`Exercice <b>${i}</b> sur ${n}`,sc:k=>`Bonnes réponses : <b>${k}</b>`,next:'Suivant',toSum:'Voir le bilan',ok:'Juste !',bad:'Faux. La bonne réponse :',need1:'Tape un nombre',need2:'Tape un nombre dans chaque case',
     kbs:'Effacer',kmi:'Moins',ksl:'Barre de fraction',kdot:'Point décimal',check:'Vérifier',ans:'Réponse',
     done:'Série terminée',outOf:(k,n)=>`${frP(k,'bonne réponse','bonnes réponses')} sur ${n}`,pct:p=>`${p} % de bonnes réponses`,again:'Nouvelle série',
-    xwPl:(k,n)=>`Placés : <b>${k}</b> sur ${n}`,xwHint:'Faites glisser un nombre dans une case vide, ou touchez le nombre puis la case',xwAll:'Tout est juste !',xwErr:'Il y a une erreur dans la grille.',xwStill:'Il y a encore une erreur dans la grille.',xwFix:'Je corrige moi-même',xwShow:'Voir les réponses',xwFixing:'Il y a une erreur dans la grille. Déplacez des nombres pour la corriger.',xwRes:(k,n)=>`${k} sur ${n} ${k>1?'justes':'juste'}. Les bons nombres sont indiqués dans la grille.`,xwBlank:'Case vide',xwBack:v=>`${v}, remettre dans la réserve`,xwBk:'Réserve de nombres',xwWarn:'Choisissez au moins une opération.'},
+    xwPl:(k,n)=>`Placés : <b>${k}</b> sur ${n}`,xwHint:'Faites glisser un nombre dans une case vide, ou touchez le nombre puis la case',xwAll:'Tout est juste !',xwErr:'Il y a une erreur dans la grille.',xwStill:'Il y a encore une erreur dans la grille.',xwFix:'Je corrige moi-même',xwShow:'Voir les réponses',xwFixing:'Il y a une erreur dans la grille. Déplacez des nombres pour la corriger.',xwRes:(k,n)=>`${k} sur ${n} ${k>1?'justes':'juste'}. Les bons nombres sont indiqués dans la grille.`,xwBlank:'Case vide',xwBack:v=>`${v}, remettre dans la réserve`,xwBk:'Réserve de nombres',xwWarn:'Choisissez au moins une opération.',pPic:(k,n)=>`Dessin <b>${k}</b> sur ${n}`,guess:'Deviner',gQ:'Que représente le dessin\u00a0?',gOk:n=>`Bien deviné\u00a0: ${n}`,gBad:n=>`Votre choix, ${n}, n’est pas le bon. Vous pouvez deviner encore.`,gWait:'Votre choix sera vérifié après la prochaine bonne réponse.',pDone:'Le dessin est terminé. Que représente-t-il\u00a0?',pNext:'Dessin suivant',pImg:'Un dessin qui se trace trait par trait',pn:{house:'Maison',tent:'Tente',castle:'Château',lighthouse:'Phare',car:'Voiture',sailboat:'Voilier',rocket:'Fusée',airplane:'Avion',bicycle:'Vélo',balloon:'Montgolfière',tree:'Arbre',sun:'Soleil',flower:'Fleur',mountains:'Montagnes',moon:'Lune',cactus:'Cactus',fish:'Poisson',cat:'Chat',butterfly:'Papillon',snail:'Escargot',bird:'Oiseau',mug:'Tasse',umbrella:'Parapluie',key:'Clé',envelope:'Enveloppe',kite:'Cerf-volant',glasses:'Lunettes',chair:'Chaise',ladder:'Échelle',gift:'Cadeau'}},
   t:{
     pctOf:({p,b})=>`Combien font ${p} de ${b} ?`,
     waAdd:({w,a,b})=>`${w.n} avait ${a} ${frP(a,'autocollant','autocollants')}, puis ${g(w,'il','elle')} en a reçu ${b} de plus. Combien d'autocollants ${w.n} a-t-${g(w,'il','elle')} maintenant ?`,
@@ -677,12 +709,12 @@ fr:{name:'Français',dir:'ltr',lv:['Très facile','Facile','Moyen','Difficile','
 it:{name:'Italiano',dir:'ltr',lv:['Molto facile','Facile','Medio','Difficile','Molto difficile'],
   names:[['Marco','Luca','Matteo','Andrea','Davide'],['Giulia','Sofia','Chiara','Sara','Alice']],
   mon:{suf:' €'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
-  o:om(['Esercizi','Problemi','Geometria','Equazioni','1 cifra','Fino a 2 cifre','Fino a 3 cifre','Senza limiti','Addizione','Sottrazione','Moltiplicazione','Divisione','Parentesi','Percentuali','Potenze','Equazioni a un\'incognita','Rapporti e proporzioni','Sistemi di due equazioni','Equazioni di secondo grado','Pitagora','Aree e volumi','Interi','Negativi','Frazioni','Decimali','Radici','Potenze negative e frazionarie','Logaritmi','Numeri complessi','Semplificazione di espressioni','Equazioni di primo grado','Proprietà delle potenze','Disequazioni','Funzioni lineari','Funzioni quadratiche','Trigonometria','Probabilità','Derivate','Successioni','Crescita e decadimento','Geometria analitica','Integrali','Studio di funzione','Vettori','Scelta tra 3','Scelta tra 5','Risposta libera','Tipo','Cifre','Quanti numeri','Tipi di numeri','Numero di termini','Operazioni','Operazioni e argomenti','Tipi di numeri (oltre ai reali)','Modalità di risposta','Esercizi per giro','Modalità di gioco','Domande ed esercizi','Cruciverba','Positivi o negativi','Positivi','Perimetro e area','Proprietà dei radicali']),
+  o:om(['Esercizi','Problemi','Geometria','Equazioni','1 cifra','Fino a 2 cifre','Fino a 3 cifre','Senza limiti','Addizione','Sottrazione','Moltiplicazione','Divisione','Parentesi','Percentuali','Potenze','Equazioni a un\'incognita','Rapporti e proporzioni','Sistemi di due equazioni','Equazioni di secondo grado','Pitagora','Aree e volumi','Interi','Negativi','Frazioni','Decimali','Radici','Potenze negative e frazionarie','Logaritmi','Numeri complessi','Semplificazione di espressioni','Equazioni di primo grado','Proprietà delle potenze','Disequazioni','Funzioni lineari','Funzioni quadratiche','Trigonometria','Probabilità','Derivate','Successioni','Crescita e decadimento','Geometria analitica','Integrali','Studio di funzione','Vettori','Scelta tra 3','Scelta tra 5','Risposta libera','Tipo','Cifre','Quanti numeri','Tipi di numeri','Numero di termini','Operazioni','Operazioni e argomenti','Tipi di numeri (oltre ai reali)','Modalità di risposta','Esercizi per giro','Modalità di gioco','Domande ed esercizi','Cruciverba','Positivi o negativi','Positivi','Perimetro e area','Proprietà dei radicali','Completa il disegno','Disegni per giro']),
   ui:{title:'Giochi di matematica',lang:'Lingua',lvl:'Difficoltà',mode:'Modalità di gioco',opts:'Opzioni',warn:'Nessun esercizio corrisponde alle opzioni scelte. Aggiungi un tipo o un argomento.',resume:'Torna al giro',start:'Inizia',settings:'Impostazioni',home:'Home',hint:'Suggerimento',solH:'Come si risolve',notes:'Brutta copia',nDraw:'Disegna',nType:'Digita',nClr:'Cancella',nPh:'Scrivi qui',nCv:'Area di disegno per la brutta copia',
     ex:(i,n)=>`Esercizio <b>${i}</b> di ${n}`,sc:k=>`Giuste: <b>${k}</b>`,next:'Avanti',toSum:'Vedi il riepilogo',ok:'Giusto!',bad:'Sbagliato. La risposta giusta:',need1:'Scrivi un numero',need2:'Scrivi un numero in ogni casella',
     kbs:'Cancella',kmi:'Meno',ksl:'Linea di frazione',kdot:'Punto decimale',check:'Verifica',ans:'Risposta',
     done:'Giro completato',outOf:(k,n)=>`${enP(k,'risposta giusta','risposte giuste')} su ${n}`,pct:p=>`${p}% di risposte giuste`,again:'Un altro giro',
-    xwPl:(k,n)=>`Inseriti: <b>${k}</b> su ${n}`,xwHint:'Trascina un numero in una casella vuota, oppure tocca il numero e poi la casella',xwAll:'Tutto giusto!',xwErr:'C\'è un errore nella griglia.',xwStill:'C\'è ancora un errore nella griglia.',xwFix:'Correggo io',xwShow:'Mostra le risposte',xwFixing:'C\'è un errore nella griglia. Sposta i numeri per correggerlo.',xwRes:(k,n)=>`${k} su ${n} ${k===1?'giusto':'giusti'}. I numeri giusti sono indicati nella griglia.`,xwBlank:'Casella vuota',xwBack:v=>`${v}, rimetti nella riserva`,xwBk:'Riserva di numeri',xwWarn:'Scegli almeno un\'operazione.'},
+    xwPl:(k,n)=>`Inseriti: <b>${k}</b> su ${n}`,xwHint:'Trascina un numero in una casella vuota, oppure tocca il numero e poi la casella',xwAll:'Tutto giusto!',xwErr:'C\'è un errore nella griglia.',xwStill:'C\'è ancora un errore nella griglia.',xwFix:'Correggo io',xwShow:'Mostra le risposte',xwFixing:'C\'è un errore nella griglia. Sposta i numeri per correggerlo.',xwRes:(k,n)=>`${k} su ${n} ${k===1?'giusto':'giusti'}. I numeri giusti sono indicati nella griglia.`,xwBlank:'Casella vuota',xwBack:v=>`${v}, rimetti nella riserva`,xwBk:'Riserva di numeri',xwWarn:'Scegli almeno un\'operazione.',pPic:(k,n)=>`Disegno <b>${k}</b> di ${n}`,guess:'Indovina',gQ:'Che cosa rappresenta il disegno?',gOk:n=>`Indovinato: ${n}`,gBad:n=>`La tua scelta, ${n}, non è giusta. Puoi indovinare di nuovo.`,gWait:'La tua scelta verrà controllata dopo la prossima risposta giusta.',pDone:'Il disegno è completo. Che cosa rappresenta?',pNext:'Disegno successivo',pImg:'Un disegno che si forma linea dopo linea',pn:{house:'Casa',tent:'Tenda',castle:'Castello',lighthouse:'Faro',car:'Auto',sailboat:'Barca a vela',rocket:'Razzo',airplane:'Aereo',bicycle:'Bicicletta',balloon:'Mongolfiera',tree:'Albero',sun:'Sole',flower:'Fiore',mountains:'Montagne',moon:'Luna',cactus:'Cactus',fish:'Pesce',cat:'Gatto',butterfly:'Farfalla',snail:'Lumaca',bird:'Uccello',mug:'Tazza',umbrella:'Ombrello',key:'Chiave',envelope:'Busta',kite:'Aquilone',glasses:'Occhiali',chair:'Sedia',ladder:'Scala',gift:'Regalo'}},
   t:{
     pctOf:({p,pn,b})=>`Quanto fa ${iL(pn)}${p} di ${b}?`,
     waAdd:({w,a,b})=>`${w.n} aveva ${a} ${enP(a,'figurina','figurine')} e poi ${b===1?"ne ha ricevuta un'altra":`ne ha ricevute altre ${b}`}. Quante figurine ha adesso ${w.n}?`,
@@ -765,12 +797,12 @@ it:{name:'Italiano',dir:'ltr',lv:['Molto facile','Facile','Medio','Difficile','M
 ru:{name:'Русский',dir:'ltr',lv:['Очень легко','Легко','Средне','Сложно','Очень сложно'],
   names:[['Миша','Дима','Ваня','Петя','Антон'],['Маша','Катя','Оля','Лена','Аня']],
   mon:{suf:' ₽'},u:{cm:'см',cm2:'см²',cm3:'см³',km:'км',m2:'м²',g:'г'},
-  o:om(['Примеры','Задачи','Геометрия','Уравнения','Однозначные','До двузначных','До трёхзначных','Без ограничений','Сложение','Вычитание','Умножение','Деление','Скобки','Проценты','Степени','Уравнения с одним неизвестным','Отношения и пропорции','Системы двух уравнений','Квадратные уравнения','Теорема Пифагора','Площади и объёмы','Целые','Отрицательные','Дроби','Десятичные','Корни','Отрицательные и дробные степени','Логарифмы','Комплексные числа','Упрощение выражений','Линейные уравнения','Свойства степеней','Неравенства','Линейная функция','Квадратичная функция','Тригонометрия','Вероятность','Производные','Прогрессии','Рост и убывание','Аналитическая геометрия','Интегралы','Исследование функций','Векторы','Выбор из 3','Выбор из 5','Свободный ответ','Тип','Разрядность','Сколько чисел','Виды чисел','Количество членов','Действия','Действия и темы','Виды чисел (помимо действительных)','Способ ответа','Заданий в раунде','Режим игры','Вопросы и упражнения','Кроссворд','Положительные или отрицательные','Положительные','Периметр и площадь','Свойства корней']),
+  o:om(['Примеры','Задачи','Геометрия','Уравнения','Однозначные','До двузначных','До трёхзначных','Без ограничений','Сложение','Вычитание','Умножение','Деление','Скобки','Проценты','Степени','Уравнения с одним неизвестным','Отношения и пропорции','Системы двух уравнений','Квадратные уравнения','Теорема Пифагора','Площади и объёмы','Целые','Отрицательные','Дроби','Десятичные','Корни','Отрицательные и дробные степени','Логарифмы','Комплексные числа','Упрощение выражений','Линейные уравнения','Свойства степеней','Неравенства','Линейная функция','Квадратичная функция','Тригонометрия','Вероятность','Производные','Прогрессии','Рост и убывание','Аналитическая геометрия','Интегралы','Исследование функций','Векторы','Выбор из 3','Выбор из 5','Свободный ответ','Тип','Разрядность','Сколько чисел','Виды чисел','Количество членов','Действия','Действия и темы','Виды чисел (помимо действительных)','Способ ответа','Заданий в раунде','Режим игры','Вопросы и упражнения','Кроссворд','Положительные или отрицательные','Положительные','Периметр и площадь','Свойства корней','Дорисуй картинку','Картинок в раунде']),
   ui:{title:'Математические игры',lang:'Язык',lvl:'Сложность',mode:'Режим игры',opts:'Параметры',warn:'Нет заданий для выбранных параметров. Добавьте тип или тему.',resume:'Вернуться к раунду',start:'Начать',settings:'Настройки',home:'Главная',hint:'Подсказка',solH:'Как решить',notes:'Черновик',nDraw:'Рисовать',nType:'Печатать',nClr:'Очистить',nPh:'Пишите здесь',nCv:'Область для рисования черновика',
     ex:(i,n)=>`Задание <b>${i}</b> из ${n}`,sc:k=>`Верно: <b>${k}</b>`,next:'Дальше',toSum:'К итогам',ok:'Верно!',bad:'Неверно. Правильный ответ:',need1:'Введите число',need2:'Введите число в каждое поле',
     kbs:'Стереть',kmi:'Минус',ksl:'Дробная черта',kdot:'Десятичная точка',check:'Проверить',ans:'Ответ',
     done:'Раунд завершён',outOf:(k,n)=>`${ruP(k,'правильный ответ','правильных ответа','правильных ответов')} из ${n}`,pct:p=>`${p}% правильных ответов`,again:'Ещё раунд',
-    xwPl:(k,n)=>`Расставлено: <b>${k}</b> из ${n}`,xwHint:'Перетащите число в пустую клетку или нажмите на число, а затем на клетку',xwAll:'Всё верно!',xwErr:'В кроссворде есть ошибка.',xwStill:'В кроссворде всё ещё есть ошибка.',xwFix:'Я исправлю',xwShow:'Показать ответы',xwFixing:'В кроссворде есть ошибка. Переставьте числа, чтобы её исправить.',xwRes:(k,n)=>`Верно ${k} из ${n}. Правильные числа показаны в сетке.`,xwBlank:'Пустая клетка',xwBack:v=>`${v}, вернуть в набор`,xwBk:'Набор чисел',xwWarn:'Выберите хотя бы одно действие.'},
+    xwPl:(k,n)=>`Расставлено: <b>${k}</b> из ${n}`,xwHint:'Перетащите число в пустую клетку или нажмите на число, а затем на клетку',xwAll:'Всё верно!',xwErr:'В кроссворде есть ошибка.',xwStill:'В кроссворде всё ещё есть ошибка.',xwFix:'Я исправлю',xwShow:'Показать ответы',xwFixing:'В кроссворде есть ошибка. Переставьте числа, чтобы её исправить.',xwRes:(k,n)=>`Верно ${k} из ${n}. Правильные числа показаны в сетке.`,xwBlank:'Пустая клетка',xwBack:v=>`${v}, вернуть в набор`,xwBk:'Набор чисел',xwWarn:'Выберите хотя бы одно действие.',pPic:(k,n)=>`Картинка <b>${k}</b> из ${n}`,guess:'Угадать',gQ:'Что на картинке?',gOk:n=>`Угадано: ${n}`,gBad:n=>`Вариант «${n}» не подходит. Можно угадать ещё раз.`,gWait:'Ваш вариант проверится после следующего верного ответа.',pDone:'Все линии нарисованы. Что на картинке?',pNext:'Следующая картинка',pImg:'Картинка, которая дорисовывается линия за линией',pn:{house:'Дом',tent:'Палатка',castle:'Замок',lighthouse:'Маяк',car:'Машина',sailboat:'Парусник',rocket:'Ракета',airplane:'Самолёт',bicycle:'Велосипед',balloon:'Воздушный шар',tree:'Дерево',sun:'Солнце',flower:'Цветок',mountains:'Горы',moon:'Луна',cactus:'Кактус',fish:'Рыба',cat:'Кошка',butterfly:'Бабочка',snail:'Улитка',bird:'Птица',mug:'Кружка',umbrella:'Зонт',key:'Ключ',envelope:'Конверт',kite:'Воздушный змей',glasses:'Очки',chair:'Стул',ladder:'Лестница',gift:'Подарок'}},
   t:{
     pctOf:({p,b})=>`Сколько составляет ${p} от ${b}?`,
     waAdd:({w,a,b})=>`${w.n} ${g(w,'собрал','собрала')} ${a} ${ruP(a,'значок','значка','значков')}, а потом ${g(w,'получил','получила')} ещё ${b}. Сколько значков у ${g(w,'него','неё')} теперь?`,
@@ -1437,29 +1469,29 @@ const simple=S=>!['שברים','עשרוניים','שורשים','שליליים
 /* ---- track a ---- */
 reg('a','תרגילים',S=>simple(S)&&opsOf(S).length>0,S=>{
   const D=S.D,lim=10**D-1,ops=opsOf(S),n=+pick([...S.counts]),par=S.ops.has('סוגריים')&&n>=3;
-  const c={int:true,pos:true,neg:false,dl:lim,max:1e6,md:1,leaf:()=>{const k=rdD(D);return{v:F(k),h:''+k}},mk:d=>({v:F(d),h:''+d})};
+  const c={int:true,pos:true,neg:false,tt:S.tt,dl:lim,max:1e6,md:1,leaf:()=>{const k=rdD(D);return{v:F(k),h:''+k}},mk:d=>({v:F(d),h:''+d})};
   for(let i=0;i<400;i++){const tp=par&&i<300,t=tp?rtree(n,ops):flat(n,ops);
     try{const v=assign(t,c),s=disp(t);if(tp&&!s.p)continue;return{m:s.h+' = '+Q,A:{k:'n',v,pos:true,wrong:ltr(t)},h:exH(t,s,v),s:exSteps(t)}}catch(e){if(e!==0)throw e}}
   throw 0},2);
 reg('a','תרגילים',S=>simple(S)&&S.ops.has('אחוזים'),S=>{const p=pick([10,20,25,50,75,5,15,30,40,60,80]),st=100/gcd(p,100),topV=Math.max(200,10**S.D-1),b=st*R(1,Math.max(1,Math.floor(topV/st)));
   return{t:T('pctOf',{p:m(p+'%'),pn:p,b:m(b)}),A:{k:'n',v:F(b*p/100),pos:true},h:'pctOf',s:pctS(p,b)}});
 const WA=[
-  {ops:['חיבור'],n:2,mk:D=>{const w=who(),a=rdD(D),b=rdD(D);return{t:T('waAdd',{w,a,b}),v:a+b,h:'wAdd',s:[`${a} + ${b} = ${a+b}`]}}},
-  {ops:['חיסור'],n:2,mk:D=>{const a=Math.max(rdD(D),3),b=R(1,a-1);return{t:T('waSub',{a,b}),v:a-b,h:'wSub',s:[`${a} ${MI} ${b} = ${a-b}`]}}},
-  {ops:['כפל'],n:2,mk:D=>{const a=R(2,Math.min(10**D-1,12)),b=rdD(D);return{t:T('waMul',{a,b}),v:a*b,h:'wMul',s:[`${b} × ${a} = ${a*b}`]}}},
-  {ops:['חילוק'],n:2,mk:D=>{const b=R(2,Math.min(10**D-1,12)),q=R(2,Math.max(2,Math.min(10**D-1,40)));return{t:T('waDiv',{n:b*q,b}),v:q,h:'wDiv',s:[`${b*q} ÷ ${b} = ${q}`]}}},
-  {ops:['חיבור','חיסור'],n:3,mk:D=>{const a=Math.max(rdD(D),5),b=R(1,a-1),c=rdD(D);return{t:T('waAddSub',{a,b,c}),v:a-b+c,h:'wSteps',s:[`${a} ${MI} ${b} = ${a-b}`,`${a-b} + ${c} = ${a-b+c}`]}}},
+  {ops:['חיבור'],n:2,mk:D=>{const w=who(),a=rd2(D),b=rd2(D);return{t:T('waAdd',{w,a,b}),v:a+b,h:'wAdd',s:[`${a} + ${b} = ${a+b}`]}}},
+  {ops:['חיסור'],n:2,mk:D=>{const a=Math.max(rdD(D),3),b=R(2,a-1);return{t:T('waSub',{a,b}),v:a-b,h:'wSub',s:[`${a} ${MI} ${b} = ${a-b}`]}}},
+  {ops:['כפל'],n:2,mk:(D,S)=>{const a=R(2,Math.min(10**D-1,S.tt?9:12)),b=rd2(D);return{t:T('waMul',{a,b}),v:a*b,h:'wMul',s:[`${b} × ${a} = ${a*b}`]}}},
+  {ops:['חילוק'],n:2,mk:(D,S)=>{const b=R(2,Math.min(10**D-1,S.tt?9:12)),q=R(2,Math.max(2,Math.min(10**D-1,40)));return{t:T('waDiv',{n:b*q,b}),v:q,h:'wDiv',s:[`${b*q} ÷ ${b} = ${q}`]}}},
+  {ops:['חיבור','חיסור'],n:3,mk:D=>{const a=Math.max(rdD(D),5),b=R(2,a-1),c=rd2(D);return{t:T('waAddSub',{a,b,c}),v:a-b+c,h:'wSteps',s:[`${a} ${MI} ${b} = ${a-b}`,`${a-b} + ${c} = ${a-b+c}`]}}},
   {ops:['חיסור','כפל'],n:3,mk:D=>{const w=who(),a=R(2,9),b=R(2,20),c=[20,50,100,200].find(x=>x>=a*b);return{t:T('waSubMul',{w,a,b,c}),v:c-a*b,mon:1,h:'wSteps',s:[`${a} × ${b} = ${a*b}`,`${c} ${MI} ${a*b} = ${c-a*b}`]}}},
-  {ops:['חיבור','כפל'],n:3,mk:D=>{const a=R(2,12),b=R(2,9),c=R(1,9);return{t:T('waAddMul',{a,b,c}),v:a*b+c,h:'wSteps',s:[`${a} × ${b} = ${a*b}`,`${a*b} + ${c} = ${a*b+c}`]}}},
-  {ops:['חיסור','חילוק'],n:3,mk:D=>{const w=who(),c=R(2,6),q=R(2,Math.max(2,Math.min(10**D-1,50))),b=R(1,Math.max(1,Math.min(10**D-1,50)));return{t:T('waSubDiv',{w,n:c*q+b,b,c}),v:q,mon:1,h:'wSteps',s:[`${c*q+b} ${MI} ${b} = ${c*q}`,`${c*q} ÷ ${c} = ${q}`]}}},
+  {ops:['חיבור','כפל'],n:3,mk:D=>{const a=R(2,12),b=R(2,9),c=R(2,9);return{t:T('waAddMul',{a,b,c}),v:a*b+c,h:'wSteps',s:[`${a} × ${b} = ${a*b}`,`${a*b} + ${c} = ${a*b+c}`]}}},
+  {ops:['חיסור','חילוק'],n:3,mk:D=>{const w=who(),c=R(2,6),q=R(2,Math.max(2,Math.min(10**D-1,50))),b=R(2,Math.max(2,Math.min(10**D-1,50)));return{t:T('waSubDiv',{w,n:c*q+b,b,c}),v:q,mon:1,h:'wSteps',s:[`${c*q+b} ${MI} ${b} = ${c*q}`,`${c*q} ÷ ${c} = ${q}`]}}},
   {ops:['אחוזים'],n:2,mk:D=>{const i=R(0,3),p=pick([10,20,25,50]),st=100/gcd(p,100),a=st*R(2,Math.max(2,Math.floor(Math.max(10**D-1,99)/st))),ds=a*p/100;
     return coin()?{t:T('waPct1',{i,a,p}),v:ds,mon:1,h:'pctOf',s:pctS(p,a)}:{t:T('waPct2',{i,a,p}),v:a-ds,mon:1,h:'disc',s:[...pctS(p,a),`${a} ${MI} ${ds} = ${a-ds}`]}}},
   {ops:['אחוזים'],n:2,mk:D=>{const p=pick([10,20,25,50,75]),st=100/gcd(p,100),n=st*R(1,Math.max(1,Math.floor(Math.min(Math.max(10**D-1,40),400)/st)));return{t:T('waPct3',{n,p}),v:n*p/100,h:'pctOf',s:pctS(p,n)}}}];
-reg('a','בעיות',S=>simple(S)&&WA.some(w=>w.ops.every(o=>S.ops.has(o))),S=>{let ws=WA.filter(w=>w.ops.every(o=>S.ops.has(o)));const c=ws.filter(w=>S.counts.has(''+w.n));if(c.length)ws=c;const r=pick(ws).mk(S.D);return{t:r.t,A:r.mon?monA(r.v):{k:'n',v:F(r.v),pos:true},h:r.h,s:r.s}},1.5);
+reg('a','בעיות',S=>simple(S)&&WA.some(w=>w.ops.every(o=>S.ops.has(o))),S=>{let ws=WA.filter(w=>w.ops.every(o=>S.ops.has(o)));const c=ws.filter(w=>S.counts.has(''+w.n));if(c.length)ws=c;const r=pick(ws).mk(S.D,S);return{t:r.t,A:r.mon?monA(r.v):{k:'n',v:F(r.v),pos:true},h:r.h,s:r.s}},1.5);
 reg('a','גאומטריה',top('היקף ושטח'),S=>{const L=S.D===1?9:20,v=R(0,5);
-  if(v===0){const a=R(2,L),b=R(2,L);return coin()?{t:T('rectP'),fig:figRect(a,b,''+a,''+b),A:cmA(2*(a+b)),h:'perim',s:[`2 × (${a} + ${b}) = 2 × ${a+b} = ${2*(a+b)}`]}:{t:T('rectA'),fig:figRect(a,b,''+a,''+b),A:cm2A(a*b),h:'areaR',s:[`${a} × ${b} = ${a*b}`]}}
-  if(v===1){const e=R(2,L);return coin()?{t:T('sqP'),fig:figRect(1,1,''+e,''+e),A:cmA(4*e),h:'perim',s:[`4 × ${e} = ${4*e}`]}:{t:T('sqA'),fig:figRect(1,1,''+e,''+e),A:cm2A(e*e),h:'areaR',s:[`${e} × ${e} = ${e*e}`]}}
-  if(v===2){const a=R(2,L),b=2*R(1,Math.floor(L/2));return{t:T('rtA'),fig:figPoly([[0,0],[b,0],[0,a]],[''+b,null,''+a],{right:0}),A:cm2A(a*b/2),h:'rtA',s:[`${b} × ${a} ÷ 2 = ${a*b} ÷ 2 = ${a*b/2}`]}}
+  if(v===0){const ar=coin(),a=R(2,L),b=R(2,ar&&S.tt&&a>9?9:L);return !ar?{t:T('rectP'),fig:figRect(a,b,''+a,''+b),A:cmA(2*(a+b)),h:'perim',s:[`2 × (${a} + ${b}) = 2 × ${a+b} = ${2*(a+b)}`]}:{t:T('rectA'),fig:figRect(a,b,''+a,''+b),A:cm2A(a*b),h:'areaR',s:[`${a} × ${b} = ${a*b}`]}}
+  if(v===1){const ar=coin(),e=R(2,ar&&S.tt?Math.min(9,L):L);return !ar?{t:T('sqP'),fig:figRect(1,1,''+e,''+e),A:cmA(4*e),h:'perim',s:[`4 × ${e} = ${4*e}`]}:{t:T('sqA'),fig:figRect(1,1,''+e,''+e),A:cm2A(e*e),h:'areaR',s:[`${e} × ${e} = ${e*e}`]}}
+  if(v===2){const a=R(2,L),b=2*R(1,Math.floor((S.tt&&a>9?9:L)/2));return{t:T('rtA'),fig:figPoly([[0,0],[b,0],[0,a]],[''+b,null,''+a],{right:0}),A:cm2A(a*b/2),h:'rtA',s:[`${b} × ${a} ÷ 2 = ${a*b} ÷ 2 = ${a*b/2}`]}}
   if(v===3){const a=R(3,L),b=R(3,L),c=R(Math.abs(a-b)+1,a+b-1);return{t:T('triP'),fig:figTri3(a,b,c),A:cmA(a+b+c),h:'perim',s:[`${a} + ${b} + ${c} = ${a+b+c}`]}}
   const a=R(2,L),b=R(2,L);return{t:T('rectSide',{P:2*(a+b)}),fig:figRect(a,b,''+a,'?'),A:cmA(b),h:'rectSide',s:[`${2*(a+b)} ÷ 2 = ${a+b}`,`${a+b} ${MI} ${a} = ${b}`]}});
 
@@ -1662,6 +1694,43 @@ reg('c','תרגילים',top('מרוכבים'),()=>{const a=R(-6,6),b=nz(-6,6),c
   const n=R(2,25),r=[[1,0],[0,1],[-1,0],[0,-1]][n%4];return{t:T('calc'),m:`i${sup(n)} = ${Q}`,A:{k:'p',f:'cx',v:[F(r[0]),F(r[1])]},h:'iPow',s:[`${n} = 4 · ${Math.floor(n/4)} + ${n%4}`,`i${sup(n)} = i${sup(n%4)} = ${cx(r[0],r[1])}`]}},.5);
 
 /* ---- settings model ---- */
+/* picture library for the picture mode: 10 x 7 notebook squares, one unit = one square. Each stroke is one line added by
+   one correct answer; strokes are in the order they are drawn, with the lines that give the picture away last.
+   g: group, so the wrong options in a guess are similar pictures (0 buildings, 1 vehicles, 2 nature, 3 animals, 4 objects) */
+const PC=(x,y,r)=>`M${+(x-r).toFixed(3)} ${y}A${r} ${r} 0 1 1 ${+(x+r).toFixed(3)} ${y}A${r} ${r} 0 1 1 ${+(x-r).toFixed(3)} ${y}`;
+const PS=(x,y,R)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.42:R;d+=(i?'L':'M')+(x+r*Math.cos(a)).toFixed(2)+' '+(y+r*Math.sin(a)).toFixed(2)}return d+'Z'};
+const PICS=[
+ {k:'house',g:0,s:['M2 7L8 7','M2 7L2 4','M8 7L8 4','M2 4L8 4','M3 7L3 5L4 5L4 7','M5.5 5L7 5L7 6L5.5 6Z','M2 4L5 1','M8 4L5 1','M6 2L6 1.4L7 1.4L7 3']},
+ {k:'tent',g:0,s:['M1 7L9 7','M2 7L5 2','M8 7L5 2','M5 3.5L4 7','M5 3.5L6 7','M2.9 5.5L.6 7','M7.1 5.5L9.4 7','M5 2L5 .2','M5 .2L6.6 .7L5 1.2']},
+ {k:'castle',g:0,s:['M.5 7L9.5 7','M1 7L1 1','M9 7L9 1','M3 3L7 3','M4 7L4 5A1 1 0 0 1 6 5L6 7','M3 1L3 3','M7 1L7 3','M2 3.2L2 4.2M8 3.2L8 4.2','M1 1L1 .4L1.5 .4L1.5 1L2.5 1L2.5 .4L3 .4L3 1','M7 1L7 .4L7.5 .4L7.5 1L8.5 1L8.5 .4L9 .4L9 1']},
+ {k:'lighthouse',g:0,s:['M1.5 7L8.5 7','M3.5 7L4.2 2.5','M6.5 7L5.8 2.5','M3.81 5L6.19 5','M4 3.8L6 3.8','M4.6 7L4.6 6L5.4 6L5.4 7','M3.8 2.5L6.2 2.5','M4.2 2.5L4.2 1.4L5.8 1.4L5.8 2.5','M4 1.4L5 .5L6 1.4','M3.9 1.9L2 1.4M6.1 1.9L8 1.4']},
+ {k:'car',g:1,s:['M1 5.5L9 5.5','M1 5.5L1 4','M9 5.5L9 4','M1 4L9 4','M5 4L5 5.5','M2.5 4L3.5 2.5','M3.5 2.5L6.5 2.5','M6.5 2.5L7.5 4','M5 2.5L5 4',PC(3,5.5,1),PC(7,5.5,1)]},
+ {k:'sailboat',g:1,s:['M1 5L9 5','M2.5 6.5L7.5 6.5','M1 5L2.5 6.5','M9 5L7.5 6.5','M5 5L5 .3','M.4 6.9Q1.1 6.5 1.8 6.9T3.2 6.9M6.8 6.9Q7.5 6.5 8.2 6.9T9.6 6.9','M4.8 1.8L1.8 4.5L4.8 4.5','M5.2 1.2L8.6 4.5L5.2 4.5','M5 .3L6.2 .7L5 1.1']},
+ {k:'rocket',g:1,s:['M4 5.5L4 2','M6 5.5L6 2','M4 5.5L6 5.5',PS(1.8,1.6,.45),'M4 4L3 6L4 5.5','M6 4L7 6L6 5.5',PS(8.2,3.8,.4),PC(5,3,.55),'M4.4 5.5L5 6.9L5.6 5.5','M4 2Q4 .8 5 0','M6 2Q6 .8 5 0']},
+ {k:'airplane',g:1,s:['M1.5 3L8 3','M1.5 4.2L8 4.2','M1.5 3L1.5 4.2','M8 3A.6 .6 0 0 1 8 4.2','M3 3.6L3.3 3.6M3.9 3.6L4.2 3.6M4.8 3.6L5.1 3.6M5.7 3.6L6 3.6M6.6 3.6L6.9 3.6','M1.5 4.2L.9 5L2 5L2.6 4.2','M4 4.2L5.4 6.4L6.4 6.4L6.2 4.2','M4.4 3L5.4 1.4L6.2 1.4L6.2 3','M1.5 3L1 1.2L2.2 1.2L3 3']},
+ {k:'bicycle',g:1,s:['M2.5 5L4.8 5','M2.5 5L4.2 2.8','M4.8 5L4.2 2.8','M4.2 2.8L6.8 2.8','M4.8 5L6.8 2.8','M6.8 2.8L7.5 5','M4.2 2.8L4.15 2.5M3.5 2.5L4.8 2.5','M6.8 2.8L6.6 1.8L7.6 1.6',PC(2.5,5,1.5),PC(7.5,5,1.5)]},
+ {k:'balloon',g:1,s:['M3.2 3.4A2.1 2.1 0 0 1 5 .2','M5 .2A2.1 2.1 0 0 1 6.8 3.4','M3.2 3.4L4.4 5','M6.8 3.4L5.6 5','M5 .2Q3.9 2.2 4.4 5','M5 .2Q6.1 2.2 5.6 5','M4.4 5L4.4 5.5M5.6 5L5.6 5.5','M4.4 5.5L5.6 5.5L5.6 6.6L4.4 6.6Z']},
+ {k:'tree',g:2,s:['M1 7L9 7','M4.5 5.8L4.5 7M5.5 5.8L5.5 7','M2 5.8L8 5.8','M2 5.8L3.8 4','M8 5.8L6.2 4','M3.8 4L3 4L4.3 2.4','M6.2 4L7 4L5.7 2.4','M4.3 2.4L3.6 2.4L5 .4','M5.7 2.4L6.4 2.4L5 .4']},
+ {k:'sun',g:2,s:['M5 1.4L5 .5','M5 5.6L5 6.5','M6.49 2.01L7.12 1.38','M6.49 4.99L7.12 5.62','M3.4 3.5A1.6 1.6 0 0 1 6.6 3.5','M2.9 3.5L2 3.5','M7.1 3.5L8 3.5','M3.51 4.99L2.88 5.62','M3.51 2.01L2.88 1.38','M6.6 3.5A1.6 1.6 0 0 1 3.4 3.5']},
+ {k:'flower',g:2,s:['M5 7L5 2.8','M5 5.6Q6.6 4.4 7.2 5.2Q6.2 6.3 5 5.6','M5 6.2Q3.4 5 2.8 5.8Q3.8 6.9 5 6.2',PC(5,2.3,.5),PC(5,1.2,.6),PC(6.046,1.96,.6),PC(5.647,3.19,.6),PC(4.353,3.19,.6),PC(3.954,1.96,.6)]},
+ {k:'mountains',g:2,s:['M.5 7L9.5 7','M.5 7L4 1.5','M4 1.5L6.09 4.78','M6.09 4.78L7 3.5','M7 3.5L9.5 7',PC(8.4,1.4,.6),'M1.4 1.4Q1.75 1 2.1 1.4Q2.45 1 2.8 1.4','M3.11 2.9L3.6 3.4L4 2.9L4.4 3.4L4.89 2.9','M6.5 4.2L6.75 4.5L7 4.2L7.25 4.5L7.5 4.2']},
+ {k:'moon',g:2,s:[PS(7.6,1.6,.5),'M8.6 2.6L8.6 3.2M8.3 2.9L8.9 2.9',PS(8.4,4.6,.45),PS(6.6,5.9,.35),'M5.34 6.2A2.834 2.834 0 0 1 5.34 .8','M7 3.5L7 3.9M6.8 3.7L7.2 3.7',PS(.9,.9,.4),'M5.34 .8A2.8 2.8 0 1 0 5.34 6.2']},
+ {k:'cactus',g:2,s:['M3.3 5.6L6.7 5.6','M3.6 5.6L4 7','M6.4 5.6L6 7','M4 7L6 7','M4.4 5.6L4.4 1.5','M5.6 5.6L5.6 1.5','M4.4 4.3L3.3 4.3Q2.7 4.3 2.7 3.7L2.7 2.6A.45 .45 0 0 1 3.6 2.6L3.6 3.5L4.4 3.5','M5.6 3.4L6.4 3.4L6.4 2.2A.45 .45 0 0 1 7.3 2.2L7.3 3.4Q7.3 4.2 6.5 4.2L5.6 4.2','M4.4 1.5A.6 .6 0 0 1 5.6 1.5','M5 2.4L5 2.8M5 3.6L5 4M5 4.8L5 5.2']},
+ {k:'fish',g:3,s:[PC(1.2,2.2,.2)+PC(.7,1.3,.28),PC(3,3.15,.22),'M4 2.25L4.9 1.2L5.6 2.45','M4.6 4.8L5 5.6L5.6 4.55','M3.8 2.35Q4.5 3.5 3.8 4.65','M8.8 2.2L8.8 4.8','M2 3.5Q4.5 .9 7 3.5','M7 3.5L8.8 2.2','M8.8 4.8L7 3.5','M2 3.5Q4.5 6.1 7 3.5']},
+ {k:'cat',g:3,s:['M5 1.7A2.3 2.3 0 0 0 5 6.3','M5 1.7A2.3 2.3 0 0 1 5 6.3',PC(4.1,3.6,.3)+PC(5.9,3.6,.3),'M4.7 4.4L5.3 4.4L5 4.8Z','M5 4.8Q4.7 5.3 4.2 5.1M5 4.8Q5.3 5.3 5.8 5.1','M3.9 4.6L2.2 4.3M3.9 4.95L2.2 5.15','M6.1 4.6L7.8 4.3M6.1 4.95L7.8 5.15','M3.2 2.6L3.3 .8L4.5 1.76','M6.8 2.6L6.7 .8L5.5 1.76']},
+ {k:'butterfly',g:3,s:['M4.85 1.15Q4.4 .4 3.9 .2M5.15 1.15Q5.6 .4 6.1 .2',PC(5,1.45,.35),'M5 1.8L5 5.8',PC(3.1,2.4,.35)+PC(6.9,2.4,.35),'M5 4Q2.2 4.1 2.5 5.9Q3.5 7 5 4.8','M5 2.4Q8 -.2 8.6 2.1Q8.5 4 5 3.8','M5 4Q7.8 4.1 7.5 5.9Q6.5 7 5 4.8','M5 2.4Q2 -.2 1.4 2.1Q1.5 4 5 3.8']},
+ {k:'snail',g:3,s:['M1 6.4L8.8 6.4','M8.8 6.4L7.2 5.42','M1 6.4Q1 5.1 2.2 5.1L3 4.6','M3 4.6A2.2 2.2 0 0 1 7.4 4.6','M7.4 4.6A1.8 1.8 0 0 1 3.8 4.6','M3.8 4.6A1.4 1.4 0 0 1 6.6 4.6','M6.6 4.6A1 1 0 0 1 4.6 4.6','M4.6 4.6A.6 .6 0 0 1 5.8 4.6','M1.8 5.15L1.3 3.9M2.3 5.1L2.4 3.8'+PC(1.3,3.75,.15)+PC(2.4,3.65,.15)]},
+ {k:'bird',g:3,s:['M1.5 6.5L8.5 6.5','M2.5 4Q4.6 6 7.1 3.3','M2.5 4Q4 2.6 6.1 2.9','M2.5 4L1 3.3L1.3 4.4L2.55 4.15','M3.6 3.7Q5 3 6 4.1Q4.6 4.6 3.6 3.7','M4.7 4.82L4.5 6.5M5.4 4.61L5.4 6.5',PC(6.9,2.5,.85),PC(7.1,2.3,.12),'M7.7 2.2L8.7 2.55L7.68 2.85']},
+ {k:'mug',g:4,s:['M2.5 6.2Q2.5 6.8 3.1 6.8L5.9 6.8Q6.5 6.8 6.5 6.2','M2.5 6.2L2.5 2','M6.5 6.2L6.5 2','M2.5 2L6.5 2','M2.5 2.7L6.5 2.7','M6.5 3Q8.4 3 8.4 4.4Q8.4 5.7 6.5 5.7','M6.5 3.7Q7.7 3.7 7.7 4.4Q7.7 5 6.5 5','M3.8 1.6Q3.4 1.1 3.8 .7Q4.2 .3 3.8 -.1','M5.2 1.6Q4.8 1.1 5.2 .7Q5.6 .3 5.2 -.1']},
+ {k:'umbrella',g:4,s:['M5 0L5 -.4','M5 6Q5 6.9 4.3 6.9Q3.6 6.9 3.6 6.2','M5 3.5L5 6','M5 0Q3.6 1.3 3.83 3.5','M5 0Q6.4 1.3 6.17 3.5','M3.83 3.5A1.2 1.2 0 0 1 6.17 3.5','M1.5 3.5A1.2 1.2 0 0 1 3.83 3.5','M6.17 3.5A1.2 1.2 0 0 1 8.5 3.5','M1.5 3.5A3.5 3.5 0 0 1 5 0','M5 0A3.5 3.5 0 0 1 8.5 3.5']},
+ {k:'key',g:4,s:['M3.74 3.1L9.2 3.1','M3.74 3.9L7 3.9','M4.5 3.5L6.5 3.5','M3.74 3.1A1.3 1.3 0 0 0 1.2 3.5','M1.2 3.5A1.3 1.3 0 0 0 3.74 3.9',PC(2.5,3.5,.5),'M7 3.9L7 4.9L7.7 4.9L7.7 4.4L8.4 4.4','M8.4 4.4L8.4 4.9L9.2 4.9L9.2 3.1']},
+ {k:'envelope',g:4,s:['M1.5 6L8.5 6','M1.5 6L1.5 1.5','M8.5 6L8.5 1.5','M1.5 1.5L8.5 1.5','M1.5 6L4.2 3.8','M8.5 6L5.8 3.8','M1.5 1.5L5 4.4L8.5 1.5','M5 5.2C4.2 4.7 4.4 4.1 5 4.45C5.6 4.1 5.8 4.7 5 5.2']},
+ {k:'kite',g:4,s:['M4.5 .2L4.5 5.2','M2.3 2.2L6.7 2.2','M4.5 .2L6.7 2.2','M6.7 2.2L4.5 5.2','M4.5 5.2L2.3 2.2','M2.3 2.2L4.5 .2','M4.5 5.2Q5.4 5.8 4.8 6.3Q4.2 6.8 5.2 7','M4.75 5.55L5.3 6M5.3 5.55L4.75 6M4.35 6.5L4.85 6.95M4.85 6.5L4.35 6.95','M4.5 5.2Q7.8 4.8 9.6 6.9']},
+ {k:'glasses',g:4,s:['M1.5 3.8L.3 3','M8.5 3.8L9.7 3','M4.5 3.8Q5 3.1 5.5 3.8','M2.2 3.3L2.6 2.9M6.2 3.3L6.6 2.9','M4.5 3.8A1.5 1.5 0 0 1 1.5 3.8','M8.5 3.8A1.5 1.5 0 0 1 5.5 3.8','M1.5 3.8A1.5 1.5 0 0 1 4.5 3.8','M5.5 3.8A1.5 1.5 0 0 1 8.5 3.8']},
+ {k:'chair',g:4,s:['M2.5 4.4L7.5 4.4','M2.5 5L7.5 5','M2.5 4.4L2.5 5M7.5 4.4L7.5 5','M2.8 5L2.8 7','M7.2 5L7.2 7','M3 4.4L3 1','M7 4.4L7 1','M3 1L7 1','M4.3 1L4.3 4.4M5.7 1L5.7 4.4']},
+ {k:'ladder',g:4,s:['M2.93 3.3L7.07 3.3','M2.83 4.4L7.17 4.4','M3.03 2.2L6.97 2.2','M2.73 5.5L7.27 5.5','M3.2 .3L2.6 7','M3.13 1.1L6.87 1.1','M2.64 6.6L7.36 6.6','M6.8 .3L7.4 7']},
+ {k:'gift',g:4,s:['M2 7L8 7','M2 7L2 3','M8 7L8 3','M1.6 2L1.6 3L8.4 3L8.4 2','M1.6 2L8.4 2','M4.6 2L4.6 7M5.4 2L5.4 7','M5 2Q3.2 .2 3.6 1.4Q3.9 2 5 2','M5 2Q6.8 .2 6.4 1.4Q6.1 2 5 2']}];
+
 /* one list of options for every level; a level is a preset that turns on its own options. Generators keep a family:
    a = whole positive numbers sized by digits, b = number types and signs, c = algebra and beyond. With simple numbers (whole, positive,
    no powers) arithmetic, percent and word problems come from family a, otherwise from family b */
@@ -1674,8 +1743,8 @@ const LV_OPS=[[...B4,'היקף ושטח'],['סוגריים','אחוזים'],['ח
   ['שתי משוואות בשני נעלמים','משוואה ריבועית','פישוט ביטויים','חוקי חזקות','חוקי שורשים','חזקות שליליות ושבריות','אי-שוויונות','פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות'],
   ['נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית','אינטגרלים','חקירת פונקציות','וקטורים','לוגריתמים','מרוכבים']];
 const OPS=LV_OPS.flat();
-const ANS=['בחירה מתוך 3','בחירה מתוך 5','חופשי'],RND=['10','20','30'],MODE=['שאלות ותרגילים','תשבץ'];
-const GR=[['types','סוג',TY,1,1],['digits','ספרות',DIG],['nums','סוגי מספרים',NUM,1],['sign','חיוביים או שליליים',SGN,1,1],['counts','כמות איברים',CNT,1,1],['ops','פעולות ונושאים',OPS,1],['answer','אופן מענה',ANS],['round','תרגילים בסבב',RND]];
+const ANS=['בחירה מתוך 3','בחירה מתוך 5','חופשי'],RND=['10','20','30'],MODE=['שאלות ותרגילים','תשבץ','השלמת צורות'],PIC=['2','4','6'],PM=MODE[2],GEO='גאומטריה';
+const GR=[['types','סוג',TY,1,1],['digits','ספרות',DIG],['nums','סוגי מספרים',NUM,1],['sign','חיוביים או שליליים',SGN,1,1],['counts','כמות איברים',CNT,1,1],['ops','פעולות ונושאים',OPS,1],['answer','אופן מענה',ANS],['round','תרגילים בסבב',RND],['pics','תמונות בסבב',PIC]];
 /* each level turns on all of its own options */
 const PRE=[
   {types:['תרגילים','בעיות','גאומטריה'],digits:DIG[1],nums:['שלמים'],sign:['חיוביים'],counts:['2','3','4'],ops:LV_OPS[0],answer:ANS[0]},
@@ -1684,14 +1753,14 @@ const PRE=[
   {types:TY,digits:DIG[3],nums:['שלמים'],sign:SGN,counts:CNT,ops:LV_OPS[3],answer:ANS[1]},
   {types:['תרגילים','בעיות','גאומטריה'],digits:DIG[3],nums:['שלמים'],sign:['חיוביים'],counts:CNT,ops:LV_OPS[4],answer:ANS[1]}];
 const XL=3;/* crossword needs plain arithmetic: levels from XL up have none */
-const preset=(l,round)=>{const p=JSON.parse(JSON.stringify(PRE[l]));p.round=RND.includes(round)?round:'10';return p};
+const preset=(l,round,pics)=>{const p=JSON.parse(JSON.stringify(PRE[l]));p.round=RND.includes(round)?round:'10';p.pics=PIC.includes(pics)?pics:PIC[0];return p};
 /* settings saved before the tracks were merged: the old track and level map to the level that now holds them */
 const OLDL={a:[0,0,1,1,1],b:[2,2,2,2,3],c:[3,3,3,4,4]};
-const fixM=s=>{if(s&&s.sel){if(s.t!==undefined){s.l=(OLDL[s.t]||[])[s.l]??0;s.sel=preset(s.l,s.sel.round);delete s.t}
-  s.mode=MODE.includes(s.mode)?s.mode:MODE.includes(s.sel.mode)?s.sel.mode:MODE[0];delete s.sel.mode;if(s.l>=XL)s.mode=MODE[0]}return s};
+const fixM=s=>{if(s&&s.sel){if(s.t!==undefined){s.l=(OLDL[s.t]||[])[s.l]??0;s.sel=preset(s.l,s.sel.round,s.sel.pics);delete s.t}
+  s.mode=MODE.includes(s.mode)?s.mode:MODE.includes(s.sel.mode)?s.sel.mode:MODE[0];delete s.sel.mode;if(!PIC.includes(s.sel.pics))s.sel.pics=PIC[0];if(s.l>=XL&&s.mode===MODE[1])s.mode=MODE[0]}return s};
 const norm=sel=>JSON.stringify(GR.map(([id,,o,multi])=>multi?o.filter(x=>sel[id].includes(x)):sel[id]));
 const sets=s=>{const sg=s.sel.sign||[],nums=new Set(s.sel.nums||[]);if(sg.includes('שליליים'))nums.add('שליליים');
-  return{types:new Set(s.sel.types),counts:new Set(s.sel.counts),ops:new Set(s.sel.ops),nums,no:sg.includes('שליליים')&&!sg.includes('חיוביים'),D:DIGN[s.sel.digits]||1,k:s.sel.answer===ANS[0]?3:s.sel.answer===ANS[1]?5:0}};
+  return{types:new Set(s.mode===PM?s.sel.types.filter(x=>x!==GEO):s.sel.types),counts:new Set(s.sel.counts),ops:new Set(s.sel.ops),nums,no:sg.includes('שליליים')&&!sg.includes('חיוביים'),tt:s.l===0,D:DIGN[s.sel.digits]||1,k:s.sel.answer===ANS[0]?3:s.sel.answer===ANS[1]?5:0}};
 const elig=s=>{const S=sets(s);return G.filter(x=>S.types.has(x.type)&&x.need(S))};
 const valid=s=>!!(s&&PRE[s.l]&&s.sel&&GR.every(([id,,o,multi])=>multi?Array.isArray(s.sel[id])&&s.sel[id].every(x=>o.includes(x)):o.includes(s.sel[id])||id==='digits'&&s.sel[id]===''));
 const KEY='mathPractice.v1';
@@ -1706,8 +1775,8 @@ const goto=id=>{clr();['set','play','sum'].forEach(x=>{$(x).hidden=x!==id});wind
 const rSet=()=>{const L=LD();
   $('mode').innerHTML=MODE.map(m=>`<button type="button" class="tb md" data-m="${m}" aria-pressed="${st.mode===m}"${m===MODE[1]&&st.l>=XL?' disabled':''}><b>${O(m)}</b></button>`).join('');
   $('lvl').innerHTML=L.lv.map((n,i)=>`<button type="button" class="lv" data-l="${i}" aria-pressed="${st.l===i}" aria-label="${n}"${i>=XL&&st.mode===MODE[1]?' disabled':''}><span class="bars" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j<=i?'f':''}" style="height:${6+j*2.5}px"></i>`).join('')}</span><span>${n}</span></button>`).join('');
-  /* every option the game mode can use is shown; crossword uses only digits, signs and the four operations */
-  const xm=xwOn(),off=offOf(),vis=(id,o)=>!xm||(XU[id]||[]).includes(o);
+  /* every option the game mode can use is shown (see shown) */
+  const xm=xwOn(),off=offOf(),vis=shown;
   $('groups').innerHTML=GR.map(([id,lab,all,multi])=>[id,lab,all.filter(o=>vis(id,o)),multi]).filter(g=>g[2].length).map(([id,lab,opts,multi])=>`<div class="grp${opts.every(o=>off.has(id+'|'+o))?' off':''}"><h3>${O(lab)}</h3><div class="chips">${opts.map(o=>{const on=multi?st.sel[id].includes(o):st.sel[id]===o;return`<button type="button" class="chip" data-g="${id}" data-o="${o}" aria-pressed="${on}"${off.has(id+'|'+o)?' disabled':''}>${O(o)}</button>`}).join('')}</div></div>`).join('');
   const ok=canGo();$('go').disabled=!ok;$('warn').hidden=ok;$('warn').textContent=xm?UI('xwWarn'):UI('warn');
   $('resume').hidden=!(rd&&!rd.over&&rd.cfg===cfgKey());
@@ -1717,18 +1786,18 @@ $('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.lang){setLang(b.dataset.lang);return}
   if(b.disabled)return;
   if(b.dataset.m){st.mode=b.dataset.m;fsel=`[data-m="${st.mode}"]`}
-  else if(b.dataset.l){st.l=+b.dataset.l;st.sel=preset(st.l,st.sel.round);st.cut=[];fsel=`[data-l="${st.l}"]`}
+  else if(b.dataset.l){st.l=+b.dataset.l;st.sel=preset(st.l,st.sel.round,st.sel.pics);st.cut=[];fsel=`[data-l="${st.l}"]`}
   else if(b.dataset.g){const id=b.dataset.g,o=b.dataset.o,gd=GR.find(x=>x[0]===id);
-    if(gd[3]){const a=st.sel[id],i=a.indexOf(o),off=offOf();if(i>=0){if(gd[4]&&a.filter(x=>!off.has(id+'|'+x)).length===1)return;a.splice(i,1)}else a.push(o)}else st.sel[id]=o;
+    if(gd[3]){const a=st.sel[id],i=a.indexOf(o),off=offOf();if(i>=0){if(gd[4]&&a.filter(x=>shown(id,x)&&!off.has(id+'|'+x)).length===1)return;a.splice(i,1)}else a.push(o)}else st.sel[id]=o;
     fsel=`[data-g="${id}"][data-o="${o}"]`}
   else if(b.id==='go'){start();return}
-  else if(b.id==='resume'){goto('play');if(rd.xw)showXW();else if(rd.lg!==LG)nq();return}
+  else if(b.id==='resume'){goto('play');if(rd.xw)showXW();else if(rd.lg!==LG){if(rd.pm&&rd.pm.done)picLang();else nq()}return}
   else return;
   prune();save();const kb=b.matches(':focus-visible');rSet();if(kb&&fsel){const n=$('set').querySelector(fsel);if(n)n.focus()}});
 
 const start=()=>{const xm=xwOn();rd={cfg:cfgKey(),S:sets(st),gens:xm?[]:elig(st),i:0,ok:0,n:+st.sel.round,over:false,last:''};
   if(xm){if(!opsOf(rd.S).length)return;rd.xw=makeXW(rd.S,xCols(rd.S));rd.n=rd.xw.bl.length;goto('play');showXW();return}
-  if(!rd.gens.length)return;goto('play');nq()};
+  if(!rd.gens.length)return;if(st.mode===PM){rd.n=+st.sel.pics;rd.pm={n:rd.n,k:0,used:[]};picLoad()}goto('play');nq()};
 /* the next question: never the same question as the last one, and never the same kind (generator, story, method) when the options allow
    another kind; among a few random candidates, the kind seen longest ago in this round wins, so kinds take turns */
 const genQ=()=>{const{gens,S}=rd,tot=gens.reduce((s,x)=>s+x.w,0),seen=rd.seen||(rd.seen={}),cs=[],fresh=c=>!c.rp&&c.kd!==rd.kd;
@@ -1745,6 +1814,7 @@ const alignFig=()=>{const sv=$('qf').firstElementChild;if(!sv||sv.tagName.toLowe
   let dx=md(p.left+.5-(r.left-vb.x)),dy=md(p.top+.5-(r.top-vb.y));
   const cx=r.left+(b.x-vb.x)+b.width/2,want=f.left+f.width/2;if(Math.abs(cx+dx-GC-want)<Math.abs(cx+dx-want))dx-=GC;if(dy>GC/2)dy-=GC;
   sv.style.transform=`translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)`};
+const SM=h=>`<svg class="smi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9.5v.01M15 9.5v.01" stroke-width="2.8"/><path d="${h?'M8 14.5c1 1.4 2.3 2 4 2s3-.6 4-2':'M8 16.5c1-1.4 2.3-2 4-2s3 .6 4 2'}"/></svg>`;
 const plain=h=>h.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
 const KD={bs:'⌫','-':MI},KL={bs:'kbs','-':'kmi','/':'ksl','.':'kdot'};
 const kpH=()=>`<div class="kp" dir="ltr">${['1','2','3','bs','4','5','6','/','7','8','9','-','.','0'].map(k=>`<button type="button" class="k" data-k="${k}"${KL[k]?` aria-label="${UI(KL[k])}"`:''}>${KD[k]||k}</button>`).join('')}<button type="button" class="k go" data-k="ok">${UI('check')}</button></div>`;
@@ -1760,24 +1830,31 @@ const freeHTML=A=>{const s=t=>`<span>${t}</span>`;
   }};
 const paintF=()=>{$('free').querySelectorAll('.fld').forEach((f,i)=>{f.textContent=(rd.buf[i]||'').replace('-',MI);f.classList.toggle('act',i===rd.act&&!rd.ans)})};
 const fit=()=>{const el=$('qm');if(!el.innerHTML)return;el.style.fontSize='';el.classList.remove('wrap');let s=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&s>18){s-=2;el.style.fontSize=s+'px'}if(el.scrollWidth>el.clientWidth+1)el.classList.add('wrap')};
-const head=()=>{if(rd.xw){const p=rd.xw.pl.filter(t=>t!=null).length;$('pnum').innerHTML=UI('xwPl')(p,rd.n);$('pscore').innerHTML=rd.ans?UI('sc')(rd.ok):'';$('pfill').style.width=(p/rd.n*100)+'%';return}
+const head=()=>{if(rd.pm){const pm=rd.pm,t=PICS[pm.p].s.length;$('pnum').innerHTML=UI('pPic')(Math.min(pm.k+1,pm.n),pm.n);$('pscore').innerHTML=UI('sc')(rd.ok);$('pfill').style.width=((pm.k+(pm.done?1:pm.d/t))/pm.n*100)+'%';return}
+  if(rd.xw){const p=rd.xw.pl.filter(t=>t!=null).length;$('pnum').innerHTML=UI('xwPl')(p,rd.n);$('pscore').innerHTML=rd.ans?UI('sc')(rd.ok):'';$('pfill').style.width=(p/rd.n*100)+'%';return}
   $('pnum').innerHTML=UI('ex')(Math.min(rd.i+(rd.ans?0:1),rd.n),rd.n);$('pscore').innerHTML=UI('sc')(rd.ok);$('pfill').style.width=(rd.i/rd.n*100)+'%'};
-const nq=()=>{clr();if(rd.i>=rd.n){summary();return}
-  xMode(false);nReset();rd.lg=LG;const q=rd.q=genQ(),A=q.A;rd.ans=false;rd.buf=['',''];rd.act=0;head();
+const nq=()=>{clr();const pm=rd.pm;if(pm&&pm.done){pm.k++;if(pm.k<pm.n)picLoad()}
+  if(pm?pm.k>=pm.n:rd.i>=rd.n){summary();return}
+  xMode(false);nReset();rd.lg=LG;$('pbox').hidden=!pm;
+  if(pm){picDraw();gRender();gUI()}
+  const q=rd.q=genQ(),A=q.A;rd.ans=false;rd.buf=['',''];rd.act=0;head();
   $('qt').innerHTML=q.t||'';$('qt').classList.toggle('big',!q.m&&!q.fig);$('qm').innerHTML=q.m||'';$('qf').innerHTML=q.fig||'';
   $('hintb').hidden=![].concat(q.h||[]).length;$('hintb').setAttribute('aria-expanded',false);$('hint').hidden=true;$('hint').innerHTML='';$('sol').hidden=true;$('sol').innerHTML='';
-  $('fb').hidden=true;$('next').hidden=true;
+  $('fb').hidden=true;$('gfb').hidden=true;$('next').hidden=true;
   const k=rd.S.k||(A.k==='s'?5:0);
   if(k){const o=rd.opts=makeChoices(A,k),short=o.every(x=>plain(fmtA(A,x)).length<=9);
     $('choices').className=k===5&&short?'two':'';
     $('choices').innerHTML=o.map((x,i)=>`<button type="button" class="ch" data-i="${i}"><span class="m" dir="ltr">${fmtA(A,x)}</span></button>`).join('');$('free').innerHTML=''}
   else{rd.opts=null;$('choices').innerHTML='';$('free').innerHTML=`<div class="frow" dir="ltr">${freeHTML(A)}</div>${kpH()}`;paintF()}
   requestAnimationFrame(()=>{fit();alignFig()})};
-const done=good=>{rd.ans=true;if(good)rd.ok++;rd.i++;const A=rd.q.A,fb=$('fb');
-  fb.className='fb '+(good?'ok':'bad');fb.innerHTML=good?UI('ok'):`${UI('bad')} <span class="m" dir="ltr">${fmtA(A,A.v)}</span>`;fb.hidden=false;head();
+const done=good=>{rd.ans=true;if(good)rd.ok++;rd.i++;const A=rd.q.A,fb=$('fb'),pm=rd.pm,rev=good&&pm?picHit():null;
+  fb.className='fb '+(good?'ok':'bad');fb.innerHTML=good?SM(1)+UI('ok'):`${SM(0)}${UI('bad')} <span class="m" dir="ltr">${fmtA(A,A.v)}</span>`;fb.hidden=false;head();
+  /* the guess result gets its own message: the answer can be right while the guess is wrong */
+  if(rev){const g=$('gfb');g.className='fb '+rev;g.innerHTML=SM(rev==='ok')+(rev==='ok'?UI('gOk')(pName(pm.p)):UI('gBad')(pName(pm.out[pm.out.length-1])));g.hidden=false}
   if(!good&&rd.q.s&&rd.q.s.length){$('sol').innerHTML=`<h3>${UI('solH')}</h3>`+solR(rd.q.s);$('sol').hidden=false}
-  const nx=$('next');nx.textContent=rd.i>=rd.n?UI('toSum'):UI('next');nx.classList.toggle('auto',good);nx.hidden=false;nx.focus({preventScroll:true});if(!good)requestAnimationFrame(()=>nx.scrollIntoView({block:'nearest',behavior:'smooth'}));
-  if(good)tmr=setTimeout(()=>{tmr=0;nq()},2000)};
+  /* a revealed guess waits for the Next button, so the result can be read */
+  const nx=$('next'),auto=good&&!rev;nx.textContent=pm&&pm.done?(pm.k+1>=pm.n?UI('toSum'):UI('pNext')):!pm&&rd.i>=rd.n?UI('toSum'):UI('next');nx.classList.toggle('auto',auto);nx.hidden=false;nx.focus({preventScroll:true});if(!auto)requestAnimationFrame(()=>nx.scrollIntoView({block:'nearest',behavior:'smooth'}));
+  if(auto)tmr=setTimeout(()=>{tmr=0;nq()},2000)};
 const pickC=i=>{if(rd.ans)return;const A=rd.q.A,good=same(A,rd.opts[i],A.v),bs=[...$('choices').children];
   bs.forEach((x,j)=>{x.disabled=true;if(same(A,rd.opts[j],A.v))x.classList.add('ok')});if(!good)bs[i].classList.add('bad');done(good)};
 const parseN=s=>{let r;if((r=s.match(/^(-?)(\d+)\/(\d+)$/))){if(+r[3]===0)return null;return F((r[1]?-1:1)*+r[2],+r[3])}
@@ -1794,13 +1871,54 @@ const press=k=>{if(rd.ans)return;if(k==='ok'){submitF();return}let s=rd.buf[rd.a
   else if(k==='/'){if(!s.includes('/')&&/\d$/.test(s))s+='/'}
   else if(/^\d$/.test(k)&&s.replace(/\D/g,'').length<9)s+=k;
   rd.buf[rd.act]=s;if(!$('fb').classList.contains('ok')&&!$('fb').classList.contains('bad'))$('fb').hidden=true;paintF()};
-const summary=()=>{rd.over=true;const L=LD();$('sok').textContent=rd.ok;$('sof').textContent=L.ui.outOf(rd.ok,rd.n);$('spct').textContent=L.ui.pct(Math.round(rd.ok/rd.n*100));$('sstk').textContent=L.lv[st.l];goto('sum')};
+const summary=()=>{rd.over=true;const L=LD(),n=rd.pm?rd.i:rd.n;$('sok').textContent=rd.ok;$('sof').textContent=L.ui.outOf(rd.ok,n);$('spct').textContent=n?L.ui.pct(Math.round(rd.ok/n*100)):'';$('sstk').textContent=L.lv[st.l];goto('sum')};
+
+/* ---- picture mode: every correct answer adds one line to a picture; the player guesses the picture from four options at any time ---- */
+/* the next picture: one not seen on this device yet (all seen: start over), with three wrong options from its own group first */
+const picLoad=()=>{const pm=rd.pm,used=pm.used||(pm.used=[]),all=PICS.map((_,i)=>i);let seen=(Array.isArray(st.seen)?st.seen:[]).filter(k=>PICS.some(p=>p.k===k));
+  let pool=all.filter(i=>!seen.includes(PICS[i].k)&&!used.includes(i));if(!pool.length){seen=[];pool=all.filter(i=>!used.includes(i))}if(!pool.length)pool=all;
+  const p=pick(pool),g=PICS[p].g;used.push(p);seen.push(PICS[p].k);st.seen=seen;save();
+  const near=shuffle(all.filter(i=>i!==p&&PICS[i].g===g)),far=shuffle(all.filter(i=>PICS[i].g!==g));
+  Object.assign(pm,{p,d:0,out:[],done:false,opts:shuffle([p,...near,...far].slice(0,4))})};
+const pName=p=>(UI('pn')||{})[PICS[p].k]||LANGS.he.ui.pn[PICS[p].k];
+const thumb=p=>`<svg class="th" viewBox="-0.5 -0.5 11 8" aria-hidden="true">${PICS[p].s.map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+/* draws the lines so far; lines from index a on are drawn with the pen, one after the other */
+const picDraw=a=>{const pm=rd.pm;
+  $('pic').innerHTML='<rect class="pfr" x="-.5" y="-.5" width="11" height="8" rx=".3"/>'+PICS[pm.p].s.slice(0,pm.d).map((d,i)=>{const an=a!=null&&i>=a;
+    return d.split(/(?=M)/).map(s=>`<path class="pk${an?' new':''}" d="${s}" pathLength="1"${an&&i>a?` style="animation-delay:${((i-a)*.18).toFixed(2)}s"`:''}/>`).join('')}).join('');
+  requestAnimationFrame(alignPic)};
+/* the picture sits on the notebook grid like the drawings of the questions (see alignFig) */
+const alignPic=()=>{const sv=$('pic');if(!rd||!rd.pm||$('pbox').hidden||$('play').hidden)return;sv.style.transform='';
+  const r=sv.getBoundingClientRect(),vb=sv.viewBox.baseVal,s=r.width/vb.width;if(Math.abs(s-GC)>.5)return;
+  const p=$('play').getBoundingClientRect(),md=v=>((v%GC)+GC)%GC;let dx=md(p.left+.5-(r.left-vb.x*s)),dy=md(p.top+.5-(r.top-vb.y*s));if(dx>GC/2)dx-=GC;if(dy>GC/2)dy-=GC;
+  sv.style.transform=`translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)`};
+/* the guess unlocks after GMIN correct answers on the picture. A pick is locked in until the next correct answer reveals it:
+   the right one completes the picture, a wrong one is crossed out and the player can pick again. Lines are never taken away */
+const GMIN=4;
+const gRender=()=>{const pm=rd.pm,lock=pm.done||pm.pend!=null;$('gopts').innerHTML=pm.opts.map(p=>{const no=pm.out.includes(p),ok=pm.done&&p===pm.p,sel=pm.pend===p;
+  return`<button type="button" class="gop${no?' no':''}${ok?' ok':''}${sel?' sel':''}${lock&&!no&&!ok&&!sel?' lk':''}" data-p="${p}" aria-pressed="${sel}"${no||lock?' disabled':''}>${thumb(p)}<span>${pName(p)}</span></button>`}).join('')};
+/* opening the guess panel stops the move to the next question, so the panel stays until the player closes it */
+const gOpen=o=>{$('guess').hidden=!o;$('gb').setAttribute('aria-expanded',o);if(o){if(tmr){clr();$('next').classList.remove('auto')}requestAnimationFrame(()=>$('guess').scrollIntoView({block:'nearest',behavior:'smooth'}))}};
+/* the Guess button is grayed out until GMIN correct answers; the panel says when a pick waits or when every line is drawn */
+const gUI=()=>{const pm=rd.pm,b=$('gb'),full=pm.d>=PICS[pm.p].s.length;b.hidden=pm.done;b.disabled=pm.d<GMIN;if(b.disabled||pm.done)gOpen(false);
+  const s=pm.done?'':pm.pend!=null?UI('gWait'):full?UI('pDone'):'',m=$('gmsg');m.textContent=s;m.hidden=!s};
+/* a correct answer adds a line (while lines are left) and reveals the pick waiting for it */
+const picHit=()=>{const pm=rd.pm,n=PICS[pm.p].s.length,a=pm.d;if(pm.d<n)pm.d++;let rev=null;
+  if(pm.pend!=null){const p=pm.pend;pm.pend=null;if(p===pm.p){pm.done=true;pm.d=n;rev='ok'}else{pm.out.push(p);rev='bad'}}
+  if(pm.d>a)picDraw(a);gRender();gUI();if(!pm.done&&pm.d>=n&&a<n)gOpen(true);return rev};
+const gPick=p=>{const pm=rd.pm;if(!pm||pm.done||pm.pend!=null||pm.d<GMIN||pm.out.includes(p))return;pm.pend=p;gRender();gUI()};
+/* after a language change, a guessed picture keeps its screen in the new language */
+const picLang=()=>{const pm=rd.pm;rd.lg=LG;gRender();head();$('fb').innerHTML=SM(1)+UI('ok');$('gfb').innerHTML=SM(1)+UI('gOk')(pName(pm.p));$('next').textContent=pm.k+1>=pm.n?UI('toSum'):UI('pNext')};
+$('pbox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!rd||!rd.pm)return;if(b.id==='gb')gOpen($('guess').hidden);else if(b.dataset.p)gPick(+b.dataset.p)});
 
 /* ---- crossword ---- */
 const xwOn=()=>st.mode===MODE[1]&&st.l<XL;
+/* the options a game mode shows: crossword uses only digits, signs and the four operations; the picture mode counts pictures
+   instead of exercises and has no geometry */
+const shown=(id,o)=>xwOn()?(XU[id]||[]).includes(o):st.mode===PM?id!=='round'&&!(id==='types'&&o===GEO):id!=='pics';
 /* options that cannot change the round, given the other choices: shown faded, locked and unchecked (see prune) */
 const XU={digits:DIG,sign:SGN,ops:B4},CU=['פישוט ביטויים','חוקי חזקות','טריגונומטריה','נגזרות','אינטגרלים'],EQ=['משוואה בנעלם אחד','שתי משוואות בשני נעלמים','משוואה ריבועית'];
-const offOf=()=>{const s=st.sel,T=new Set(s.types),off=new Set(),K=(id,x)=>id+'|'+x,S=sets(st);
+const offOf=()=>{const s=st.sel,S=sets(st),T=S.types,off=new Set(),K=(id,x)=>id+'|'+x;
   /* crossword: only digits, signs and the four operations are shown; digits size positive numbers only, and only negatives allow + and − alone */
   if(xwOn()){if(S.nums.has('שליליים'))DIG.forEach(x=>off.add(K('digits',x)));if(S.no)['כפל','חילוק'].forEach(x=>off.add(K('ops',x)));return off}
   const b={types:T,counts:new Set(CNT),ops:new Set(),nums:new Set(),D:1,k:3};
@@ -1821,7 +1939,7 @@ const offOf=()=>{const s=st.sel,T=new Set(s.types),off=new Set(),K=(id,x)=>id+'|
 /* a shown option that turns faded is unchecked; once it can change the round again it comes back as the level has it.
    Unchecking can fade other options and bring others back, so this runs until nothing changes. A group that needs a choice
    (digits, signs, counts) and has none of its live options checked gets the level's live options. Hidden options are left alone */
-const prune=()=>{const s=st.sel,p=PRE[st.l],cut=new Set(Array.isArray(st.cut)?st.cut:[]),xm=xwOn(),vis=(id,o)=>!xm||(XU[id]||[]).includes(o);
+const prune=()=>{const s=st.sel,p=PRE[st.l],cut=new Set(Array.isArray(st.cut)?st.cut:[]),vis=shown;
   for(let n=0;n<12;n++){const off=offOf();let ch=false;
     const on=(id,o,multi)=>multi?s[id].includes(o):s[id]===o,lv=(id,o,multi)=>multi?p[id].includes(o):p[id]===o,set=(id,o,multi,v)=>{if(on(id,o,multi)===v)return;ch=true;
       if(multi){if(v)s[id].push(o);else s[id].splice(s[id].indexOf(o),1)}else s[id]=v?o:''};
@@ -1835,7 +1953,7 @@ const canGo=()=>xwOn()?xCfg(sets(st)).ops.length>0:elig(st).length>0;
 const xf=v=>v<0?MI+(-v):''+v;
 let supp=false,dg=null,asr=0;
 const xMode=on=>{$('play').classList.toggle('xwm',on);$('sheet').classList.toggle('xwm',on);$('ans').classList.toggle('xwm',on);
-  ['qt','qm','qf','tools','choices','free'].forEach(id=>{$(id).hidden=on});['xw','xhint','xbank'].forEach(id=>{$(id).hidden=!on});$('xask').hidden=true;if(on)['hintb','hint','sol','notes'].forEach(id=>{$(id).hidden=true})};
+  ['qt','qm','qf','tools','choices','free'].forEach(id=>{$(id).hidden=on});['xw','xhint','xbank'].forEach(id=>{$(id).hidden=!on});$('xask').hidden=true;if(on)['hintb','hint','sol','notes','pbox','gfb'].forEach(id=>{$(id).hidden=true})};
 const sizeXW=()=>{const X=rd&&rd.xw;if(!X||$('play').hidden)return;
   const s=Math.max(24,Math.min(60,Math.floor(($('sheet').clientWidth-4)/X.W))),g=$('xw').style,fz=n=>Math.max(10,Math.min(s*.5,(s-8)/(.6*n)))+'px';
   g.setProperty('--w',X.W);g.setProperty('--cs',s+'px');g.setProperty('--cf',s*.5+'px');
@@ -1858,7 +1976,7 @@ const renderXW=fs=>{const X=rd.xw,placed=new Set(X.pl.filter(t=>t!=null));
   $('xbank').innerHTML=X.tiles.map((v,t)=>placed.has(t)?`<span class="tl gone" aria-hidden="true">${xf(v)}</span>`:`<button type="button" class="tl" data-t="${t}" aria-pressed="${X.sel===t}">${xf(v)}</button>`).join('');
   xUI();head();sizeXW();
   if(fs){const n=document.querySelector(fs);if(n&&!n.disabled)n.focus({preventScroll:true})}};
-const fbXW=foc=>{const fb=$('fb'),all=rd.ok===rd.n;fb.className='fb '+(all?'ok':'bad');fb.textContent=all?UI('xwAll'):UI('xwRes')(rd.ok,rd.n);fb.hidden=false;
+const fbXW=foc=>{const fb=$('fb'),all=rd.ok===rd.n;fb.className='fb '+(all?'ok':'bad');fb.innerHTML=SM(all)+(all?UI('xwAll'):UI('xwRes')(rd.ok,rd.n));fb.hidden=false;
   const nx=$('next');nx.textContent=UI('toSum');nx.classList.remove('auto');nx.hidden=false;if(foc)nx.focus({preventScroll:true})};
 const showXW=()=>{xMode(true);rd.q=null;rd.lg=LG;$('fb').hidden=$('next').hidden=true;renderXW();if(rd.xw.done)fbXW(false)};
 /* a full grid with a mistake asks: fix it yourself, or show the answers; the score counts the final result */
@@ -1867,7 +1985,7 @@ const xUI=()=>{const X=rd.xw,ask=X.st==='ask',fix=X.st==='fix',fb=$('fb');
   $('xhint').textContent=UI(fix?'xwFixing':'xwHint');$('xhint').classList.toggle('bad',fix);
   $('xhint').hidden=$('xbank').hidden=X.done||ask;$('xask').hidden=X.done||!(ask||fix);$('xfix').hidden=!ask;
   if(X.done)return;$('next').hidden=true;const still=fix&&X.mv&&xFull(X)&&xRight(X)<X.bl.length;
-  if(ask||still){fb.className='fb bad';fb.textContent=UI(ask?'xwErr':'xwStill');fb.hidden=false}else fb.hidden=true};
+  if(ask||still){fb.className='fb bad';fb.innerHTML=SM(0)+UI(ask?'xwErr':'xwStill');fb.hidden=false}else fb.hidden=true};
 const xReveal=()=>{const X=rd.xw;X.done=true;X.st=null;X.sel=null;rd.ans=true;rd.ok=xRight(X);rd.i=rd.n;renderXW();fbXW(true)};
 const checkXW=()=>{const X=rd.xw;if(X.done||X.st==='ask'||!xFull(X))return;
   if(xRight(X)===X.bl.length){xReveal();return}
@@ -1908,8 +2026,9 @@ document.addEventListener('pointercancel',e=>{if(dg&&e.pointerId===dg.id)xEnd(fa
 
 /* crossword generator: random interlocking lines "a op b = c" on a lattice of number cells */
 const xCfg=S=>{const ops=opsOf(S);
-  if(S.nums.has('שליליים')){const neg=S.nums.has('שליליים'),no=!!S.no;return{ops:no?ops.filter(o=>o==='+'||o==='−'):ops,lim:12,cap:200,neg,no,L:neg?4:3,sm:()=>R(1,12),dv:()=>R(2,12)}}
-  const D=S.D,cap=[0,99,999,9999,99999][D];return{ops,lim:10**D-1,cap,neg:false,L:(''+cap).length,sm:()=>rdD(D),dv:()=>Math.max(2,rdD(Math.min(D,2)))}};
+  if(S.nums.has('שליליים')){const neg=S.nums.has('שליליים'),no=!!S.no;return{ops:no?ops.filter(o=>o==='+'||o==='−'):ops,lim:12,cap:S.tt?99:200,tt:S.tt,neg,no,L:neg?4:3,sm:()=>R(1,12),dv:()=>R(2,12)}}
+  /* Very easy: no number in the grid, results included, goes past the digits setting (two digits at least) */
+  const D=S.D,cap=S.tt?Math.max(99,10**D-1):[0,99,999,9999,99999][D];return{ops,lim:10**D-1,cap,tt:S.tt,neg:false,L:(''+cap).length,sm:()=>rdD(D),dv:()=>Math.max(2,rdD(Math.min(D,2)))}};
 const xSign=(P,v)=>P.no||(P.neg&&coin(.4))?-v:v;
 const xDiv=n=>{n=Math.abs(n);const d=[];for(let i=2;i*2<=n;i++)if(n%i===0)d.push(i);return d.length?pick(d):null};
 const xCalc=(o,i,[a,b,c])=>{
@@ -1920,6 +2039,8 @@ const xOk=(o,v,fx,P,rl)=>{
   for(let i=0;i<3;i++){const x=v[i];if(!Number.isInteger(x)||!x||Math.abs(x)>P.cap||(!P.neg&&x<0)||(P.no&&x>0))return false;
     if(i<2&&fx[i]==null&&!rl&&Math.abs(x)>P.lim)return false}
   if(o==='×'&&(Math.abs(v[0])<2||Math.abs(v[1])<2))return false;
+  /* Very easy: times table, as in the exercises */
+  if(P.tt&&(o==='×'&&Math.abs(v[0])>9&&Math.abs(v[1])>9||o==='÷'&&Math.abs(v[1])>9))return false;
   if(o==='÷'&&(Math.abs(v[1])<2||Math.abs(v[2])<2))return false;
   return true};
 const xVals=(P,res)=>{const top=res?P.cap:P.lim;let a;
@@ -2007,7 +2128,7 @@ $('choices').addEventListener('click',e=>{const b=e.target.closest('.ch');if(b)p
 $('free').addEventListener('click',e=>{if(rd.ans)return;const f=e.target.closest('.fld');if(f){rd.act=+f.dataset.f;paintF();return}const k=e.target.closest('.k');if(k)press(k.dataset.k)});
 $('next').addEventListener('click',()=>nq());
 /* keep the drawing on the grid when anything around it changes size (fonts, feedback, hint, rotating the phone) */
-if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(alignFig));[$('play'),$('sheet'),...$('sheet').children].forEach(e=>ro.observe(e))}
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(()=>{alignFig();alignPic()}));[$('play'),$('sheet'),...$('sheet').children].forEach(e=>ro.observe(e))}
 /* the Hint button opens and closes the hint, before and after the answer */
 $('hintb').addEventListener('click',()=>{if(!rd||!rd.q)return;const h=$('hint'),open=h.hidden;if(open)h.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><div>'+[].concat(rd.q.h||[]).map(k=>'<p>'+HT(k)+'</p>').join('')+'</div>';h.hidden=!open;$('hintb').setAttribute('aria-expanded',open)});
 /* notes: a scratch area under the question, for drawing with a finger or typing. Nothing in it is read, checked or saved,
@@ -2040,7 +2161,7 @@ document.addEventListener('keydown',e=>{if($('play').hidden||!rd||e.metaKey||e.c
   if(e.target.closest&&e.target.closest('#notes'))return;
   if(rd.xw){if(rd.ans&&e.key==='Enter'){e.preventDefault();nq()}else if(e.key==='Escape'&&rd.xw.sel!=null){rd.xw.sel=null;renderXW()}return}
   if(!rd.q)return;
-  if((e.target.id==='hintb'||e.target.id==='nb')&&(e.key==='Enter'||e.key===' '))return;
+  if(e.target.closest&&e.target.closest('#tools,#pbox')&&(e.key==='Enter'||e.key===' '))return;
   if(rd.ans){if(e.key==='Enter'){e.preventDefault();nq()}return}
   if(rd.opts){const n=+e.key;if(n>=1&&n<=rd.opts.length)pickC(n-1);return}
   const mp={Backspace:'bs',Enter:'ok','-':'-','/':'/','.':'.'},k=/^\d$/.test(e.key)?e.key:mp[e.key];
@@ -2050,9 +2171,9 @@ window.addEventListener('resize',()=>{if(!$('play').hidden){fit();sizeXW()}});
 const boot=d=>{const sv=fixM(load());if(d)fixM(d.st);st=(d&&valid(d.st)&&d.st)||(valid(sv)&&sv)||{l:0,sel:preset(0,'10'),mode:MODE[0]};prune();
   LG=LANGS[st.lang]?st.lang:LANGS[sv&&sv.lang]?sv.lang:'he';st.lang=LG;applyLang();
   if(d&&d.rd&&!d.rd.over&&d.rd.cfg===cfgKey()&&d.rd.xw){rd={...d.rd,S:sets(st),gens:[],last:'',ans:d.rd.xw.done};goto('play');showXW();return}
-  if(d&&d.rd&&!d.rd.over&&d.rd.cfg===cfgKey()&&!d.rd.xw&&!xwOn()){rd={...d.rd,S:sets(st),gens:elig(st),last:''};if(rd.gens.length){goto('play');nq();return}}
+  if(d&&d.rd&&!d.rd.over&&d.rd.cfg===cfgKey()&&!d.rd.xw&&!xwOn()&&(st.mode===PM)===!!(d.rd.pm&&PICS[d.rd.pm.p])){rd={...d.rd,S:sets(st),gens:elig(st),last:''};if(rd.gens.length){goto('play');nq();return}}
   rd=null;goto('set')};
-window.claude?.hot?.snapshot?.(()=>({st,rd:rd&&{i:rd.i,ok:rd.ok,n:rd.n,cfg:rd.cfg,over:rd.over,xw:rd.xw||null}}));
+window.claude?.hot?.snapshot?.(()=>({st,rd:rd&&{i:rd.i,ok:rd.ok,n:rd.n,cfg:rd.cfg,over:rd.over,xw:rd.xw||null,pm:rd.pm||null}}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
