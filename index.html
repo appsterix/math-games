@@ -35,7 +35,19 @@ button{font-family:inherit}
 .stk h1{font:400 34px/1.05 'Secular One',Rubik,sans-serif;margin:0;color:var(--pen);letter-spacing:-.01em}
 .stk p{margin:10px 0 0;padding-top:8px;border-top:1.5px dashed var(--line);font-size:17px;font-weight:500;color:var(--ink)}
 .top{display:flex;justify-content:flex-end;margin-bottom:8px}
+.top{gap:8px}
+#rb{margin-inline-end:auto}
 .lgw{position:relative}
+.scb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1.5px solid var(--covLine);border-radius:999px;color:var(--covInk)}
+.scb:focus-visible,.scx:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+#scd{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;border:0;border-radius:18px;padding:20px 20px 16px;background:var(--paper);color:var(--ink);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+#scd::backdrop{background:rgba(8,14,48,.55)}
+#scd h2{margin:0 0 6px;font:400 24px/1.2 'Secular One',Rubik,sans-serif;color:var(--pen)}
+#scd p{margin:0 0 14px;font-size:16px;line-height:1.5;color:var(--soft)}
+#scd h3{margin:14px 0 6px;font-size:17px}
+#scd ol{margin:0;padding-inline-start:22px;font-size:16px;line-height:1.5}
+#scd li{margin-bottom:4px}
+.scx{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;min-height:48px;margin-top:18px;border-radius:14px;text-align:center;background:var(--cover);color:#fff;font:400 19px/48px 'Secular One',Rubik,sans-serif}
 .lgb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 12px;border:1.5px solid var(--covLine);border-radius:999px;color:var(--covInk);font-size:15px;font-weight:500}
 .lgb .car{transition:transform .2s}
 .lgb[aria-expanded=true]{background:var(--chipOn);color:var(--chipOnInk);border-color:var(--chipOn)}
@@ -178,6 +190,13 @@ sup,sub{font-size:.6em;line-height:0}
 .seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tb.md{min-height:64px;padding-inline:2px}
 .tb.md b{font-size:clamp(14px,4.2vw,18px);line-height:1.15;hyphens:auto}
+.mdi{display:block;width:clamp(30px,9vw,40px);height:auto;margin-bottom:4px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.mdi .fd{fill:currentColor;fill-opacity:.35}
+.mdi .l3{animation:pl3 6s infinite}.mdi .l4{animation:pl4 6s infinite}.mdi .l5{animation:pl5 6s infinite}.mdi .l6{animation:pl6 6s infinite}
+@keyframes pl3{0%,17%{opacity:0}20%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes pl4{0%,32%{opacity:0}35%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes pl5{0%,47%{opacity:0}50%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes pl6{0%,62%{opacity:0}65%,92%{opacity:1}96%,100%{opacity:0}}
 .tb:disabled,.lv:disabled,.chip:disabled{opacity:.35;cursor:default}
 .grp.off h3{opacity:.45}
 #play.xwm{background-image:none;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
@@ -238,13 +257,76 @@ sup,sub{font-size:.6em;line-height:0}
 .th{display:block;width:72px;height:auto;aspect-ratio:11/8}
 .th path{fill:none;stroke:currentColor;stroke-width:.3;stroke-linecap:round;stroke-linejoin:round}
 .gmsg{margin:0;text-align:center;font-size:15px;color:var(--ink)}
+:root{--gold:#f2b705;--silver:#9fabc2;--bronze:#cd7f32;--rlock:#c9d0e3}
+@supports (color:light-dark(#000,#fff)){:root{--rlock:light-dark(#c9d0e3,#3a4475)}}
+#res{background:var(--cover);color:var(--covInk);padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.rtop{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.rtop h1{margin:0;font:400 28px/1.1 'Secular One',Rubik,sans-serif;color:var(--covInk)}
+.rcard{background:var(--paper);color:var(--ink);border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.rcard h2{margin:0 0 10px;font:400 21px/1.2 'Secular One',Rubik,sans-serif;color:var(--pen)}
+.rcard h2 small{font:400 14px Rubik,sans-serif;color:var(--soft)}
+.rsub{color:var(--soft);font-size:14px;margin:0}.rmt{margin-top:6px}
+.rrank{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center}
+.rbadge{width:88px;height:88px;display:block}
+.rk{font:400 clamp(22px,7vw,34px)/1.05 'Secular One',Rubik,sans-serif;margin:2px 0 8px;overflow-wrap:anywhere}
+.rbar{height:12px;border-radius:99px;background:var(--grid);overflow:hidden}
+.rbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--hi),#ffb31a)}
+.rlad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:16px;align-items:end}
+.rlad div{position:relative;text-align:center;font-size:13px;color:var(--soft);line-height:1.2}
+.rlad b{position:absolute;inset-inline:-40px;bottom:0;white-space:nowrap;text-align:center}
+.rlad div:first-child b{inset-inline-start:0;inset-inline-end:auto;text-align:start}.rlad div:last-child b{inset-inline-end:0;inset-inline-start:auto;text-align:end}
+.rlad span{display:block;width:70%;margin:0 auto 20px;border-radius:6px 6px 0 0;background:var(--grid)}
+.rlad .on span{background:var(--pen)}.rlad .now{color:var(--ink);font-weight:700}.rlad .now span{background:var(--hi);box-shadow:0 0 0 2px var(--pen)}
+.rfig svg{display:block;width:100%;height:auto}
+.rclimb{animation:rhop 2.4s ease-in-out infinite}
+@keyframes rhop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-8px)}}
+.rtrend{display:flex;gap:8px;align-items:center;margin:6px 0 0;font-weight:500;color:var(--ok)}.rtrend.dn{color:var(--soft)}
+.rshelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px}
+.rtr{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:12px;text-align:center;font-size:13px;line-height:1.2;color:var(--ink);min-height:44px}
+.rtr svg{width:52px;height:56px}.rtr.lk{color:var(--soft)}.rtr[aria-pressed=true]{background:var(--grid)}
+.rtip{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--grid);font-size:15px}
+.rg{border:1.5px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.rg summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;min-height:64px}
+.rg summary::-webkit-details-marker{display:none}.rg[open] summary{background:var(--grid)}
+.rmi{width:40px;height:40px;border-radius:10px;background:var(--pen);color:var(--paper);display:grid;place-items:center}
+.rmi svg{width:28px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rgt{font-weight:700;line-height:1.25}.rgm{font-size:13px;color:var(--soft)}
+.rsc{text-align:center;line-height:1.1}.rsc b{display:block;font:400 22px/1 'Secular One',Rubik,sans-serif;white-space:nowrap}
+.rmed{width:26px;height:26px;display:block;margin:2px auto 0}
+.rgd{padding:4px 12px 14px}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;text-align:center}
+.rstats div{background:var(--grid);border-radius:10px;padding:6px 2px;font-size:12px;color:var(--soft)}
+.rstats b{display:block;font-size:17px;color:var(--ink);white-space:nowrap}
+.rrow{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;margin-top:8px}
+.rrow .rbar{height:10px}.rrow .rbar i{background:var(--pen)}.rrow .rbar i.w{background:var(--red)}
+.rrow span:last-child{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rmist{margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+.rmist li{display:flex;flex-wrap:wrap;gap:4px 10px;padding:6px 0;border-top:1px dashed var(--line)}
+.rmist .q{font-weight:500}.rmist .t{flex-basis:100%;color:var(--soft);font-size:14px}.rmist s{color:var(--red)}.rmist .ok{color:var(--ok);font-weight:700}
+.rtwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rtwo.one{grid-template-columns:minmax(0,1fr)}
+.rtwo div{border-radius:12px;padding:10px 12px;background:var(--grid)}.rtwo b{display:block;font-size:18px;line-height:1.25}.rtwo small{color:var(--soft)}
+.rpr{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:52px;margin-top:12px;padding:6px 12px;border-radius:14px;background:var(--hi);color:var(--hiInk);font:400 20px/1.15 'Secular One',Rubik,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.rkb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;margin-top:12px;padding:6px 12px;border-radius:14px;border:2px solid var(--pen);color:var(--pen);font-weight:500;font-size:16px;line-height:1.3}
+.rkb:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.rks{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--grid);font-size:15px}.rks.ok{color:var(--ok);font-weight:500}.rks svg{flex:none;margin-top:2px}
+.rdel{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:16px;border-radius:14px;border:2px solid var(--covLine);color:var(--covInk);font-size:16px}
+.rpr:focus-visible,.rdel:focus-visible,.rtr:focus-visible,.rg summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+#rcd{width:min(380px,calc(100vw - 32px));border:0;border-radius:18px;padding:20px;background:var(--paper);color:var(--ink);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+#rcd::backdrop{background:rgba(8,14,48,.55)}#rcd p{margin:0 0 16px;font-size:17px;line-height:1.5}
+.rcb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rcb .scx{margin:0}.rcb .scx.alt{background:var(--grid);color:var(--ink)}.rcb .scx.red{background:var(--red)}
+.rtoast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;max-width:420px;margin:0 auto;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.35);transform:translateY(160%);transition:transform .35s;pointer-events:none}
+.rtoast.on{transform:none}.rtoast svg{flex:none;width:44px;height:48px;color:var(--gold)}.rtoast b{display:block;font-size:18px}
+#rcf{position:fixed;inset:0;pointer-events:none;z-index:55;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.rclimb{animation:none}.rtoast{transition:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#next.auto::after{display:none}}
 </style>
 </head>
 <body>
 <main id="set" class="scr">
   <div class="in">
-    <div class="top"><div class="lgw"><button type="button" id="lgb" class="lgb" aria-expanded="false" aria-controls="lgm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="lgn">עברית</span><svg class="car" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="lgm" class="lgm" hidden></div></div></div>
+    <div class="top"><button type="button" id="rb" class="scb" data-ia="rT" data-it="rT"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/><path d="M12 14v3M8 21h8M9 21v-2h6v2"/></svg></button><div class="lgw"><button type="button" id="lgb" class="lgb" aria-expanded="false" aria-controls="lgm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="lgn">עברית</span><svg class="car" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="lgm" class="lgm" hidden></div></div><button type="button" id="scb" class="scb" data-ia="hs" data-it="hs" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/><path d="M12 7.5v6M9 10.5h6"/></svg></button></div>
+    <dialog id="scd" aria-labelledby="sct"></dialog>
     <div class="stk hd"><svg class="appi" width="44" height="44" viewBox="0 0 512 512" aria-hidden="true"><clipPath id="appc"><rect width="512" height="512" rx="112"/></clipPath><g clip-path="url(#appc)"><rect width="512" height="512" fill="#1f3fc4"/><path d="M64 0V512M128 0V512M192 0V512M256 0V512M320 0V512M384 0V512M448 0V512M0 64H512M0 128H512M0 192H512M0 256H512M0 320H512M0 384H512M0 448H512" stroke="#fff" stroke-opacity=".18" stroke-width="5"/></g><path d="M176 185a80 80 0 1 1 120 69c-26 15-40 30-40 59v14" fill="none" stroke="#ffd84d" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="403" r="32" fill="#ffd84d"/></svg><h1 data-i="title">משחקי מתמטיקה</h1></div>
     <h2 class="lbl" data-i="mode">מצב משחק</h2>
     <div class="seg" id="mode"></div>
@@ -287,9 +369,19 @@ sup,sub{font-size:.6em;line-height:0}
     <div class="big"><span id="sok"></span><small id="sof"></small></div>
     <p id="spct"></p>
     <button type="button" id="again" class="btn" data-i="again">סבב נוסף</button>
+    <button type="button" id="tores" class="btn2" data-i="rT">התוצאות שלי</button>
     <button type="button" id="toset" class="btn2" data-i="settings">הגדרות</button>
   </div>
 </main>
+<main id="res" class="scr" hidden>
+  <div class="in">
+    <div class="rtop"><button type="button" id="rback" class="scb" data-ia="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><h1 data-i="rT">התוצאות שלי</h1></div>
+    <div id="rbody"></div>
+  </div>
+</main>
+<dialog id="rcd" aria-labelledby="rcq"><p id="rcq"></p><div class="rcb"><button type="button" id="rcn" class="scx alt"></button><button type="button" id="rcy" class="scx red"></button></div></dialog>
+<div id="rtoast" class="rtoast" role="status" aria-live="polite"></div><canvas id="rcf" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rcup" viewBox="0 0 60 64"><path d="M14 6h32v14c0 11-7 19-16 19S14 31 14 20z" fill="currentColor"/><path d="M14 10H6v5c0 7 5 11 10 11M46 10h8v5c0 7-5 11-10 11" fill="none" stroke="currentColor" stroke-width="4"/><path d="M26 38h8v8h-8zM17 50h26v8H17z" fill="currentColor"/><path d="M20 9h6v20c-4-2-6-6-6-11z" fill="#fff" opacity=".35"/></symbol></svg>
 
 <script>
 {
@@ -435,7 +527,7 @@ const enP=(n,a,b)=>n===1?a:b,frP=(n,a,b)=>n<2?a:b;
 const USD=n=>'$'+n,EUR=n=>n+' €',RUB=n=>n+' ₽';
 const itV=n=>/^(8\d?|1[18])$/.test(''+n),iD=n=>itV(n)?"dell'":'del ',iL=n=>itV(n)?"l'":'il ';
 const g=(w,a,b)=>w.f?b:a;
-const OK=['תרגילים','בעיות','גאומטריה','משוואות','חד-ספרתי','עד דו-ספרתי','עד תלת-ספרתי','ללא הגבלה','חיבור','חיסור','כפל','חילוק','סוגריים','אחוזים','חזקות','משוואה בנעלם אחד','יחס ופרופורציה','שתי משוואות בשני נעלמים','משוואה ריבועית','פיתגורס','שטחים ונפחים','שלמים','שליליים','שברים','עשרוניים','שורשים','חזקות שליליות ושבריות','לוגריתמים','מרוכבים','פישוט ביטויים','משוואה ממעלה ראשונה','חוקי חזקות','אי-שוויונות','פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות','נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית','אינטגרלים','חקירת פונקציות','וקטורים','בחירה מתוך 3','בחירה מתוך 5','חופשי','סוג','ספרות','כמות מספרים','סוגי מספרים','כמות איברים','פעולות','פעולות ונושאים','סוגי מספרים (בנוסף לממשיים)','אופן מענה','תרגילים בסבב','מצב משחק','שאלות ותרגילים','תשבץ','חיוביים או שליליים','חיוביים','היקף ושטח','חוקי שורשים','השלמת צורות','תמונות בסבב'];
+const OK=['תרגילים','בעיות','גאומטריה','משוואות','חד-ספרתי','עד דו-ספרתי','עד תלת-ספרתי','ללא הגבלה','חיבור','חיסור','כפל','חילוק','סוגריים','אחוזים','חזקות','משוואה בנעלם אחד','יחס ופרופורציה','שתי משוואות בשני נעלמים','משוואה ריבועית','פיתגורס','שטחים ונפחים','שלמים','שליליים','שברים','עשרוניים','שורשים','חזקות שליליות ושבריות','לוגריתמים','מרוכבים','פישוט ביטויים','משוואה ממעלה ראשונה','חוקי חזקות','אי-שוויונות','פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות','נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית','אינטגרלים','חקירת פונקציות','וקטורים','בחירה מתוך 3','בחירה מתוך 5','חופשי','סוג','ספרות','כמות מספרים','סוגי מספרים','כמות איברים','פעולות','פעולות ונושאים','סוגי מספרים (בנוסף לממשיים)','אופן מענה','תרגילים בסבב','מצב משחק','תרגילים ובעיות','תשבץ','חיוביים או שליליים','חיוביים','היקף ושטח','חוקי שורשים','השלמת צורות','תמונות בסבב'];
 const om=a=>Object.fromEntries(OK.map((k,i)=>[k,a[i]]));
 const HE_IT=[['חולצה',1],['משחק',0],['תיק',0],['ספר',0]];
 const EN_IT=[['A T-shirt','the T-shirt'],['A board game','the board game'],['A backpack','the backpack'],['A book','the book']];
@@ -447,7 +539,7 @@ const LANGS={
 he:{name:'עברית',dir:'rtl',lv:['קל מאוד','קל','בינוני','קשה','קשה מאוד'],
   names:[['איתי','יונתן','עומר','דניאל','אורי'],['נועה','מאיה','תמר','שירה','ליה']],
   mon:{suf:' ₪'},u:{cm:'ס״מ',cm2:'סמ״ר',cm3:'סמ״ק',km:'ק״מ',m2:'מ״ר',g:'גרם'},o:null,
-  ui:{title:'משחקי מתמטיקה',lang:'שפה',lvl:'רמת קושי',mode:'מצב משחק',opts:'אפשרויות',warn:'אין תרגילים שמתאימים לאפשרויות שבחרת. כדאי להוסיף סוג או נושא.',resume:'חזרה לסבב',start:'התחלה',settings:'הגדרות',home:'דף הבית',hint:'רמז',solH:'דרך הפתרון',notes:'טיוטה',nDraw:'ציור',nType:'הקלדה',nClr:'ניקוי',nPh:'אפשר לכתוב כאן',nCv:'אזור ציור לטיוטה',
+  ui:{title:'משחקי מתמטיקה',rKeepH:'שמירת התוצאות',rKeepN:'התוצאות נשמרות רק בדפדפן בטלפון הזה. באייפון, Safari עלול למחוק אותן אחרי 7 ימים בלי לפתוח את המשחק. כשהמשחק נפתח מקיצור דרך במסך הבית זה לא קורה (כפתור הטלפון בדף הבית מסביר איך).',rKeepB:'בקשה מהדפדפן לא למחוק את התוצאות',rKeepOk:'הדפדפן אישר לשמור את התוצאות, והוא לא ימחק אותן מעצמו.',rKeepNo:'הדפדפן לא אישר הפעם. הוספת המשחק למסך הבית מגדילה את הסיכוי, ואפשר לנסות שוב אחר כך.',rKeepNa:'הדפדפן הזה לא מאפשר את הבקשה.',rT:'התוצאות שלי',rRk:'הדרגה שלך',rRanks:['מתחיל','חוקר','מחשבון','אלוף','מאסטר','גאון'],rPts:(n,r)=>`עוד ${n} נקודות לדרגת ${r}`,rTop:'הגעת לדרגה הגבוהה ביותר!',rLad:'סולם הדרגות',rLast:n=>n===1?'המשחק האחרון':`${n} המשחקים האחרונים`,rG:n=>`משחק ${n}`,rNow:'אחרון',rUp:d=>`עלית ב-${d} אחוז מהמשחק הראשון לאחרון`,rDown:d=>`ירדת ב-${d} אחוז. אפשר לנסות שוב!`,rSame:'אותה תוצאה כמו במשחק הראשון',rTr:'הגביעים שלי',rOf:(a,b)=>`${a} מתוך ${b}`,rTip:'הקש על גביע כדי לראות איך זוכים בו.',rWon:'זכית!',rNot:'עוד לא:',rTn:['סבב מושלם','10 ברצף','תשבץ ראשון','כל המצבים','בלי רמזים','קשה מאוד','3 זהב ברצף','50 משחקים'],rTd:['כל התשובות נכונות בסבב אחד.','10 תשובות נכונות ברצף.','לסיים תשבץ.','לשחק בכל שלושת מצבי המשחק.','סבב שלם בלי לקחת רמז (לא בתשבץ).','לסיים סבב ברמה {v} עם 75% ומעלה.','שלושה משחקים ברצף עם מדליית זהב (90% ומעלה).','לשחק 50 משחקים.'],rGames:'פירוט המשחקים',rGTip:'הקש על משחק כדי לראות פירוט לפי נושא ואת הטעויות.',rOk:'נכון',rTime:'זמן',rStr:'רצף הכי ארוך',rHints:n=>`רמזים: ${n}`,rNoMi:'אין טעויות במשחק הזה. כל הכבוד!',rYou:'ענית',rRight:'נכון:',rXw:'בתשבץ אין פירוט לפי נושא.',rMed:['מדליית זהב','מדליית כסף','מדליית ארד'],rHow:'מה הולך לך',rBest:'הכי חזק',rWeak:'כדאי לתרגל',rPct:p=>`${p}% נכון`,rPrac:t=>`לתרגל ${t}`,rReset:'מחיקת כל התוצאות',rResetQ:'למחוק את כל התוצאות, הדרגה והגביעים? אי אפשר לבטל את זה.',rDel:'מחיקה',rCancel:'ביטול',rEmpty:'עוד אין תוצאות. סיים סבב כדי לראות אותן כאן.',rNew:'גביע חדש!',rRankUp:r=>`עלית לדרגת ${r}!`,hs:'קיצור דרך בטלפון',hsT:'קיצור דרך למשחק בטלפון',hsI:'אפשר להוסיף את המשחק למסך הבית ולפתוח אותו בהקשה אחת, כמו אפליקציה.',hsA:'אייפון (Safari)',hsAs:['פותחים את המשחק ב-Safari.','מקישים על כפתור השיתוף (ריבוע עם חץ למעלה). אם הוא לא מופיע, מקישים קודם על ···.','בוחרים "הוספה למסך הבית".','מקישים על "הוסף".'],hsB:'אנדרואיד (Chrome)',hsBs:['פותחים את המשחק ב-Chrome.','מקישים על התפריט ⋮ בפינה.','בוחרים "הוספה למסך הבית" או "התקנת האפליקציה".','מאשרים.'],hsX:'סגירה',lang:'שפה',lvl:'רמת קושי',mode:'מצב משחק',opts:'אפשרויות',warn:'אין תרגילים שמתאימים לאפשרויות שבחרת. כדאי להוסיף סוג או נושא.',resume:'חזרה לסבב',start:'התחלה',settings:'הגדרות',home:'דף הבית',hint:'רמז',solH:'דרך הפתרון',notes:'טיוטה',nDraw:'ציור',nType:'הקלדה',nClr:'ניקוי',nPh:'אפשר לכתוב כאן',nCv:'אזור ציור לטיוטה',
     ex:(i,n)=>`תרגיל <b>${i}</b> מתוך ${n}`,sc:k=>`נכונות: <b>${k}</b>`,next:'הבא',toSum:'לסיכום',ok:'נכון!',bad:'טעות. התשובה הנכונה:',need1:'יש להקליד מספר',need2:'יש להקליד מספר בכל אחת מהתיבות',
     kbs:'מחיקה',kmi:'מינוס',ksl:'קו שבר',kdot:'נקודה עשרונית',check:'בדיקה',ans:'תשובה',
     done:'סיימת את הסבב',outOf:(k,n)=>`מתוך ${n} תשובות נכונות`,pct:p=>`${p}% הצלחה`,again:'סבב נוסף',
@@ -534,8 +626,8 @@ he:{name:'עברית',dir:'rtl',lv:['קל מאוד','קל','בינוני','קש�
 en:{name:'English',dir:'ltr',lv:['Very easy','Easy','Medium','Hard','Very hard'],
   names:[['Noah','Liam','Ethan','Jack','Ben'],['Emma','Olivia','Ava','Mia','Lily']],
   mon:{pre:'$'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
-  o:om(['Exercises','Word problems','Geometry','Equations','1 digit','Up to 2 digits','Up to 3 digits','No limit','Addition','Subtraction','Multiplication','Division','Parentheses','Percentages','Powers','Equations in one unknown','Ratio & proportion','Two equations, two unknowns','Quadratic equations','Pythagoras','Areas & volumes','Whole numbers','Negatives','Fractions','Decimals','Roots','Negative & fractional powers','Logarithms','Complex numbers','Simplifying expressions','Linear equations','Laws of exponents','Inequalities','Linear functions','Quadratic functions','Trigonometry','Probability','Derivatives','Sequences','Growth & decay','Analytic geometry','Integrals','Function analysis','Vectors','Choose from 3','Choose from 5','Type the answer','Type','Digits','How many numbers','Number types','Number of terms','Operations','Operations & topics','Number types (beyond the reals)','Answer mode','Exercises per round','Game mode','Questions & exercises','Crossword','Positive or negative','Positives','Perimeter & area','Laws of roots','Complete the picture','Pictures per round']),
-  ui:{title:'Math Games',lang:'Language',lvl:'Difficulty',mode:'Game mode',opts:'Options',warn:'No exercises match the options you chose. Try adding a type or a topic.',resume:'Back to round',start:'Start',settings:'Settings',home:'Home',hint:'Hint',solH:'How to solve it',notes:'Notes',nDraw:'Draw',nType:'Type',nClr:'Clear',nPh:'Write here',nCv:'Drawing area for notes',
+  o:om(['Exercises','Word problems','Geometry','Equations','1 digit','Up to 2 digits','Up to 3 digits','No limit','Addition','Subtraction','Multiplication','Division','Parentheses','Percentages','Powers','Equations in one unknown','Ratio & proportion','Two equations, two unknowns','Quadratic equations','Pythagoras','Areas & volumes','Whole numbers','Negatives','Fractions','Decimals','Roots','Negative & fractional powers','Logarithms','Complex numbers','Simplifying expressions','Linear equations','Laws of exponents','Inequalities','Linear functions','Quadratic functions','Trigonometry','Probability','Derivatives','Sequences','Growth & decay','Analytic geometry','Integrals','Function analysis','Vectors','Choose from 3','Choose from 5','Type the answer','Type','Digits','How many numbers','Number types','Number of terms','Operations','Operations & topics','Number types (beyond the reals)','Answer mode','Exercises per round','Game mode','Exercises & problems','Crossword','Positive or negative','Positives','Perimeter & area','Laws of roots','Complete the picture','Pictures per round']),
+  ui:{title:'Math Games',rKeepH:'Keeping your results',rKeepN:'Results are saved only in this phone\'s browser. On an iPhone, Safari may delete them after 7 days without opening the game. That doesn\'t happen when the game opens from a Home Screen shortcut (the phone button on the start screen explains how).',rKeepB:'Ask the browser not to delete the results',rKeepOk:'The browser agreed to keep the results and won\'t delete them on its own.',rKeepNo:'The browser didn\'t agree this time. Adding the game to the Home Screen makes it more likely, and you can try again later.',rKeepNa:'This browser doesn\'t support this request.',rT:'My results',rRk:'Your rank',rRanks:['Beginner','Explorer','Calculator','Champion','Master','Genius'],rPts:(n,r)=>`${n} more points to ${r}`,rTop:'You reached the top rank!',rLad:'Rank ladder',rLast:n=>n===1?'Last game':`Last ${n} games`,rG:n=>`Game ${n}`,rNow:'Latest',rUp:d=>`Up ${d} points from the first game to the latest`,rDown:d=>`Down ${d} points. Try again!`,rSame:'Same as the first game',rTr:'My trophies',rOf:(a,b)=>`${a} of ${b}`,rTip:'Tap a trophy to see how to win it.',rWon:'Won!',rNot:'Not yet:',rTn:['Perfect round','10 in a row','First crossword','All modes','No hints','Very hard','3 golds in a row','50 games'],rTd:['Every answer right in one round.','10 right answers in a row.','Finish a crossword.','Play all three game modes.','A whole round without a hint (not in Crossword).','Finish a {v} round with 75% or more.','Three games in a row with a gold medal (90% or more).','Play 50 games.'],rGames:'Game details',rGTip:'Tap a game to see each topic and the mistakes.',rOk:'Right',rTime:'Time',rStr:'Best streak',rHints:n=>`Hints: ${n}`,rNoMi:'No mistakes in this game. Well done!',rYou:'You said',rRight:'Right:',rXw:'Crossword has no topic breakdown.',rMed:['Gold medal','Silver medal','Bronze medal'],rHow:'How you’re doing',rBest:'Strongest',rWeak:'Worth practicing',rPct:p=>`${p}% right`,rPrac:t=>`Practice: ${t}`,rReset:'Delete all results',rResetQ:'Delete all results, the rank and the trophies? This can’t be undone.',rDel:'Delete',rCancel:'Cancel',rEmpty:'No results yet. Finish a round to see them here.',rNew:'New trophy!',rRankUp:r=>`New rank: ${r}!`,hs:'Phone shortcut',hsT:'Add the game to your phone',hsI:'Add the game to your home screen and open it with one tap, like an app.',hsA:'iPhone (Safari)',hsAs:['Open the game in Safari.','Tap the Share button (a square with an arrow pointing up). If you don\'t see it, tap ··· first.','Choose "Add to Home Screen".','Tap "Add".'],hsB:'Android (Chrome)',hsBs:['Open the game in Chrome.','Tap the ⋮ menu in the corner.','Choose "Add to Home screen" or "Install app".','Confirm.'],hsX:'Close',lang:'Language',lvl:'Difficulty',mode:'Game mode',opts:'Options',warn:'No exercises match the options you chose. Try adding a type or a topic.',resume:'Back to round',start:'Start',settings:'Settings',home:'Home',hint:'Hint',solH:'How to solve it',notes:'Notes',nDraw:'Draw',nType:'Type',nClr:'Clear',nPh:'Write here',nCv:'Drawing area for notes',
     ex:(i,n)=>`Exercise <b>${i}</b> of ${n}`,sc:k=>`Correct: <b>${k}</b>`,next:'Next',toSum:'See results',ok:'Correct!',bad:'Incorrect. The correct answer:',need1:'Type a number',need2:'Type a number in each box',
     kbs:'Delete',kmi:'Minus',ksl:'Fraction bar',kdot:'Decimal point',check:'Check',ans:'Answer',
     done:'Round complete',outOf:(k,n)=>`out of ${n} correct`,pct:p=>`${p}% correct`,again:'Another round',
@@ -622,8 +714,8 @@ en:{name:'English',dir:'ltr',lv:['Very easy','Easy','Medium','Hard','Very hard']
 fr:{name:'Français',dir:'ltr',lv:['Très facile','Facile','Moyen','Difficile','Très difficile'],
   names:[['Hugo','Lucas','Louis','Jules','Gabriel'],['Léa','Chloé','Manon','Camille','Inès']],
   mon:{suf:' €'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
-  o:om(['Exercices','Problèmes','Géométrie','Équations','1 chiffre','Jusqu\'à 2 chiffres','Jusqu\'à 3 chiffres','Sans limite','Addition','Soustraction','Multiplication','Division','Parenthèses','Pourcentages','Puissances','Équations à une inconnue','Rapports et proportions','Systèmes de deux équations','Équations du second degré','Pythagore','Aires et volumes','Entiers','Négatifs','Fractions','Décimaux','Racines','Puissances négatives et fractionnaires','Logarithmes','Nombres complexes','Simplification d\'expressions','Équations du premier degré','Règles des puissances','Inéquations','Fonctions affines','Fonctions du second degré','Trigonométrie','Probabilités','Dérivées','Suites','Croissance et décroissance','Géométrie analytique','Intégrales','Étude de fonctions','Vecteurs','Choix parmi 3','Choix parmi 5','Réponse libre','Type','Chiffres','Combien de nombres','Types de nombres','Nombre de termes','Opérations','Opérations et thèmes','Types de nombres (en plus des réels)','Mode de réponse','Exercices par série','Mode de jeu','Questions et exercices','Mots croisés','Positifs ou négatifs','Positifs','Périmètre et aire','Règles des racines','Compléter le dessin','Dessins par série']),
-  ui:{title:'Jeux de maths',lang:'Langue',lvl:'Difficulté',mode:'Mode de jeu',opts:'Options',warn:'Aucun exercice ne correspond à tes choix. Ajoute un type ou un thème.',resume:'Reprendre la série',start:'Commencer',settings:'Réglages',home:'Accueil',hint:'Indice',solH:'Comment résoudre',notes:'Brouillon',nDraw:'Dessiner',nType:'Taper',nClr:'Effacer',nPh:'Écrivez ici',nCv:'Zone de dessin du brouillon',
+  o:om(['Exercices','Problèmes','Géométrie','Équations','1 chiffre','Jusqu\'à 2 chiffres','Jusqu\'à 3 chiffres','Sans limite','Addition','Soustraction','Multiplication','Division','Parenthèses','Pourcentages','Puissances','Équations à une inconnue','Rapports et proportions','Systèmes de deux équations','Équations du second degré','Pythagore','Aires et volumes','Entiers','Négatifs','Fractions','Décimaux','Racines','Puissances négatives et fractionnaires','Logarithmes','Nombres complexes','Simplification d\'expressions','Équations du premier degré','Règles des puissances','Inéquations','Fonctions affines','Fonctions du second degré','Trigonométrie','Probabilités','Dérivées','Suites','Croissance et décroissance','Géométrie analytique','Intégrales','Étude de fonctions','Vecteurs','Choix parmi 3','Choix parmi 5','Réponse libre','Type','Chiffres','Combien de nombres','Types de nombres','Nombre de termes','Opérations','Opérations et thèmes','Types de nombres (en plus des réels)','Mode de réponse','Exercices par série','Mode de jeu','Exercices et problèmes','Mots croisés','Positifs ou négatifs','Positifs','Périmètre et aire','Règles des racines','Compléter le dessin','Dessins par série']),
+  ui:{title:'Jeux de maths',rKeepH:'Garder tes résultats',rKeepN:'Les résultats sont enregistrés seulement dans le navigateur de ce téléphone. Sur iPhone, Safari peut les effacer après 7 jours sans ouvrir le jeu. Cela n’arrive pas si le jeu s’ouvre depuis un raccourci sur l’écran d’accueil (le bouton téléphone de l’écran de départ explique comment).',rKeepB:'Demander au navigateur de ne pas effacer les résultats',rKeepOk:'Le navigateur a accepté de garder les résultats et ne les effacera pas tout seul.',rKeepNo:'Le navigateur n’a pas accepté cette fois. Ajouter le jeu à l’écran d’accueil augmente les chances, et tu peux réessayer plus tard.',rKeepNa:'Ce navigateur ne permet pas cette demande.',rT:'Mes résultats',rRk:'Ton rang',rRanks:['Débutant','Explorateur','Calculateur','Champion','Maître','Génie'],rPts:(n,r)=>`Encore ${n} points pour ${r}`,rTop:'Tu as atteint le rang le plus haut !',rLad:'Échelle des rangs',rLast:n=>n===1?'Dernière partie':`Les ${n} dernières parties`,rG:n=>`Partie ${n}`,rNow:'Dernière',rUp:d=>`+${d} points entre la première et la dernière partie`,rDown:d=>`−${d} points. Essaie encore !`,rSame:'Comme la première partie',rTr:'Mes trophées',rOf:(a,b)=>`${a} sur ${b}`,rTip:'Touche un trophée pour voir comment le gagner.',rWon:'Gagné !',rNot:'Pas encore :',rTn:['Série parfaite','10 d’affilée','Premiers mots croisés','Tous les modes','Sans indice','Très difficile','3 ors d’affilée','50 parties'],rTd:['Toutes les réponses justes dans une série.','10 bonnes réponses d’affilée.','Terminer une grille de mots croisés.','Jouer aux trois modes de jeu.','Une série entière sans indice (pas en mots croisés).','Finir une série {v} avec 75 % ou plus.','Trois parties d’affilée avec une médaille d’or (90 % ou plus).','Jouer 50 parties.'],rGames:'Détail des parties',rGTip:'Touche une partie pour voir chaque thème et les erreurs.',rOk:'Juste',rTime:'Temps',rStr:'Meilleure série',rHints:n=>`Indices : ${n}`,rNoMi:'Aucune erreur dans cette partie. Bravo !',rYou:'Ta réponse',rRight:'Juste :',rXw:'Pas de détail par thème pour les mots croisés.',rMed:['Médaille d’or','Médaille d’argent','Médaille de bronze'],rHow:'Où tu en es',rBest:'Point fort',rWeak:'À travailler',rPct:p=>`${p} % juste`,rPrac:t=>`S’entraîner : ${t}`,rReset:'Effacer tous les résultats',rResetQ:'Effacer tous les résultats, le rang et les trophées ? C’est définitif.',rDel:'Effacer',rCancel:'Annuler',rEmpty:'Pas encore de résultats. Termine une série pour les voir ici.',rNew:'Nouveau trophée !',rRankUp:r=>`Nouveau rang : ${r} !`,hs:'Raccourci sur le téléphone',hsT:'Ajouter le jeu au téléphone',hsI:'Ajoute le jeu à l\'écran d\'accueil pour l\'ouvrir d\'un seul geste, comme une application.',hsA:'iPhone (Safari)',hsAs:['Ouvre le jeu dans Safari.','Touche le bouton Partager (un carré avec une flèche vers le haut). Si tu ne le vois pas, touche d\'abord ···.','Choisis « Sur l\'écran d\'accueil ».','Touche « Ajouter ».'],hsB:'Android (Chrome)',hsBs:['Ouvre le jeu dans Chrome.','Touche le menu ⋮ dans le coin.','Choisis « Ajouter à l\'écran d\'accueil » ou « Installer l\'application ».','Confirme.'],hsX:'Fermer',lang:'Langue',lvl:'Difficulté',mode:'Mode de jeu',opts:'Options',warn:'Aucun exercice ne correspond à tes choix. Ajoute un type ou un thème.',resume:'Reprendre la série',start:'Commencer',settings:'Réglages',home:'Accueil',hint:'Indice',solH:'Comment résoudre',notes:'Brouillon',nDraw:'Dessiner',nType:'Taper',nClr:'Effacer',nPh:'Écrivez ici',nCv:'Zone de dessin du brouillon',
     ex:(i,n)=>`Exercice <b>${i}</b> sur ${n}`,sc:k=>`Bonnes réponses : <b>${k}</b>`,next:'Suivant',toSum:'Voir le bilan',ok:'Juste !',bad:'Faux. La bonne réponse :',need1:'Tape un nombre',need2:'Tape un nombre dans chaque case',
     kbs:'Effacer',kmi:'Moins',ksl:'Barre de fraction',kdot:'Point décimal',check:'Vérifier',ans:'Réponse',
     done:'Série terminée',outOf:(k,n)=>`${frP(k,'bonne réponse','bonnes réponses')} sur ${n}`,pct:p=>`${p} % de bonnes réponses`,again:'Nouvelle série',
@@ -710,8 +802,8 @@ fr:{name:'Français',dir:'ltr',lv:['Très facile','Facile','Moyen','Difficile','
 it:{name:'Italiano',dir:'ltr',lv:['Molto facile','Facile','Medio','Difficile','Molto difficile'],
   names:[['Marco','Luca','Matteo','Andrea','Davide'],['Giulia','Sofia','Chiara','Sara','Alice']],
   mon:{suf:' €'},u:{cm:'cm',cm2:'cm²',cm3:'cm³',km:'km',m2:'m²',g:'g'},
-  o:om(['Esercizi','Problemi','Geometria','Equazioni','1 cifra','Fino a 2 cifre','Fino a 3 cifre','Senza limiti','Addizione','Sottrazione','Moltiplicazione','Divisione','Parentesi','Percentuali','Potenze','Equazioni a un\'incognita','Rapporti e proporzioni','Sistemi di due equazioni','Equazioni di secondo grado','Pitagora','Aree e volumi','Interi','Negativi','Frazioni','Decimali','Radici','Potenze negative e frazionarie','Logaritmi','Numeri complessi','Semplificazione di espressioni','Equazioni di primo grado','Proprietà delle potenze','Disequazioni','Funzioni lineari','Funzioni quadratiche','Trigonometria','Probabilità','Derivate','Successioni','Crescita e decadimento','Geometria analitica','Integrali','Studio di funzione','Vettori','Scelta tra 3','Scelta tra 5','Risposta libera','Tipo','Cifre','Quanti numeri','Tipi di numeri','Numero di termini','Operazioni','Operazioni e argomenti','Tipi di numeri (oltre ai reali)','Modalità di risposta','Esercizi per giro','Modalità di gioco','Domande ed esercizi','Cruciverba','Positivi o negativi','Positivi','Perimetro e area','Proprietà dei radicali','Completa il disegno','Disegni per giro']),
-  ui:{title:'Giochi di matematica',lang:'Lingua',lvl:'Difficoltà',mode:'Modalità di gioco',opts:'Opzioni',warn:'Nessun esercizio corrisponde alle opzioni scelte. Aggiungi un tipo o un argomento.',resume:'Torna al giro',start:'Inizia',settings:'Impostazioni',home:'Home',hint:'Suggerimento',solH:'Come si risolve',notes:'Brutta copia',nDraw:'Disegna',nType:'Digita',nClr:'Cancella',nPh:'Scrivi qui',nCv:'Area di disegno per la brutta copia',
+  o:om(['Esercizi','Problemi','Geometria','Equazioni','1 cifra','Fino a 2 cifre','Fino a 3 cifre','Senza limiti','Addizione','Sottrazione','Moltiplicazione','Divisione','Parentesi','Percentuali','Potenze','Equazioni a un\'incognita','Rapporti e proporzioni','Sistemi di due equazioni','Equazioni di secondo grado','Pitagora','Aree e volumi','Interi','Negativi','Frazioni','Decimali','Radici','Potenze negative e frazionarie','Logaritmi','Numeri complessi','Semplificazione di espressioni','Equazioni di primo grado','Proprietà delle potenze','Disequazioni','Funzioni lineari','Funzioni quadratiche','Trigonometria','Probabilità','Derivate','Successioni','Crescita e decadimento','Geometria analitica','Integrali','Studio di funzione','Vettori','Scelta tra 3','Scelta tra 5','Risposta libera','Tipo','Cifre','Quanti numeri','Tipi di numeri','Numero di termini','Operazioni','Operazioni e argomenti','Tipi di numeri (oltre ai reali)','Modalità di risposta','Esercizi per giro','Modalità di gioco','Esercizi e problemi','Cruciverba','Positivi o negativi','Positivi','Perimetro e area','Proprietà dei radicali','Completa il disegno','Disegni per giro']),
+  ui:{title:'Giochi di matematica',rKeepH:'Conservare i risultati',rKeepN:'I risultati sono salvati solo nel browser di questo telefono. Su iPhone, Safari può cancellarli dopo 7 giorni senza aprire il gioco. Non succede se il gioco si apre da una scorciatoia nella schermata Home (il pulsante del telefono nella schermata iniziale spiega come).',rKeepB:'Chiedi al browser di non cancellare i risultati',rKeepOk:'Il browser ha accettato di conservare i risultati e non li cancellerà da solo.',rKeepNo:'Il browser non ha accettato questa volta. Aggiungere il gioco alla schermata Home aumenta le probabilità, e puoi riprovare più tardi.',rKeepNa:'Questo browser non supporta questa richiesta.',rT:'I miei risultati',rRk:'Il tuo grado',rRanks:['Principiante','Esploratore','Calcolatore','Campione','Maestro','Genio'],rPts:(n,r)=>`Ancora ${n} punti per ${r}`,rTop:'Hai raggiunto il grado più alto!',rLad:'Scala dei gradi',rLast:n=>n===1?'Ultima partita':`Le ultime ${n} partite`,rG:n=>`Partita ${n}`,rNow:'Ultima',rUp:d=>`+${d} punti dalla prima all’ultima partita`,rDown:d=>`−${d} punti. Riprova!`,rSame:'Come la prima partita',rTr:'I miei trofei',rOf:(a,b)=>`${a} su ${b}`,rTip:'Tocca un trofeo per vedere come vincerlo.',rWon:'Vinto!',rNot:'Non ancora:',rTn:['Giro perfetto','10 di fila','Primo cruciverba','Tutte le modalità','Senza suggerimenti','Molto difficile','3 ori di fila','50 partite'],rTd:['Tutte le risposte giuste in un giro.','10 risposte giuste di fila.','Completa un cruciverba.','Gioca a tutte e tre le modalità.','Un giro intero senza suggerimenti (non nel cruciverba).','Finisci un giro {v} con il 75% o più.','Tre partite di fila con la medaglia d’oro (90% o più).','Gioca 50 partite.'],rGames:'Dettaglio delle partite',rGTip:'Tocca una partita per vedere ogni argomento e gli errori.',rOk:'Giuste',rTime:'Tempo',rStr:'Serie migliore',rHints:n=>`Suggerimenti: ${n}`,rNoMi:'Nessun errore in questa partita. Bravo!',rYou:'Hai risposto',rRight:'Giusta:',rXw:'Il cruciverba non ha un dettaglio per argomento.',rMed:['Medaglia d’oro','Medaglia d’argento','Medaglia di bronzo'],rHow:'Come te la cavi',rBest:'Punto forte',rWeak:'Da esercitare',rPct:p=>`${p}% giuste`,rPrac:t=>`Esercitati: ${t}`,rReset:'Cancella tutti i risultati',rResetQ:'Cancellare tutti i risultati, il grado e i trofei? Non si può annullare.',rDel:'Cancella',rCancel:'Annulla',rEmpty:'Ancora nessun risultato. Finisci un giro per vederli qui.',rNew:'Nuovo trofeo!',rRankUp:r=>`Nuovo grado: ${r}!`,hs:'Scorciatoia sul telefono',hsT:'Aggiungi il gioco al telefono',hsI:'Aggiungi il gioco alla schermata Home e aprilo con un tocco, come un\'app.',hsA:'iPhone (Safari)',hsAs:['Apri il gioco in Safari.','Tocca il pulsante Condividi (un quadrato con una freccia in su). Se non lo vedi, tocca prima ···.','Scegli «Aggiungi alla schermata Home».','Tocca «Aggiungi».'],hsB:'Android (Chrome)',hsBs:['Apri il gioco in Chrome.','Tocca il menu ⋮ nell\'angolo.','Scegli «Aggiungi a schermata Home» o «Installa app».','Conferma.'],hsX:'Chiudi',lang:'Lingua',lvl:'Difficoltà',mode:'Modalità di gioco',opts:'Opzioni',warn:'Nessun esercizio corrisponde alle opzioni scelte. Aggiungi un tipo o un argomento.',resume:'Torna al giro',start:'Inizia',settings:'Impostazioni',home:'Home',hint:'Suggerimento',solH:'Come si risolve',notes:'Brutta copia',nDraw:'Disegna',nType:'Digita',nClr:'Cancella',nPh:'Scrivi qui',nCv:'Area di disegno per la brutta copia',
     ex:(i,n)=>`Esercizio <b>${i}</b> di ${n}`,sc:k=>`Giuste: <b>${k}</b>`,next:'Avanti',toSum:'Vedi il riepilogo',ok:'Giusto!',bad:'Sbagliato. La risposta giusta:',need1:'Scrivi un numero',need2:'Scrivi un numero in ogni casella',
     kbs:'Cancella',kmi:'Meno',ksl:'Linea di frazione',kdot:'Punto decimale',check:'Verifica',ans:'Risposta',
     done:'Giro completato',outOf:(k,n)=>`${enP(k,'risposta giusta','risposte giuste')} su ${n}`,pct:p=>`${p}% di risposte giuste`,again:'Un altro giro',
@@ -798,8 +890,8 @@ it:{name:'Italiano',dir:'ltr',lv:['Molto facile','Facile','Medio','Difficile','M
 ru:{name:'Русский',dir:'ltr',lv:['Очень легко','Легко','Средне','Сложно','Очень сложно'],
   names:[['Миша','Дима','Ваня','Петя','Антон'],['Маша','Катя','Оля','Лена','Аня']],
   mon:{suf:' ₽'},u:{cm:'см',cm2:'см²',cm3:'см³',km:'км',m2:'м²',g:'г'},
-  o:om(['Примеры','Задачи','Геометрия','Уравнения','Однозначные','До двузначных','До трёхзначных','Без ограничений','Сложение','Вычитание','Умножение','Деление','Скобки','Проценты','Степени','Уравнения с одним неизвестным','Отношения и пропорции','Системы двух уравнений','Квадратные уравнения','Теорема Пифагора','Площади и объёмы','Целые','Отрицательные','Дроби','Десятичные','Корни','Отрицательные и дробные степени','Логарифмы','Комплексные числа','Упрощение выражений','Линейные уравнения','Свойства степеней','Неравенства','Линейная функция','Квадратичная функция','Тригонометрия','Вероятность','Производные','Прогрессии','Рост и убывание','Аналитическая геометрия','Интегралы','Исследование функций','Векторы','Выбор из 3','Выбор из 5','Свободный ответ','Тип','Разрядность','Сколько чисел','Виды чисел','Количество членов','Действия','Действия и темы','Виды чисел (помимо действительных)','Способ ответа','Заданий в раунде','Режим игры','Вопросы и упражнения','Кроссворд','Положительные или отрицательные','Положительные','Периметр и площадь','Свойства корней','Дорисуй картинку','Картинок в раунде']),
-  ui:{title:'Математические игры',lang:'Язык',lvl:'Сложность',mode:'Режим игры',opts:'Параметры',warn:'Нет заданий для выбранных параметров. Добавьте тип или тему.',resume:'Вернуться к раунду',start:'Начать',settings:'Настройки',home:'Главная',hint:'Подсказка',solH:'Как решить',notes:'Черновик',nDraw:'Рисовать',nType:'Печатать',nClr:'Очистить',nPh:'Пишите здесь',nCv:'Область для рисования черновика',
+  o:om(['Примеры','Задачи','Геометрия','Уравнения','Однозначные','До двузначных','До трёхзначных','Без ограничений','Сложение','Вычитание','Умножение','Деление','Скобки','Проценты','Степени','Уравнения с одним неизвестным','Отношения и пропорции','Системы двух уравнений','Квадратные уравнения','Теорема Пифагора','Площади и объёмы','Целые','Отрицательные','Дроби','Десятичные','Корни','Отрицательные и дробные степени','Логарифмы','Комплексные числа','Упрощение выражений','Линейные уравнения','Свойства степеней','Неравенства','Линейная функция','Квадратичная функция','Тригонометрия','Вероятность','Производные','Прогрессии','Рост и убывание','Аналитическая геометрия','Интегралы','Исследование функций','Векторы','Выбор из 3','Выбор из 5','Свободный ответ','Тип','Разрядность','Сколько чисел','Виды чисел','Количество членов','Действия','Действия и темы','Виды чисел (помимо действительных)','Способ ответа','Заданий в раунде','Режим игры','Упражнения и задачи','Кроссворд','Положительные или отрицательные','Положительные','Периметр и площадь','Свойства корней','Дорисуй картинку','Картинок в раунде']),
+  ui:{title:'Математические игры',rKeepH:'Сохранение результатов',rKeepN:'Результаты хранятся только в браузере этого телефона. На iPhone Safari может удалить их, если игру не открывать 7 дней. Этого не происходит, если открывать игру с ярлыка на экране «Домой» (кнопка с телефоном на начальном экране объясняет, как).',rKeepB:'Попросить браузер не удалять результаты',rKeepOk:'Браузер согласился сохранить результаты и не удалит их сам.',rKeepNo:'Браузер в этот раз не согласился. Если добавить игру на экран «Домой», шансы выше, и можно попробовать позже.',rKeepNa:'Этот браузер не поддерживает такой запрос.',rT:'Мои результаты',rRk:'Твой ранг',rRanks:['Новичок','Исследователь','Вычислитель','Чемпион','Мастер','Гений'],rPts:(n,r)=>`Ещё ${n} очков до ранга «${r}»`,rTop:'Высший ранг достигнут!',rLad:'Лестница рангов',rLast:n=>n===1?'Последняя игра':`Последние игры: ${n}`,rG:n=>`Игра ${n}`,rNow:'Последняя',rUp:d=>`+${d} пунктов от первой игры к последней`,rDown:d=>`−${d} пунктов. Попробуй ещё раз!`,rSame:'Как в первой игре',rTr:'Мои кубки',rOf:(a,b)=>`${a} из ${b}`,rTip:'Нажми на кубок, чтобы узнать, как его получить.',rWon:'Получен!',rNot:'Пока нет:',rTn:['Идеальный раунд','10 подряд','Первый кроссворд','Все режимы','Без подсказок','Очень сложно','3 золота подряд','50 игр'],rTd:['Все ответы верны в одном раунде.','10 верных ответов подряд.','Закончи кроссворд.','Сыграй во все три режима игры.','Целый раунд без подсказок (не в кроссворде).','Закончи раунд уровня «{v}» на 75% и выше.','Три игры подряд с золотой медалью (90% и выше).','Сыграй 50 игр.'],rGames:'Подробности игр',rGTip:'Нажми на игру, чтобы увидеть темы и ошибки.',rOk:'Верно',rTime:'Время',rStr:'Лучшая серия',rHints:n=>`Подсказки: ${n}`,rNoMi:'В этой игре нет ошибок. Молодец!',rYou:'Твой ответ',rRight:'Верно:',rXw:'Для кроссворда нет разбивки по темам.',rMed:['Золотая медаль','Серебряная медаль','Бронзовая медаль'],rHow:'Как успехи',rBest:'Сильнее всего',rWeak:'Стоит потренировать',rPct:p=>`${p}% верно`,rPrac:t=>`Тренировать: ${t}`,rReset:'Удалить все результаты',rResetQ:'Удалить все результаты, ранг и кубки? Это нельзя отменить.',rDel:'Удалить',rCancel:'Отмена',rEmpty:'Пока нет результатов. Закончи раунд, чтобы увидеть их здесь.',rNew:'Новый кубок!',rRankUp:r=>`Новый ранг: ${r}!`,hs:'Ярлык на телефоне',hsT:'Ярлык игры на телефоне',hsI:'Добавь игру на экран «Домой» и открывай её одним касанием, как приложение.',hsA:'iPhone (Safari)',hsAs:['Открой игру в Safari.','Нажми кнопку «Поделиться» (квадрат со стрелкой вверх). Если её не видно, сначала нажми ···.','Выбери «На экран „Домой“».','Нажми «Добавить».'],hsB:'Android (Chrome)',hsBs:['Открой игру в Chrome.','Нажми меню ⋮ в углу.','Выбери «Добавить на главный экран» или «Установить приложение».','Подтверди.'],hsX:'Закрыть',lang:'Язык',lvl:'Сложность',mode:'Режим игры',opts:'Параметры',warn:'Нет заданий для выбранных параметров. Добавьте тип или тему.',resume:'Вернуться к раунду',start:'Начать',settings:'Настройки',home:'Главная',hint:'Подсказка',solH:'Как решить',notes:'Черновик',nDraw:'Рисовать',nType:'Печатать',nClr:'Очистить',nPh:'Пишите здесь',nCv:'Область для рисования черновика',
     ex:(i,n)=>`Задание <b>${i}</b> из ${n}`,sc:k=>`Верно: <b>${k}</b>`,next:'Дальше',toSum:'К итогам',ok:'Верно!',bad:'Неверно. Правильный ответ:',need1:'Введите число',need2:'Введите число в каждое поле',
     kbs:'Стереть',kmi:'Минус',ksl:'Дробная черта',kdot:'Десятичная точка',check:'Проверить',ans:'Ответ',
     done:'Раунд завершён',outOf:(k,n)=>`${ruP(k,'правильный ответ','правильных ответа','правильных ответов')} из ${n}`,pct:p=>`${p}% правильных ответов`,again:'Ещё раунд',
@@ -1463,7 +1555,7 @@ const solR=s=>s.filter((l,i)=>!i||JSON.stringify(l)!==JSON.stringify(s[i-1])).ma
 /* generators: track, type, need(S), make(S, free), weight */
 const G=[];
 const reg=(tr,type,need,make,w=1)=>G.push({tr,type,need,make,w});
-const top=t=>S=>S.ops.has(t);
+const top=t=>{const f=S=>S.ops.has(t);f.tp=t;return f};
 /* simple numbers: whole, positive, no powers */
 const simple=S=>!['שברים','עשרוניים','שורשים','שליליים'].some(x=>S.nums.has(x))&&!S.ops.has('חזקות');
 
@@ -1748,7 +1840,7 @@ const LV_OPS=[[...B4,'היקף ושטח'],['סוגריים','אחוזים'],['ח
   ['שתי משוואות בשני נעלמים','משוואה ריבועית','פישוט ביטויים','חוקי חזקות','חוקי שורשים','חזקות שליליות ושבריות','אי-שוויונות','פונקציה קווית','פונקציה ריבועית','טריגונומטריה','הסתברות'],
   ['נגזרות','סדרות','גדילה ודעיכה','גאומטריה אנליטית','אינטגרלים','חקירת פונקציות','וקטורים','לוגריתמים','מרוכבים']];
 const OPS=LV_OPS.flat();
-const ANS=['בחירה מתוך 3','בחירה מתוך 5','חופשי'],RND=['10','20','30'],MODE=['שאלות ותרגילים','תשבץ','השלמת צורות'],PIC=['2','4','6'],PM=MODE[2],GEO='גאומטריה';
+const ANS=['בחירה מתוך 3','בחירה מתוך 5','חופשי'],RND=['10','20','30'],MODE=['תרגילים ובעיות','תשבץ','השלמת צורות'],PIC=['2','4','6'],PM=MODE[2],GEO='גאומטריה';const MDI=['',`<svg class="mdi" viewBox="0 -1.5 40 28" stroke-width="1.6" aria-hidden="true"><rect x="1" y="8.5" width="7.5" height="7.5"/><rect x="8.5" y="8.5" width="7.5" height="7.5"/><rect x="16" y="8.5" width="7.5" height="7.5"/><rect x="23.5" y="8.5" width="7.5" height="7.5"/><rect x="31" y="8.5" width="7.5" height="7.5" class="fd"/><rect x="8.5" y="1" width="7.5" height="7.5" class="fd"/><rect x="8.5" y="16" width="7.5" height="7.5"/><rect x="23.5" y="16" width="7.5" height="7.5"/><rect x="31" y="1" width="7.5" height="7.5"/></svg>`,`<svg class="mdi" viewBox="0 0 40 28" stroke-width="2" aria-hidden="true"><path d="M8 26H32"/><path d="M10 26V14"/><path class="l3" d="M30 26V14"/><path class="l4" d="M6 15L20 4L34 15"/><path class="l5" d="M17 26V19H23V26"/><path class="l6" d="M25 8V4H28V10.5"/></svg>`];
 const GR=[['types','סוג',TY,1,1],['digits','ספרות',DIG],['nums','סוגי מספרים',NUM,1],['sign','חיוביים או שליליים',SGN,1,1],['counts','כמות איברים',CNT,1,1],['ops','פעולות ונושאים',OPS,1],['answer','אופן מענה',ANS],['round','תרגילים בסבב',RND],['pics','תמונות בסבב',PIC]];
 /* each level turns on all of its own options */
 const PRE=[
@@ -1778,9 +1870,9 @@ const clr=()=>{clearTimeout(tmr);tmr=0};
 const cfgKey=()=>st.mode+norm(st.sel);
 
 /* ---- screens ---- */
-const goto=id=>{clr();['set','play','sum'].forEach(x=>{$(x).hidden=x!==id});window.scrollTo(0,0);if(id==='set')rSet()};
+const goto=id=>{clr();['set','play','sum','res'].forEach(x=>{$(x).hidden=x!==id});window.scrollTo(0,0);if(id==='set')rSet()};
 const rSet=()=>{const L=LD();
-  $('mode').innerHTML=MODE.map(m=>`<button type="button" class="tb md" data-m="${m}" aria-pressed="${st.mode===m}"><b>${O(m)}</b></button>`).join('');
+  $('mode').innerHTML=MODE.map((m,i)=>`<button type="button" class="tb md" data-m="${m}" aria-pressed="${st.mode===m}">${MDI[i]}<b>${O(m)}</b></button>`).join('');
   $('lvl').innerHTML=L.lv.map((n,i)=>`<button type="button" class="lv" data-l="${i}" aria-pressed="${st.l===i}" aria-label="${n}"><span class="bars" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j<=i?'f':''}" style="height:${6+j*2.5}px"></i>`).join('')}</span><span>${n}</span></button>`).join('');
   /* every option the game mode can use is shown (see shown) */
   const xm=xwOn(),off=offOf(),vis=shown;
@@ -1802,14 +1894,14 @@ $('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else return;
   prune();save();const kb=b.matches(':focus-visible');rSet();if(kb&&fsel){const n=$('set').querySelector(fsel);if(n)n.focus()}});
 
-const start=()=>{const xm=xwOn();rd={cfg:cfgKey(),S:sets(st),gens:xm?[]:elig(st),i:0,ok:0,n:+st.sel.round,over:false,last:''};
+const start=()=>{const xm=xwOn();rd={cfg:cfgKey(),S:sets(st),gens:xm?[]:elig(st),i:0,ok:0,n:+st.sel.round,over:false,last:'',t0:Date.now()};
   if(xm){if(!opsOf(rd.S).length)return;rd.xw=makeXW(rd.S,xCols(rd.S));rd.n=rd.xw.bl.length;goto('play');showXW();return}
   if(!rd.gens.length)return;if(st.mode===PM){rd.n=+st.sel.pics;rd.pm={n:rd.n,k:0,used:[]};picLoad()}goto('play');nq()};
 /* the next question: never the same question as the last one, and never the same kind (generator, story, method) when the options allow
    another kind; among a few random candidates, the kind seen longest ago in this round wins, so kinds take turns */
 const genQ=()=>{const{gens,S}=rd,tot=gens.reduce((s,x)=>s+x.w,0),seen=rd.seen||(rd.seen={}),cs=[],fresh=c=>!c.rp&&c.kd!==rd.kd;
   for(let i=0;i<80&&!(cs.length>=8&&cs.some(fresh));i++){let r=Math.random()*tot,gn=gens[gens.length-1];for(const x of gens){r-=x.w;if(r<=0){gn=x;break}}
-    TK=[];try{const q=gn.make(S,!S.k),sig=(q.t||'')+(q.m||'')+(q.fig||'');if(cs.some(c=>c.sig===sig))continue;
+    TK=[];try{const q=gn.make(S,!S.k),sig=(q.t||'')+(q.m||'')+(q.fig||'');if(cs.some(c=>c.sig===sig))continue;q._tp=tpc(gn,q);
       cs.push({q,sig,rp:sig===rd.last,kd:gens.indexOf(gn)+'|'+TK.join()+'|'+[].concat(q.h||[]).join()})}catch(e){if(e!==0)console.error(e)}}
   if(!cs.length)return{m:'2 + 3 = '+Q,A:{k:'n',v:F(5)},h:'add',s:['2 + 3 = 5']};
   const age=c=>c.rp?2e9:c.kd===rd.kd?1e9:(seen[c.kd]??-1),c=cs.reduce((x,y)=>age(y)<age(x)?y:x);
@@ -1854,7 +1946,7 @@ const nq=()=>{clr();const pm=rd.pm;if(pm&&pm.done){pm.k++;if(pm.k<pm.n)picLoad()
     $('choices').innerHTML=o.map((x,i)=>`<button type="button" class="ch" data-i="${i}"><span class="m" dir="ltr">${fmtA(A,x)}</span></button>`).join('');$('free').innerHTML=''}
   else{rd.opts=null;$('choices').innerHTML='';$('free').innerHTML=`<div class="frow" dir="ltr">${freeHTML(A)}</div>${kpH()}`;paintF()}
   requestAnimationFrame(()=>{fit();alignFig()})};
-const done=good=>{rd.ans=true;if(good)rd.ok++;rd.i++;const A=rd.q.A,fb=$('fb'),pm=rd.pm,rev=good&&pm?picHit():null;
+const done=(good,given)=>{rd.ans=true;if(good)rd.ok++;rd.i++;rLog(good,given);const A=rd.q.A,fb=$('fb'),pm=rd.pm,rev=good&&pm?picHit():null;
   fb.className='fb '+(good?'ok':'bad');fb.innerHTML=good?SM(1)+UI('ok'):`${SM(0)}${UI('bad')} <span class="m" dir="ltr">${fmtA(A,A.v)}</span>`;fb.hidden=false;head();
   /* the guess result gets its own message: the answer can be right while the guess is wrong */
   if(rev){const g=$('gfb');g.className='fb '+rev;g.innerHTML=SM(rev==='ok')+(rev==='ok'?UI('gOk')(pName(pm.p)):UI('gBad')(pName(pm.out[pm.out.length-1])));g.hidden=false}
@@ -1863,14 +1955,14 @@ const done=good=>{rd.ans=true;if(good)rd.ok++;rd.i++;const A=rd.q.A,fb=$('fb'),p
   const nx=$('next'),auto=good&&!rev;nx.textContent=pm&&pm.done?(pm.k+1>=pm.n?UI('toSum'):UI('pNext')):!pm&&rd.i>=rd.n?UI('toSum'):UI('next');nx.classList.toggle('auto',auto);nx.hidden=false;nx.focus({preventScroll:true});if(!auto)requestAnimationFrame(()=>nx.scrollIntoView({block:'nearest',behavior:'smooth'}));
   if(auto)tmr=setTimeout(()=>{tmr=0;nq()},2000)};
 const pickC=i=>{if(rd.ans)return;const A=rd.q.A,good=same(A,rd.opts[i],A.v),bs=[...$('choices').children];
-  bs.forEach((x,j)=>{x.disabled=true;if(same(A,rd.opts[j],A.v))x.classList.add('ok')});if(!good)bs[i].classList.add('bad');done(good)};
+  bs.forEach((x,j)=>{x.disabled=true;if(same(A,rd.opts[j],A.v))x.classList.add('ok')});if(!good)bs[i].classList.add('bad');done(good,rTxt(fmtA(A,rd.opts[i])))};
 const parseN=s=>{let r;if((r=s.match(/^(-?)(\d+)\/(\d+)$/))){if(+r[3]===0)return null;return F((r[1]?-1:1)*+r[2],+r[3])}
   if((r=s.match(/^(-?)(\d*)\.?(\d*)$/))&&(r[2]||r[3])){const d=r[3]||'';return F((r[1]?-1:1)*+((r[2]||'0')+d),10**d.length)}return null};
 const submitF=()=>{const A=rd.q.A,n=A.k==='p'?2:1,vals=[];
   for(let i=0;i<n;i++){const v=parseN(rd.buf[i]||'');if(!v){rd.act=i;paintF();const fb=$('fb');fb.className='fb';fb.textContent=n>1?UI('need2'):UI('need1');fb.hidden=false;return}vals.push(v)}
   const good=same(A,n>1?vals:vals[0],A.v);
   $('free').querySelectorAll('.fld').forEach(f=>{f.classList.remove('act');f.classList.add(good?'ok':'bad')});
-  const kp=$('free').querySelector('.kp');if(kp)kp.hidden=true;done(good)};
+  const kp=$('free').querySelector('.kp');if(kp)kp.hidden=true;done(good,rd.buf.slice(0,n).map(x=>x.replace('-',MI)).join(', '))};
 const press=k=>{if(rd.ans)return;if(k==='ok'){submitF();return}let s=rd.buf[rd.act]||'';
   if(k==='bs')s=s.slice(0,-1);
   else if(k==='-')s=s.startsWith('-')?s.slice(1):'-'+s;
@@ -1878,7 +1970,7 @@ const press=k=>{if(rd.ans)return;if(k==='ok'){submitF();return}let s=rd.buf[rd.a
   else if(k==='/'){if(!s.includes('/')&&/\d$/.test(s))s+='/'}
   else if(/^\d$/.test(k)&&s.replace(/\D/g,'').length<9)s+=k;
   rd.buf[rd.act]=s;if(!$('fb').classList.contains('ok')&&!$('fb').classList.contains('bad'))$('fb').hidden=true;paintF()};
-const summary=()=>{rd.over=true;const L=LD(),n=rd.pm?rd.i:rd.n;$('sok').textContent=rd.ok;$('sof').textContent=L.ui.outOf(rd.ok,n);$('spct').textContent=n?L.ui.pct(Math.round(rd.ok/n*100)):'';$('sstk').textContent=L.lv[st.l];goto('sum')};
+const summary=()=>{rd.over=true;const L=LD(),n=rd.pm?rd.i:rd.n;$('sok').textContent=rd.ok;$('sof').textContent=L.ui.outOf(rd.ok,n);$('spct').textContent=n?L.ui.pct(Math.round(rd.ok/n*100)):'';$('sstk').textContent=L.lv[st.l];const rr=rRecord();goto('sum');rCheer(rr)};
 
 /* ---- picture mode: every correct answer adds one line to a picture; the player guesses the picture from four options at any time ---- */
 /* the next picture: one not seen on this device yet (all seen: start over), with three wrong options from its own group first */
@@ -2166,6 +2258,123 @@ const applyLang=()=>{const L=LD(),h=document.documentElement;h.lang=LG;h.dir=L.d
   $('lgm').innerHTML=ORDER.map(k=>`<button type="button" class="lgo" data-lang="${k}"${k===LG?' aria-current="true"':''}><span class="lgt"><span lang="${k}" dir="${LANGS[k].dir}">${LANGS[k].name}</span>${k==='en'?'':` <span class="lge" lang="en" dir="ltr">${ENN[k]}</span>`}</span>${k===LG?CHK:''}</button>`).join('')};
 const openLg=()=>{$('lgm').hidden=false;$('lgb').setAttribute('aria-expanded','true');const c=$('lgm').querySelector('[aria-current]');if(c)c.focus({preventScroll:true})};
 const closeLg=back=>{if($('lgm').hidden)return;$('lgm').hidden=true;$('lgb').setAttribute('aria-expanded','false');if(back)$('lgb').focus({preventScroll:true})};
+const scOpen=()=>{const d=$('scd'),e=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),li=a=>a.map(x=>`<li>${e(x)}</li>`).join('');
+  d.innerHTML=`<h2 id="sct">${e(UI('hsT'))}</h2><p>${e(UI('hsI'))}</p><h3>${e(UI('hsA'))}</h3><ol>${li(UI('hsAs'))}</ol><h3>${e(UI('hsB'))}</h3><ol>${li(UI('hsBs'))}</ol><button type="button" class="scx">${e(UI('hsX'))}</button>`;
+  closeLg(false);if(d.showModal)d.showModal();else d.setAttribute('open','')};
+$('scb').addEventListener('click',scOpen);
+$('scd').addEventListener('click',e=>{const d=$('scd');const r=d.getBoundingClientRect(),out=e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);if(e.target.closest('.scx')||out){if(d.close)d.close();else d.removeAttribute('open')}});
+
+/* ---- results: the last five finished games, a rank from them, trophies that stay, and a breakdown. Kept only on this device ---- */
+const RK='mathPractice.results.v1',RW=[.5,.65,.8,.9,1],RTH=[0,80,170,260,350,430],TRS=['perfect','s10','xw','modes','nohint','vhard','gold3','g50'],TRE=['100%','10','#','3','!','5','3×','50'],TRC=['gold','silver','bronze','gold','silver','gold','gold','silver'];
+const rE=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rLoad=()=>{let r=null;try{r=JSON.parse(localStorage.getItem(RK))}catch(e){}if(!r||typeof r!=='object')r={};
+  return{g:Array.isArray(r.g)?r.g.filter(x=>x&&Number.isFinite(x.ok)&&Number.isFinite(x.n)&&x.n>0&&MODE[x.m]&&PRE[x.l]).slice(-5):[],tr:r.tr&&typeof r.tr==='object'?r.tr:{},md:Array.isArray(r.md)?r.md:[],cnt:+r.cnt||0,gs:+r.gs||0}};
+const rSave=r=>{try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}};
+const gPct=g=>Math.round(g.ok/g.n*100),gMed=p=>p>=90?0:p>=75?1:p>=60?2:-1;
+const rPts=gs=>gs.reduce((s,g)=>s+Math.round(gPct(g)*(RW[g.l]??.5)),0),rIdx=p=>RTH.reduce((a,t,j)=>p>=t?j:a,0);
+/* a question's topics: its option when the generator belongs to one; otherwise read from what the question shows */
+const tpc=(gn,q)=>{if(gn.need.tp)return[gn.need.tp];const m=plain(q.m||''),h=(q.m||'')+(q.t||'');
+  if((m+plain(q.t||'')).includes('%'))return['אחוזים'];if(gn.type===GEO)return['היקף ושטח'];if(gn.type==='בעיות')return['בעיות'];
+  const o=[];if(m.includes('+'))o.push('חיבור');if(m.includes(' '+MI+' '))o.push('חיסור');if(m.includes('×'))o.push('כפל');if(m.includes('÷'))o.push('חילוק');
+  if(h.includes('class="fr'))o.push('שברים');if(/\d\.\d/.test(m))o.push('עשרוניים');if(m.includes('√'))o.push('שורשים');if(h.includes('<sup'))o.push('חזקות');
+  return o.length?o:['תרגילים']};
+const rLog=(good,given)=>{const q=rd.q;if(!q)return;const tp=rd.tp||(rd.tp={});(q._tp||['תרגילים']).forEach(t=>{const a=tp[t]||(tp[t]=[0,0]);a[1]++;if(good)a[0]++});
+  rd.cs=good?(rd.cs||0)+1:0;rd.bs=Math.max(rd.bs||0,rd.cs);
+  if(!good){const mi=rd.mi||(rd.mi=[]);if(mi.length<10){const qm=rTxt(q.m),qt=rTxt(q.t);
+    mi.push([qt.length>90?qt.slice(0,88)+'…':qt,qm,given==null?'':String(given),rTxt(fmtA(q.A,q.A.v))])}}};
+/* question text for the results: fractions as a/b, powers and indexes as small digits, no markup */
+const SUPC={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹','-':'⁻','−':'⁻','+':'⁺',n:'ⁿ',x:'ˣ'},SUBC={0:'₀',1:'₁',2:'₂',3:'₃',4:'₄',5:'₅',6:'₆',7:'₇',8:'₈',9:'₉'};
+const rTxt=h=>{let s=String(h||'').replace(/<br\s*\/?>/g,'; ');const w=x=>/[\s+−×÷]/.test(plain(x).trim())?`(${x})`:x;
+  for(let i=0;i<4;i++)s=s.replace(/<span class="fr[^"]*"><span>((?:(?!<span)[\s\S])*?)<\/span><span>((?:(?!<span)[\s\S])*?)<\/span><\/span>/g,(m,a,b)=>`${w(a)}/${w(b)}`);
+  const mp=(t,M,f)=>[...t].every(c=>M[c])?[...t].map(c=>M[c]).join(''):f(t);
+  s=s.replace(/<sup>([\s\S]*?)<\/sup>/g,(m,a)=>mp(plain(a),SUPC,t=>`^(${t})`)).replace(/<sub>([\s\S]*?)<\/sub>/g,(m,a)=>mp(plain(a),SUBC,t=>'_'+t));
+  return plain(s).replace(/\s+/g,' ').trim()};
+const rRecord=()=>{if(!rd||rd.rec)return null;rd.rec=1;const r=rLoad(),xw=!!rd.xw,n=rd.pm?rd.i:rd.n;if(!n)return null;
+  const before=rIdx(rPts(r.g)),g={ts:Date.now(),m:Math.max(0,MODE.indexOf(st.mode)),l:st.l,ok:rd.ok,n,t:rd.t0?Math.round((Date.now()-rd.t0)/1000):null,
+    str:xw?null:(rd.bs||0),h:xw?null:(rd.hc||0),tp:xw?null:(rd.tp||{}),mi:xw?null:(rd.mi||[])};
+  r.g=[...r.g,g].slice(-5);r.cnt++;const p=gPct(g);r.gs=p>=90?r.gs+1:0;if(!r.md.includes(g.m))r.md.push(g.m);
+  const won=[],win=k=>{if(!r.tr[k]){r.tr[k]=g.ts;won.push(k)}};
+  if(g.ok===g.n)win('perfect');if((g.str||0)>=10)win('s10');if(xw)win('xw');if([0,1,2].every(i=>r.md.includes(i)))win('modes');
+  if(!xw&&!g.h)win('nohint');if(g.l===4&&p>=75)win('vhard');if(r.gs>=3)win('gold3');if(r.cnt>=50)win('g50');
+  rSave(r);const after=rIdx(rPts(r.g));return{won,up:after>before?after:-1}};
+const trName=i=>UI('rTn')[i],trDesc=i=>UI('rTd')[i].replace('{v}',LD().lv[4]);
+const cupSvg=(i,on)=>`<svg viewBox="0 0 60 64" style="color:${on?`var(--${TRC[i]})`:'var(--rlock)'};opacity:${on?1:.6}" aria-hidden="true"><use href="#rcup"/><text x="30" y="27" text-anchor="middle" font-size="${TRE[i].length>2?11:14}" font-weight="700" font-family="Rubik,sans-serif" fill="${on?'#3b2a00':'var(--soft)'}">${rE(on?TRE[i]:'?')}</text></svg>`;
+/* a new trophy or a higher rank is celebrated on the round's summary */
+let rTm=0;
+const rToast=(a,b)=>{const t=$('rtoast');t.innerHTML=`<svg viewBox="0 0 60 64" aria-hidden="true"><use href="#rcup"/></svg><div><b>${rE(a)}</b><span class="rsub">${rE(b)}</span></div>`;t.classList.add('on');clearTimeout(rTm);rTm=setTimeout(()=>t.classList.remove('on'),3200)};
+const rConf=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('rcf'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,C=['#ffd84d','#ffffff','#ff7a7f','#5ad99a','#9bb0ff'];
+  const P=Array.from({length:120},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*11-4,r:Math.random()*6.28,s:5+Math.random()*6,c:C[Math.random()*5|0]}));let f=0;
+  const step=()=>{x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<110)requestAnimationFrame(step);else x.clearRect(0,0,W,H)};step()};
+const rCheer=rr=>{if(!rr||(!rr.won.length&&rr.up<0))return;rConf();
+  if(rr.won.length)rToast(UI('rNew'),rr.won.map(k=>trName(TRS.indexOf(k))).join(', '));else rToast(UI('rRankUp')(UI('rRanks')[rr.up]),UI('rT'))};
+/* the results screen */
+const RES={from:'set'};
+const RICON=['<svg viewBox="0 0 28 22"><path d="M4 8h6M7 5v6M15 8h7M15 15h7M4 15h6"/></svg>',
+  '<svg viewBox="0 0 28 22"><rect x="2" y="7" width="6" height="6"/><rect x="8" y="7" width="6" height="6"/><rect x="14" y="7" width="6" height="6"/><rect x="20" y="7" width="6" height="6"/><rect x="8" y="1" width="6" height="6"/><rect x="20" y="13" width="6" height="6"/></svg>',
+  '<svg viewBox="0 0 28 22"><path d="M5 20h18M7 20v-9M21 20v-9M3 12 14 3l11 9M12 20v-5h4v5"/></svg>'];
+const BADGE='<svg class="rbadge" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f2b705"/></linearGradient></defs><path d="M50 4 88 20v28c0 24-17 40-38 48C29 88 12 72 12 48V20z" fill="url(#rbg)" stroke="#b98500" stroke-width="3"/><path d="M50 14 78 26v22c0 18-12 30-28 37C34 78 22 66 22 48V26z" fill="#1f3fc4"/><path d="m50 30 6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z" fill="#ffd84d"/></svg>';
+const MED='<svg class="rmed" viewBox="0 0 26 26" role="img" aria-label="%L"><path d="M7 1h4l2 7-4 1zM19 1h-4l-2 7 4 1z" fill="var(--pen)"/><circle cx="13" cy="16" r="9" fill="var(--%C)"/><circle cx="13" cy="16" r="5.5" fill="none" stroke="#fff" stroke-opacity=".6"/></svg>';
+const mmss=t=>t==null||!Number.isFinite(t)?'—':Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const rDate=ts=>{try{return new Intl.DateTimeFormat(LG,{weekday:'short',day:'numeric',month:'long'}).format(new Date(ts))}catch(e){return''}};
+const rStairs=gs=>{const W=340,H=240,n=gs.length,sw=W/5,base=H-28,rtl=LD().dir==='rtl',ps=gs.map(gPct),X=i=>rtl?W-(i+1)*sw:i*sw,hh=p=>20+p*1.25;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${rE(ps.map(p=>p+'%').join(', '))}">`;
+  ps.forEach((p,i)=>{const h=hh(p),x=X(i),y=base-h,m=gMed(p),last=i===n-1;
+    s+=`<rect x="${x+2}" y="${y}" width="${sw-4}" height="${h}" rx="6" fill="${last?'var(--pen)':'var(--grid)'}" stroke="var(--pen)" stroke-width="1.5"/>`;
+    s+=`<text x="${x+sw/2}" y="${y+24}" text-anchor="middle" font-size="17" font-weight="700" font-family="Rubik,sans-serif" fill="${last?'var(--paper)':'var(--ink)'}">${p}%</text>`;
+    if(m>=0&&h>48)s+=`<circle cx="${x+sw/2}" cy="${y+40}" r="7" fill="var(--${['gold','silver','bronze'][m]})"/>`;
+    s+=`<text x="${x+sw/2}" y="${H-8}" text-anchor="middle" font-size="12" font-family="Rubik,sans-serif" fill="var(--soft)">${rE(last?UI('rNow'):UI('rG')(i+1))}</text>`});
+  const lx=X(n-1)+sw/2,ly=base-hh(ps[n-1]),fl=rtl?-1:1;
+  s+=`<g class="rclimb"><g transform="translate(${lx} ${ly})"><circle cx="0" cy="-34" r="7" fill="var(--hi)" stroke="var(--hiInk)" stroke-width="2"/><path d="M0-27v14M0-13l-6 12M0-13l6 12M0-22l${-8*fl} 4M0-22l${9*fl}-9" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M${9*fl}-31v-16" stroke="var(--ink)" stroke-width="2"/><path d="M${9*fl}-47l${13*fl} 4l${-13*fl} 4z" fill="var(--red)"/></g></g>`;
+  return s+'</svg>'};
+const rAgg=gs=>{const a={};gs.forEach(g=>Object.entries(g.tp||{}).forEach(([t,[o,n]])=>{if(!Number.isFinite(o)||!Number.isFinite(n))return;const x=a[t]||(a[t]=[0,0,0]);x[0]+=o;x[1]+=n;x[2]=g.l}));
+  return Object.entries(a).filter(([,x])=>x[1]>=3).map(([t,[o,n,l]])=>({t,p:Math.round(o/n*100),n,l}))};
+const rRender=()=>{const r=rLoad(),L=LD(),gs=r.g,R=UI('rRanks');let h='';
+  if(!gs.length)h+=`<section class="rcard"><p class="rsub" style="font-size:16px">${rE(UI('rEmpty'))}</p></section>`;
+  else{const pts=rPts(gs),ri=rIdx(pts),nx=ri<RTH.length-1?RTH[ri+1]:null,pr=nx?Math.round((pts-RTH[ri])/(nx-RTH[ri])*100):100;
+    h+=`<section class="rcard"><div class="rrank">${BADGE}<div><p class="rsub">${rE(UI('rRk'))}</p><p class="rk">${rE(R[ri])}</p><div class="rbar"><i style="width:${pr}%"></i></div><p class="rsub rmt">${rE(nx?UI('rPts')(nx-pts,R[ri+1]):UI('rTop'))}</p></div></div>`+
+      `<div class="rlad" role="img" aria-label="${rE(UI('rLad')+': '+R.join(', ')+'. '+UI('rRk')+': '+R[ri])}">${R.map((n,i)=>`<div class="${i<ri?'on':''}${i===ri?' now':''}"><span style="height:${10+i*7}px"></span>${i===ri?`<b>${rE(n)}</b>`:''}</div>`).join('')}</div></section>`;
+    const ps=gs.map(gPct),d=ps[ps.length-1]-ps[0];
+    h+=`<section class="rcard"><h2>${rE(UI('rLast')(gs.length))}</h2><div class="rfig">${rStairs(gs)}</div>`+
+      (gs.length>1?`<p class="rtrend${d<0?' dn':''}">${d>0?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>':''}${rE(d>0?UI('rUp')(d):d<0?UI('rDown')(-d):UI('rSame'))}</p>`:'')+'</section>'}
+  const won=TRS.filter(k=>r.tr[k]).length;
+  h+=`<section class="rcard"><h2>${rE(UI('rTr'))} <small>${rE(UI('rOf')(won,TRS.length))}</small></h2><div class="rshelf">${TRS.map((k,i)=>`<button type="button" class="rtr${r.tr[k]?'':' lk'}" data-tr="${i}" aria-pressed="false">${cupSvg(i,!!r.tr[k])}${rE(trName(i))}</button>`).join('')}</div><p class="rtip" id="rtip" aria-live="polite">${rE(UI('rTip'))}</p></section>`;
+  if(gs.length){h+=`<section class="rcard"><h2>${rE(UI('rGames'))}</h2><p class="rsub">${rE(UI('rGTip'))}</p>`+gs.map((g,i)=>({g,i})).reverse().map(({g,i})=>{const p=gPct(g),m=gMed(p),xw=g.m===1;
+      const rows=Object.entries(g.tp||{}).filter(([,v])=>Array.isArray(v)&&v[1]>0).sort((a,b)=>b[1][1]-a[1][1]).map(([t,[a,b]])=>`<div class="rrow"><span>${rE(O(t))}</span><div class="rbar"><i class="${a/b<.6?'w':''}" style="width:${Math.round(a/b*100)}%"></i></div><span>${a}/${b}</span></div>`).join('');
+      const mi=xw?`<p class="rtip">${rE(UI('rXw'))}</p>`:(g.mi||[]).length?`<ul class="rmist">${g.mi.map(([t,q,w,ok])=>`<li>${t?`<span class="t" dir="auto">${rE(t)}</span>`:''}${q?`<span class="q" dir="ltr">${rE(q)}</span>`:''}${w?`<span>${rE(UI('rYou'))} <s dir="ltr">${rE(w)}</s></span>`:''}<span>${rE(UI('rRight'))} <span class="ok" dir="ltr">${rE(ok)}</span></span></li>`).join('')}</ul>`:`<p class="rtip">${rE(UI('rNoMi'))}</p>`;
+      return`<details class="rg"${i===gs.length-1?' open':''}><summary><span class="rmi" aria-hidden="true">${RICON[g.m]}</span><span><span class="rgt">${rE(O(MODE[g.m])+' · '+L.lv[g.l])}</span><br><span class="rgm">${rE(rDate(g.ts))}</span></span><span class="rsc"><b dir="ltr">${g.ok}/${g.n}</b>${m>=0?MED.replace('%L',rE(UI('rMed')[m])).replace('%C',['gold','silver','bronze'][m]):''}</span></summary>`+
+        `<div class="rgd"><div class="rstats"><div><b>${p}%</b>${rE(UI('rOk'))}</div><div><b dir="ltr">${mmss(g.t)}</b>${rE(UI('rTime'))}</div><div><b>${g.str==null?'—':g.str}</b>${rE(UI('rStr'))}</div></div>${rows}${mi}${g.h==null?'':`<p class="rsub rmt">${rE(UI('rHints')(g.h))}</p>`}</div></details>`}).join('')+'</section>';
+    /* strongest: the best topic, only from 60% (a bronze medal); worth practicing: the weakest other topic under 100% */
+    const ag=rAgg(gs),top=ag.reduce((a,b)=>!a||b.p>a.p||(b.p===a.p&&b.n>a.n)?b:a,null),best=top&&top.p>=60?top:null,
+      wk=ag.filter(x=>x!==best&&x.p<100).reduce((a,b)=>!a||b.p<a.p||(b.p===a.p&&b.n>a.n)?b:a,null);
+    if(best||wk){const box=(k,x)=>`<div><small>${rE(UI(k))}</small><b>${rE(O(x.t))}</b><small>${rE(UI('rPct')(x.p))}</small></div>`;
+      h+=`<section class="rcard"><h2>${rE(UI('rHow'))}</h2><div class="rtwo${best&&wk?'':' one'}">${best?box('rBest',best):''}${wk?box('rWeak',wk):''}</div>`+
+        (wk?`<button type="button" class="rpr" data-pt="${rE(wk.t)}" data-pl="${wk.l}">${rE(UI('rPrac')(O(wk.t)))}</button>`:'')+'</section>'}}
+  if(gs.length||won)h+=`<section class="rcard"><h2>${rE(UI('rKeepH'))}</h2><p class="rsub" style="font-size:15px;line-height:1.5">${rE(UI('rKeepN'))}</p><p class="rks" id="rks" aria-live="polite" hidden></p><button type="button" class="rkb" id="rkb">${rE(UI('rKeepB'))}</button></section>`+
+    `<button type="button" class="rdel" id="rdel">${rE(UI('rReset'))}</button>`;
+  $('rbody').innerHTML=h;
+  try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(p=>{if(p)rKeepShow('ok')}).catch(()=>{})}catch(e){}};
+/* asks the browser to keep this site's data instead of clearing it when space runs low or after days without a visit; the browser decides */
+const rKeepShow=k=>{const p=$('rks'),b=$('rkb');if(!p)return;p.className='rks'+(k==='ok'?' ok':'');
+  p.innerHTML=(k==='ok'?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>':'')+`<span>${rE(UI(k==='ok'?'rKeepOk':k==='no'?'rKeepNo':'rKeepNa'))}</span>`;p.hidden=false;if(b)b.hidden=k==='ok'};
+const rKeep=()=>{let pr=null;try{pr=navigator.storage&&navigator.storage.persist?navigator.storage.persist():null}catch(e){pr=null}
+  if(!pr){rKeepShow('na');return}pr.then(ok=>rKeepShow(ok?'ok':'no')).catch(()=>rKeepShow('na'))};
+const rOpen=from=>{RES.from=from;goto('res');rRender()};
+/* practice the weakest topic: a round of Exercises & problems at the level it was last played, with only that topic */
+const rPractice=(t,l)=>{const old=JSON.stringify({l:st.l,sel:st.sel,mode:st.mode,cut:st.cut});l=PRE[l]?l:st.l;
+  st.l=l;st.mode=MODE[0];const p=preset(l,st.sel.round,st.sel.pics,MODE[0]);p.types=[...TY];
+  if(OPS.includes(t))p.ops=[t];else if(TY.includes(t))p.types=[t];else if(NUM.includes(t))p.nums=[t];else if(t==='שליליים')p.sign=['שליליים'];
+  st.sel=p;st.cut=[];prune();if(!canGo()){Object.assign(st,JSON.parse(old));goto('set');return}save();start()};
+$('rb').addEventListener('click',()=>{closeLg(false);rOpen('set')});
+$('tores').addEventListener('click',()=>rOpen('sum'));
+$('rback').addEventListener('click',()=>goto(RES.from==='sum'&&rd&&rd.over?'sum':'set'));
+$('rbody').addEventListener('click',e=>{const tb=e.target.closest('.rtr');if(tb){const i=+tb.dataset.tr,on=!tb.classList.contains('lk');
+    $('rbody').querySelectorAll('.rtr').forEach(x=>x.setAttribute('aria-pressed',x===tb));$('rtip').textContent=(on?UI('rWon'):UI('rNot'))+' '+trName(i)+'. '+trDesc(i);return}
+  const pb=e.target.closest('.rpr');if(pb){rPractice(pb.dataset.pt,+pb.dataset.pl);return}
+  if(e.target.closest('#rkb')){rKeep();return}
+  if(e.target.closest('#rdel')){$('rcq').textContent=UI('rResetQ');$('rcn').textContent=UI('rCancel');$('rcy').textContent=UI('rDel');const d=$('rcd');if(d.showModal)d.showModal();else d.setAttribute('open','')}});
+const rcClose=()=>{const d=$('rcd');if(d.close)d.close();else d.removeAttribute('open')};
+$('rcn').addEventListener('click',rcClose);
+$('rcy').addEventListener('click',()=>{try{localStorage.removeItem(RK)}catch(e){}rcClose();rRender()});
 const setLang=c=>{if(!LANGS[c])return;LG=c;st.lang=c;save();applyLang();closeLg(true);rSet()};
 document.addEventListener('click',e=>{if(!$('lgm').hidden&&!e.target.closest('.lgw'))closeLg(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lgm').hidden){e.preventDefault();closeLg(true)}});
@@ -2176,7 +2385,7 @@ $('next').addEventListener('click',()=>nq());
 /* keep the drawing on the grid when anything around it changes size (fonts, feedback, hint, rotating the phone) */
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(()=>{alignFig();alignPic()}));[$('play'),$('sheet'),...$('sheet').children].forEach(e=>ro.observe(e))}
 /* the Hint button opens and closes the hint, before and after the answer */
-$('hintb').addEventListener('click',()=>{if(!rd||!rd.q)return;const h=$('hint'),open=h.hidden;if(open)h.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><div>'+[].concat(rd.q.h||[]).map(k=>'<p>'+HT(k)+'</p>').join('')+'</div>';h.hidden=!open;$('hintb').setAttribute('aria-expanded',open)});
+$('hintb').addEventListener('click',()=>{if(!rd||!rd.q)return;const h=$('hint'),open=h.hidden;if(open&&rd.q&&!rd.q._h){rd.q._h=1;rd.hc=(rd.hc||0)+1}if(open)h.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><div>'+[].concat(rd.q.h||[]).map(k=>'<p>'+HT(k)+'</p>').join('')+'</div>';h.hidden=!open;$('hintb').setAttribute('aria-expanded',open)});
 /* notes: a scratch area under the question, for drawing with a finger or typing. Nothing in it is read, checked or saved,
    and every question starts with it closed and empty. Strokes are kept in CSS pixels and redrawn whenever the canvas changes size */
 const NC=$('ncv'),NX=NC.getContext('2d');let nS=[],nCur=null,nM='d',nRaf=0;
