@@ -196,6 +196,7 @@ sup,sub{font-size:.6em;line-height:0}
 .xb.bad{background:var(--badBg);color:var(--red);flex-direction:column;gap:1px}
 .xb.bad s{font-size:.6em;font-weight:500;opacity:.8}
 .xb:disabled{cursor:default}
+#xw .fr,#xbank .fr,.tl.ghost .fr{font-size:.72em}
 .xhint{margin:0;font-size:14px;line-height:1.35;color:var(--soft);text-align:center}
 .xhint.bad{color:var(--red)}
 .xask{display:flex;gap:8px}
@@ -450,7 +451,7 @@ he:{name:'עברית',dir:'rtl',lv:['קל מאוד','קל','בינוני','קש�
     ex:(i,n)=>`תרגיל <b>${i}</b> מתוך ${n}`,sc:k=>`נכונות: <b>${k}</b>`,next:'הבא',toSum:'לסיכום',ok:'נכון!',bad:'טעות. התשובה הנכונה:',need1:'יש להקליד מספר',need2:'יש להקליד מספר בכל אחת מהתיבות',
     kbs:'מחיקה',kmi:'מינוס',ksl:'קו שבר',kdot:'נקודה עשרונית',check:'בדיקה',ans:'תשובה',
     done:'סיימת את הסבב',outOf:(k,n)=>`מתוך ${n} תשובות נכונות`,pct:p=>`${p}% הצלחה`,again:'סבב נוסף',
-    xwPl:(k,n)=>`שובצו <b>${k}</b> מתוך ${n}`,xwHint:'יש לגרור מספר לתיבה ריקה, או להקיש על המספר ואז על התיבה',xwAll:'הכול נכון!',xwErr:'יש טעות בתשבץ.',xwStill:'עדיין יש טעות בתשבץ.',xwFix:'אתקן בעצמי',xwShow:'הצגת התשובות',xwFixing:'יש טעות בתשבץ. אפשר להזיז מספרים כדי לתקן.',xwRes:(k,n)=>`${k} מתוך ${n} נכונים. המספרים הנכונים מופיעים בתשבץ.`,xwBlank:'תיבה ריקה',xwBack:v=>`${v}, החזרה למאגר`,xwBk:'מאגר המספרים',xwWarn:'יש לבחור לפחות פעולה אחת.',pPic:(k,n)=>`תמונה <b>${k}</b> מתוך ${n}`,guess:'ניחוש',gQ:'מה בתמונה?',gOk:n=>`ניחשת נכון: ${n}`,gBad:n=>`הניחוש "${n}" לא נכון. אפשר לנחש שוב.`,gWait:'הניחוש ייבדק אחרי התשובה הנכונה הבאה.',pDone:'כל הקווים צוירו. מה בתמונה?',pNext:'לתמונה הבאה',pImg:'תמונה שמצטיירת קו אחר קו',pn:{house:'בית',tent:'אוהל',castle:'טירה',lighthouse:'מגדלור',car:'מכונית',sailboat:'סירת מפרש',rocket:'רקטה',airplane:'מטוס',bicycle:'אופניים',balloon:'כדור פורח',tree:'עץ',sun:'שמש',flower:'פרח',mountains:'הרים',moon:'ירח',cactus:'קקטוס',fish:'דג',cat:'חתול',butterfly:'פרפר',snail:'חילזון',bird:'ציפור',mug:'ספל',umbrella:'מטרייה',key:'מפתח',envelope:'מעטפה',kite:'עפיפון',glasses:'משקפיים',chair:'כיסא',ladder:'סולם',gift:'מתנה'}},
+    xwPl:(k,n)=>`שובצו <b>${k}</b> מתוך ${n}`,xwHint:'יש לגרור מספר לתיבה ריקה, או להקיש על המספר ואז על התיבה',xwAll:'הכול נכון!',xwErr:'יש טעות בתשבץ.',xwStill:'עדיין יש טעות בתשבץ.',xwFix:'אתקן בעצמי',xwShow:'הצגת התשובות',xwFixing:'יש טעות בתשבץ. אפשר להזיז מספרים כדי לתקן.',xwRes:(k,n)=>`${k} מתוך ${n} נכונים. המספרים הנכונים מופיעים בתשבץ.`,xwBlank:'תיבה ריקה',xwBack:v=>`${v}, החזרה למאגר`,xwBk:'מאגר המספרים',xwWarn:'יש לבחור לפחות פעולה אחת.',xwOf:'מ׳',pPic:(k,n)=>`תמונה <b>${k}</b> מתוך ${n}`,guess:'ניחוש',gQ:'מה בתמונה?',gOk:n=>`ניחשת נכון: ${n}`,gBad:n=>`הניחוש "${n}" לא נכון. אפשר לנחש שוב.`,gWait:'הניחוש ייבדק אחרי התשובה הנכונה הבאה.',pDone:'כל הקווים צוירו. מה בתמונה?',pNext:'לתמונה הבאה',pImg:'תמונה שמצטיירת קו אחר קו',pn:{house:'בית',tent:'אוהל',castle:'טירה',lighthouse:'מגדלור',car:'מכונית',sailboat:'סירת מפרש',rocket:'רקטה',airplane:'מטוס',bicycle:'אופניים',balloon:'כדור פורח',tree:'עץ',sun:'שמש',flower:'פרח',mountains:'הרים',moon:'ירח',cactus:'קקטוס',fish:'דג',cat:'חתול',butterfly:'פרפר',snail:'חילזון',bird:'ציפור',mug:'ספל',umbrella:'מטרייה',key:'מפתח',envelope:'מעטפה',kite:'עפיפון',glasses:'משקפיים',chair:'כיסא',ladder:'סולם',gift:'מתנה'}},
   t:{
     pctOf:({p,b})=>`כמה הם ${p} מתוך ${b}?`,
     waAdd:({w,a,b})=>`ל${w.n} היו ${a} מדבקות, ו${g(w,'הוא קיבל','היא קיבלה')} עוד ${b}. כמה מדבקות יש ל${w.n} עכשיו?`,
@@ -538,7 +539,7 @@ en:{name:'English',dir:'ltr',lv:['Very easy','Easy','Medium','Hard','Very hard']
     ex:(i,n)=>`Exercise <b>${i}</b> of ${n}`,sc:k=>`Correct: <b>${k}</b>`,next:'Next',toSum:'See results',ok:'Correct!',bad:'Incorrect. The correct answer:',need1:'Type a number',need2:'Type a number in each box',
     kbs:'Delete',kmi:'Minus',ksl:'Fraction bar',kdot:'Decimal point',check:'Check',ans:'Answer',
     done:'Round complete',outOf:(k,n)=>`out of ${n} correct`,pct:p=>`${p}% correct`,again:'Another round',
-    xwPl:(k,n)=>`Placed <b>${k}</b> of ${n}`,xwHint:'Drag a number into an empty box, or tap the number and then the box',xwAll:'All correct!',xwErr:'There\'s a mistake in the grid.',xwStill:'There\'s still a mistake in the grid.',xwFix:'I\'ll fix it',xwShow:'Show the answers',xwFixing:'There\'s a mistake in the grid. Move numbers to fix it.',xwRes:(k,n)=>`${k} of ${n} correct. The correct numbers are shown in the grid.`,xwBlank:'Empty box',xwBack:v=>`${v}, return to the bank`,xwBk:'Number bank',xwWarn:'Choose at least one operation.',pPic:(k,n)=>`Picture <b>${k}</b> of ${n}`,guess:'Guess',gQ:'What is the picture?',gOk:n=>`You guessed it: ${n}`,gBad:n=>`Your guess, ${n}, isn't it. You can guess again.`,gWait:'Your guess is checked after your next correct answer.',pDone:'All the lines are drawn. What is the picture?',pNext:'Next picture',pImg:'A picture drawn line by line',pn:{house:'House',tent:'Tent',castle:'Castle',lighthouse:'Lighthouse',car:'Car',sailboat:'Sailboat',rocket:'Rocket',airplane:'Airplane',bicycle:'Bicycle',balloon:'Hot-air balloon',tree:'Tree',sun:'Sun',flower:'Flower',mountains:'Mountains',moon:'Moon',cactus:'Cactus',fish:'Fish',cat:'Cat',butterfly:'Butterfly',snail:'Snail',bird:'Bird',mug:'Mug',umbrella:'Umbrella',key:'Key',envelope:'Envelope',kite:'Kite',glasses:'Glasses',chair:'Chair',ladder:'Ladder',gift:'Gift'}},
+    xwPl:(k,n)=>`Placed <b>${k}</b> of ${n}`,xwHint:'Drag a number into an empty box, or tap the number and then the box',xwAll:'All correct!',xwErr:'There\'s a mistake in the grid.',xwStill:'There\'s still a mistake in the grid.',xwFix:'I\'ll fix it',xwShow:'Show the answers',xwFixing:'There\'s a mistake in the grid. Move numbers to fix it.',xwRes:(k,n)=>`${k} of ${n} correct. The correct numbers are shown in the grid.`,xwBlank:'Empty box',xwBack:v=>`${v}, return to the bank`,xwBk:'Number bank',xwWarn:'Choose at least one operation.',xwOf:'of',pPic:(k,n)=>`Picture <b>${k}</b> of ${n}`,guess:'Guess',gQ:'What is the picture?',gOk:n=>`You guessed it: ${n}`,gBad:n=>`Your guess, ${n}, isn't it. You can guess again.`,gWait:'Your guess is checked after your next correct answer.',pDone:'All the lines are drawn. What is the picture?',pNext:'Next picture',pImg:'A picture drawn line by line',pn:{house:'House',tent:'Tent',castle:'Castle',lighthouse:'Lighthouse',car:'Car',sailboat:'Sailboat',rocket:'Rocket',airplane:'Airplane',bicycle:'Bicycle',balloon:'Hot-air balloon',tree:'Tree',sun:'Sun',flower:'Flower',mountains:'Mountains',moon:'Moon',cactus:'Cactus',fish:'Fish',cat:'Cat',butterfly:'Butterfly',snail:'Snail',bird:'Bird',mug:'Mug',umbrella:'Umbrella',key:'Key',envelope:'Envelope',kite:'Kite',glasses:'Glasses',chair:'Chair',ladder:'Ladder',gift:'Gift'}},
   t:{
     pctOf:({p,b})=>`What is ${p} of ${b}?`,
     waAdd:({w,a,b})=>`${w.n} had ${a} ${enP(a,'sticker','stickers')}, and then ${g(w,'he','she')} got ${b} more. How many stickers does ${w.n} have now?`,
@@ -626,7 +627,7 @@ fr:{name:'Français',dir:'ltr',lv:['Très facile','Facile','Moyen','Difficile','
     ex:(i,n)=>`Exercice <b>${i}</b> sur ${n}`,sc:k=>`Bonnes réponses : <b>${k}</b>`,next:'Suivant',toSum:'Voir le bilan',ok:'Juste !',bad:'Faux. La bonne réponse :',need1:'Tape un nombre',need2:'Tape un nombre dans chaque case',
     kbs:'Effacer',kmi:'Moins',ksl:'Barre de fraction',kdot:'Point décimal',check:'Vérifier',ans:'Réponse',
     done:'Série terminée',outOf:(k,n)=>`${frP(k,'bonne réponse','bonnes réponses')} sur ${n}`,pct:p=>`${p} % de bonnes réponses`,again:'Nouvelle série',
-    xwPl:(k,n)=>`Placés : <b>${k}</b> sur ${n}`,xwHint:'Faites glisser un nombre dans une case vide, ou touchez le nombre puis la case',xwAll:'Tout est juste !',xwErr:'Il y a une erreur dans la grille.',xwStill:'Il y a encore une erreur dans la grille.',xwFix:'Je corrige moi-même',xwShow:'Voir les réponses',xwFixing:'Il y a une erreur dans la grille. Déplacez des nombres pour la corriger.',xwRes:(k,n)=>`${k} sur ${n} ${k>1?'justes':'juste'}. Les bons nombres sont indiqués dans la grille.`,xwBlank:'Case vide',xwBack:v=>`${v}, remettre dans la réserve`,xwBk:'Réserve de nombres',xwWarn:'Choisissez au moins une opération.',pPic:(k,n)=>`Dessin <b>${k}</b> sur ${n}`,guess:'Deviner',gQ:'Que représente le dessin\u00a0?',gOk:n=>`Bien deviné\u00a0: ${n}`,gBad:n=>`Votre choix, ${n}, n’est pas le bon. Vous pouvez deviner encore.`,gWait:'Votre choix sera vérifié après la prochaine bonne réponse.',pDone:'Le dessin est terminé. Que représente-t-il\u00a0?',pNext:'Dessin suivant',pImg:'Un dessin qui se trace trait par trait',pn:{house:'Maison',tent:'Tente',castle:'Château',lighthouse:'Phare',car:'Voiture',sailboat:'Voilier',rocket:'Fusée',airplane:'Avion',bicycle:'Vélo',balloon:'Montgolfière',tree:'Arbre',sun:'Soleil',flower:'Fleur',mountains:'Montagnes',moon:'Lune',cactus:'Cactus',fish:'Poisson',cat:'Chat',butterfly:'Papillon',snail:'Escargot',bird:'Oiseau',mug:'Tasse',umbrella:'Parapluie',key:'Clé',envelope:'Enveloppe',kite:'Cerf-volant',glasses:'Lunettes',chair:'Chaise',ladder:'Échelle',gift:'Cadeau'}},
+    xwPl:(k,n)=>`Placés : <b>${k}</b> sur ${n}`,xwHint:'Faites glisser un nombre dans une case vide, ou touchez le nombre puis la case',xwAll:'Tout est juste !',xwErr:'Il y a une erreur dans la grille.',xwStill:'Il y a encore une erreur dans la grille.',xwFix:'Je corrige moi-même',xwShow:'Voir les réponses',xwFixing:'Il y a une erreur dans la grille. Déplacez des nombres pour la corriger.',xwRes:(k,n)=>`${k} sur ${n} ${k>1?'justes':'juste'}. Les bons nombres sont indiqués dans la grille.`,xwBlank:'Case vide',xwBack:v=>`${v}, remettre dans la réserve`,xwBk:'Réserve de nombres',xwWarn:'Choisissez au moins une opération.',xwOf:'de',pPic:(k,n)=>`Dessin <b>${k}</b> sur ${n}`,guess:'Deviner',gQ:'Que représente le dessin\u00a0?',gOk:n=>`Bien deviné\u00a0: ${n}`,gBad:n=>`Votre choix, ${n}, n’est pas le bon. Vous pouvez deviner encore.`,gWait:'Votre choix sera vérifié après la prochaine bonne réponse.',pDone:'Le dessin est terminé. Que représente-t-il\u00a0?',pNext:'Dessin suivant',pImg:'Un dessin qui se trace trait par trait',pn:{house:'Maison',tent:'Tente',castle:'Château',lighthouse:'Phare',car:'Voiture',sailboat:'Voilier',rocket:'Fusée',airplane:'Avion',bicycle:'Vélo',balloon:'Montgolfière',tree:'Arbre',sun:'Soleil',flower:'Fleur',mountains:'Montagnes',moon:'Lune',cactus:'Cactus',fish:'Poisson',cat:'Chat',butterfly:'Papillon',snail:'Escargot',bird:'Oiseau',mug:'Tasse',umbrella:'Parapluie',key:'Clé',envelope:'Enveloppe',kite:'Cerf-volant',glasses:'Lunettes',chair:'Chaise',ladder:'Échelle',gift:'Cadeau'}},
   t:{
     pctOf:({p,b})=>`Combien font ${p} de ${b} ?`,
     waAdd:({w,a,b})=>`${w.n} avait ${a} ${frP(a,'autocollant','autocollants')}, puis ${g(w,'il','elle')} en a reçu ${b} de plus. Combien d'autocollants ${w.n} a-t-${g(w,'il','elle')} maintenant ?`,
@@ -714,7 +715,7 @@ it:{name:'Italiano',dir:'ltr',lv:['Molto facile','Facile','Medio','Difficile','M
     ex:(i,n)=>`Esercizio <b>${i}</b> di ${n}`,sc:k=>`Giuste: <b>${k}</b>`,next:'Avanti',toSum:'Vedi il riepilogo',ok:'Giusto!',bad:'Sbagliato. La risposta giusta:',need1:'Scrivi un numero',need2:'Scrivi un numero in ogni casella',
     kbs:'Cancella',kmi:'Meno',ksl:'Linea di frazione',kdot:'Punto decimale',check:'Verifica',ans:'Risposta',
     done:'Giro completato',outOf:(k,n)=>`${enP(k,'risposta giusta','risposte giuste')} su ${n}`,pct:p=>`${p}% di risposte giuste`,again:'Un altro giro',
-    xwPl:(k,n)=>`Inseriti: <b>${k}</b> su ${n}`,xwHint:'Trascina un numero in una casella vuota, oppure tocca il numero e poi la casella',xwAll:'Tutto giusto!',xwErr:'C\'è un errore nella griglia.',xwStill:'C\'è ancora un errore nella griglia.',xwFix:'Correggo io',xwShow:'Mostra le risposte',xwFixing:'C\'è un errore nella griglia. Sposta i numeri per correggerlo.',xwRes:(k,n)=>`${k} su ${n} ${k===1?'giusto':'giusti'}. I numeri giusti sono indicati nella griglia.`,xwBlank:'Casella vuota',xwBack:v=>`${v}, rimetti nella riserva`,xwBk:'Riserva di numeri',xwWarn:'Scegli almeno un\'operazione.',pPic:(k,n)=>`Disegno <b>${k}</b> di ${n}`,guess:'Indovina',gQ:'Che cosa rappresenta il disegno?',gOk:n=>`Indovinato: ${n}`,gBad:n=>`La tua scelta, ${n}, non è giusta. Puoi indovinare di nuovo.`,gWait:'La tua scelta verrà controllata dopo la prossima risposta giusta.',pDone:'Il disegno è completo. Che cosa rappresenta?',pNext:'Disegno successivo',pImg:'Un disegno che si forma linea dopo linea',pn:{house:'Casa',tent:'Tenda',castle:'Castello',lighthouse:'Faro',car:'Auto',sailboat:'Barca a vela',rocket:'Razzo',airplane:'Aereo',bicycle:'Bicicletta',balloon:'Mongolfiera',tree:'Albero',sun:'Sole',flower:'Fiore',mountains:'Montagne',moon:'Luna',cactus:'Cactus',fish:'Pesce',cat:'Gatto',butterfly:'Farfalla',snail:'Lumaca',bird:'Uccello',mug:'Tazza',umbrella:'Ombrello',key:'Chiave',envelope:'Busta',kite:'Aquilone',glasses:'Occhiali',chair:'Sedia',ladder:'Scala',gift:'Regalo'}},
+    xwPl:(k,n)=>`Inseriti: <b>${k}</b> su ${n}`,xwHint:'Trascina un numero in una casella vuota, oppure tocca il numero e poi la casella',xwAll:'Tutto giusto!',xwErr:'C\'è un errore nella griglia.',xwStill:'C\'è ancora un errore nella griglia.',xwFix:'Correggo io',xwShow:'Mostra le risposte',xwFixing:'C\'è un errore nella griglia. Sposta i numeri per correggerlo.',xwRes:(k,n)=>`${k} su ${n} ${k===1?'giusto':'giusti'}. I numeri giusti sono indicati nella griglia.`,xwBlank:'Casella vuota',xwBack:v=>`${v}, rimetti nella riserva`,xwBk:'Riserva di numeri',xwWarn:'Scegli almeno un\'operazione.',xwOf:'di',pPic:(k,n)=>`Disegno <b>${k}</b> di ${n}`,guess:'Indovina',gQ:'Che cosa rappresenta il disegno?',gOk:n=>`Indovinato: ${n}`,gBad:n=>`La tua scelta, ${n}, non è giusta. Puoi indovinare di nuovo.`,gWait:'La tua scelta verrà controllata dopo la prossima risposta giusta.',pDone:'Il disegno è completo. Che cosa rappresenta?',pNext:'Disegno successivo',pImg:'Un disegno che si forma linea dopo linea',pn:{house:'Casa',tent:'Tenda',castle:'Castello',lighthouse:'Faro',car:'Auto',sailboat:'Barca a vela',rocket:'Razzo',airplane:'Aereo',bicycle:'Bicicletta',balloon:'Mongolfiera',tree:'Albero',sun:'Sole',flower:'Fiore',mountains:'Montagne',moon:'Luna',cactus:'Cactus',fish:'Pesce',cat:'Gatto',butterfly:'Farfalla',snail:'Lumaca',bird:'Uccello',mug:'Tazza',umbrella:'Ombrello',key:'Chiave',envelope:'Busta',kite:'Aquilone',glasses:'Occhiali',chair:'Sedia',ladder:'Scala',gift:'Regalo'}},
   t:{
     pctOf:({p,pn,b})=>`Quanto fa ${iL(pn)}${p} di ${b}?`,
     waAdd:({w,a,b})=>`${w.n} aveva ${a} ${enP(a,'figurina','figurine')} e poi ${b===1?"ne ha ricevuta un'altra":`ne ha ricevute altre ${b}`}. Quante figurine ha adesso ${w.n}?`,
@@ -802,7 +803,7 @@ ru:{name:'Русский',dir:'ltr',lv:['Очень легко','Легко','С
     ex:(i,n)=>`Задание <b>${i}</b> из ${n}`,sc:k=>`Верно: <b>${k}</b>`,next:'Дальше',toSum:'К итогам',ok:'Верно!',bad:'Неверно. Правильный ответ:',need1:'Введите число',need2:'Введите число в каждое поле',
     kbs:'Стереть',kmi:'Минус',ksl:'Дробная черта',kdot:'Десятичная точка',check:'Проверить',ans:'Ответ',
     done:'Раунд завершён',outOf:(k,n)=>`${ruP(k,'правильный ответ','правильных ответа','правильных ответов')} из ${n}`,pct:p=>`${p}% правильных ответов`,again:'Ещё раунд',
-    xwPl:(k,n)=>`Расставлено: <b>${k}</b> из ${n}`,xwHint:'Перетащите число в пустую клетку или нажмите на число, а затем на клетку',xwAll:'Всё верно!',xwErr:'В кроссворде есть ошибка.',xwStill:'В кроссворде всё ещё есть ошибка.',xwFix:'Я исправлю',xwShow:'Показать ответы',xwFixing:'В кроссворде есть ошибка. Переставьте числа, чтобы её исправить.',xwRes:(k,n)=>`Верно ${k} из ${n}. Правильные числа показаны в сетке.`,xwBlank:'Пустая клетка',xwBack:v=>`${v}, вернуть в набор`,xwBk:'Набор чисел',xwWarn:'Выберите хотя бы одно действие.',pPic:(k,n)=>`Картинка <b>${k}</b> из ${n}`,guess:'Угадать',gQ:'Что на картинке?',gOk:n=>`Угадано: ${n}`,gBad:n=>`Вариант «${n}» не подходит. Можно угадать ещё раз.`,gWait:'Ваш вариант проверится после следующего верного ответа.',pDone:'Все линии нарисованы. Что на картинке?',pNext:'Следующая картинка',pImg:'Картинка, которая дорисовывается линия за линией',pn:{house:'Дом',tent:'Палатка',castle:'Замок',lighthouse:'Маяк',car:'Машина',sailboat:'Парусник',rocket:'Ракета',airplane:'Самолёт',bicycle:'Велосипед',balloon:'Воздушный шар',tree:'Дерево',sun:'Солнце',flower:'Цветок',mountains:'Горы',moon:'Луна',cactus:'Кактус',fish:'Рыба',cat:'Кошка',butterfly:'Бабочка',snail:'Улитка',bird:'Птица',mug:'Кружка',umbrella:'Зонт',key:'Ключ',envelope:'Конверт',kite:'Воздушный змей',glasses:'Очки',chair:'Стул',ladder:'Лестница',gift:'Подарок'}},
+    xwPl:(k,n)=>`Расставлено: <b>${k}</b> из ${n}`,xwHint:'Перетащите число в пустую клетку или нажмите на число, а затем на клетку',xwAll:'Всё верно!',xwErr:'В кроссворде есть ошибка.',xwStill:'В кроссворде всё ещё есть ошибка.',xwFix:'Я исправлю',xwShow:'Показать ответы',xwFixing:'В кроссворде есть ошибка. Переставьте числа, чтобы её исправить.',xwRes:(k,n)=>`Верно ${k} из ${n}. Правильные числа показаны в сетке.`,xwBlank:'Пустая клетка',xwBack:v=>`${v}, вернуть в набор`,xwBk:'Набор чисел',xwWarn:'Выберите хотя бы одно действие.',xwOf:'от',pPic:(k,n)=>`Картинка <b>${k}</b> из ${n}`,guess:'Угадать',gQ:'Что на картинке?',gOk:n=>`Угадано: ${n}`,gBad:n=>`Вариант «${n}» не подходит. Можно угадать ещё раз.`,gWait:'Ваш вариант проверится после следующего верного ответа.',pDone:'Все линии нарисованы. Что на картинке?',pNext:'Следующая картинка',pImg:'Картинка, которая дорисовывается линия за линией',pn:{house:'Дом',tent:'Палатка',castle:'Замок',lighthouse:'Маяк',car:'Машина',sailboat:'Парусник',rocket:'Ракета',airplane:'Самолёт',bicycle:'Велосипед',balloon:'Воздушный шар',tree:'Дерево',sun:'Солнце',flower:'Цветок',mountains:'Горы',moon:'Луна',cactus:'Кактус',fish:'Рыба',cat:'Кошка',butterfly:'Бабочка',snail:'Улитка',bird:'Птица',mug:'Кружка',umbrella:'Зонт',key:'Ключ',envelope:'Конверт',kite:'Воздушный змей',glasses:'Очки',chair:'Стул',ladder:'Лестница',gift:'Подарок'}},
   t:{
     pctOf:({p,b})=>`Сколько составляет ${p} от ${b}?`,
     waAdd:({w,a,b})=>`${w.n} ${g(w,'собрал','собрала')} ${a} ${ruP(a,'значок','значка','значков')}, а потом ${g(w,'получил','получила')} ещё ${b}. Сколько значков у ${g(w,'него','неё')} теперь?`,
@@ -1498,26 +1499,30 @@ reg('a','גאומטריה',top('היקף ושטח'),S=>{const L=S.D===1?9:20,v=R
 /* ---- track b ---- */
 /* only negatives: × and ÷ alone need an odd count of numbers (3 or more) for a negative answer */
 const negOk=S=>{const o=opsOf(S);return!o.length||o.includes('+')||o.includes('−')||[...S.counts].some(c=>c>=3&&c%2===1)};
-reg('b','תרגילים',S=>!simple(S)&&(opsOf(S).length>0||S.ops.has('חזקות'))&&(!S.no||negOk(S)),S=>{
+/* digits cap the whole numbers (negatives too) and the numerators of these exercises; today's ranges are already
+   under two digits, so only one digit changes them. Decimals, roots and powers keep their ranges */
+const bCap=S=>{const n=S.nums.size?S.nums:new Set(['שלמים']);return n.has('שלמים')||n.has('שברים')||(!n.has('עשרוניים')&&!n.has('שורשים'))};
+reg('b','תרגילים',S=>!simple(S)&&(opsOf(S).length>0||S.ops.has('חזקות'))&&(!S.no||negOk(S)),S=>{const cp=S.cap;
   const ops=opsOf(S),no=S.no,md=no&&ops.length&&!ops.includes('+')&&!ops.includes('−'),n=ops.length?+pick([...S.counts].filter(c=>!md||(c>=3&&c%2===1))):1,par=S.ops.has('סוגריים')&&n>=3,nums=S.nums.size?S.nums:new Set(['שלמים']),neg=nums.has('שליליים');
   const f0=nums.has('שברים'),d0=nums.has('עשרוניים'),style=f0&&d0?(coin()?'f':'d'):f0?'f':d0?'d':null;
   const kinds=[];if(nums.has('שלמים')||(!style&&!nums.has('שורשים')))kinds.push('i');if(style)kinds.push(style);if(nums.has('שורשים'))kinds.push('r');if(S.ops.has('חזקות'))kinds.push('p');if(!kinds.length)kinds.push('i');
   const special=kinds.filter(k=>k!=='i');
   const lf=k=>{let v,h;
-    if(k==='f'){const d=R(2,9);let a;do{a=R(1,d+4)}while(a%d===0);v=F(a,d);h=fr(v.n,v.d)}
+    if(k==='f'){const d=R(2,9);let a;do{a=R(1,Math.min(d+4,cp))}while(a%d===0);v=F(a,d);h=fr(v.n,v.d)}
     else if(k==='d'){let a;do{a=R(1,99)}while(a%10===0);v=F(a,10);h=''+a/10}
     else if(k==='r'){const b=R(2,12);v=F(b);h=rt(b*b)}
     else if(k==='p'&&no){const e=coin()?3:5,b=e===3?R(2,5):R(2,3);v=F(-(b**e));h=`(${MI}${b})${sup(e)}`}
     else if(k==='p'){const t=R(0,2),b=t===0?R(2,9):t===1?R(2,5):2,e=t===0?2:t===1?3:R(4,6);v=F(b**e);h=b+sup(e)}
-    else{const b=R(1,12);v=F(b);h=''+b}
+    else{const b=R(1,Math.min(12,cp));v=F(b);h=''+b}
     const ng=no?k!=='p':neg&&(k==='i'||k==='f'||k==='d')&&coin(.4);if(ng){v=F(-v.n,v.d);h=MI+h}
     return{v,h,neg:ng,k}};
-  const c={int:!style,pos:!neg,neg,no,dl:12,max:1000,md:style==='f'?60:style==='d'?1000:1,leaf:()=>lf(pick(kinds)),mk:d=>({v:F(d),h:sN(d),neg:d<0,k:'i'})};
+  const c={int:!style,pos:!neg,neg,no,dl:Math.min(12,cp),max:1000,md:style==='f'?60:style==='d'?1000:1,leaf:()=>lf(pick(kinds)),mk:d=>({v:F(d),h:sN(d),neg:d<0,k:'i'})};
   for(let i=0;i<500;i++){const tp=par&&i<350,t=n===1?{}:tp?rtree(n,ops):flat(n,ops);
     try{const v=assign(t,c),s=disp(t);if(tp&&!s.p)continue;if(special.length&&!leaves(t).some(l=>special.includes(l.k)))continue;if(style==='d'&&(places(v)<0||places(v)>3))continue;
       if(no&&(v.n>=0||leaves(t).some(l=>l.v.n>=0)))continue;
       return{m:s.h+' = '+Q,A:{k:'n',v,dec:style==='d',mix:!!style,wrong:ltr(t),ng:no},h:exH(t,s,v),s:exSteps(t,style==='d')}}catch(e){if(e!==0)throw e}}
   throw 0},2);
+const GB=G[G.length-1];
 reg('b','תרגילים',S=>!simple(S)&&S.ops.has('אחוזים'),()=>{const p=pick([5,10,12,15,20,25,30,40,60,75,80]),st=100/gcd(p,100),b=st*R(1,Math.max(1,Math.floor(600/st))),x=b*p/100,v=R(0,2);
   if(v===0)return{t:T('pctOf',{p:m(p+'%'),pn:p,b:m(b)}),A:{k:'n',v:F(x),pos:true},h:'pctOf',s:pctS(p,b)};
   if(v===1)return{t:T('pctWhat',{x:m(x),b:m(b)}),A:{k:'n',v:F(p),suf:'%',pos:true},h:'pctWhat',s:[`${x} × 100 = ${x*100}`,`${x*100} ÷ ${b} = ${p}%`]};
@@ -1747,20 +1752,22 @@ const ANS=['בחירה מתוך 3','בחירה מתוך 5','חופשי'],RND=['1
 const GR=[['types','סוג',TY,1,1],['digits','ספרות',DIG],['nums','סוגי מספרים',NUM,1],['sign','חיוביים או שליליים',SGN,1,1],['counts','כמות איברים',CNT,1,1],['ops','פעולות ונושאים',OPS,1],['answer','אופן מענה',ANS],['round','תרגילים בסבב',RND],['pics','תמונות בסבב',PIC]];
 /* each level turns on all of its own options */
 const PRE=[
-  {types:['תרגילים','בעיות','גאומטריה'],digits:DIG[1],nums:['שלמים'],sign:['חיוביים'],counts:['2','3','4'],ops:LV_OPS[0],answer:ANS[0]},
-  {types:['תרגילים','בעיות','גאומטריה'],digits:DIG[3],nums:['שלמים'],sign:['חיוביים'],counts:CNT,ops:[...LV_OPS[0],...LV_OPS[1]],answer:ANS[1]},
-  {types:TY,digits:DIG[3],nums:NUM,sign:SGN,counts:CNT,ops:[...B4,...LV_OPS[1],...LV_OPS[2]],answer:ANS[1]},
-  {types:TY,digits:DIG[3],nums:['שלמים'],sign:SGN,counts:CNT,ops:LV_OPS[3],answer:ANS[1]},
-  {types:['תרגילים','בעיות','גאומטריה'],digits:DIG[3],nums:['שלמים'],sign:['חיוביים'],counts:CNT,ops:LV_OPS[4],answer:ANS[1]}];
-const XL=3;/* crossword needs plain arithmetic: levels from XL up have none */
-const preset=(l,round,pics)=>{const p=JSON.parse(JSON.stringify(PRE[l]));p.round=RND.includes(round)?round:'10';p.pics=PIC.includes(pics)?pics:PIC[0];return p};
+  {types:['תרגילים'],digits:DIG[1],nums:['שלמים'],sign:['חיוביים'],counts:['2','3'],ops:[...B4],answer:ANS[0]},
+  {types:['תרגילים','בעיות'],digits:DIG[2],nums:['שלמים'],sign:['חיוביים'],counts:['2','3','4'],ops:[...B4,...LV_OPS[1]],answer:ANS[1]},
+  {types:TY,digits:DIG[3],nums:NUM,sign:SGN,counts:['2','3','4','5'],ops:[...LV_OPS[0],...LV_OPS[1],...LV_OPS[2]],answer:ANS[1]},
+  {types:TY,digits:DIG[3],nums:['שלמים'],sign:SGN,counts:CNT,ops:[...LV_OPS[0],'אחוזים',...LV_OPS[3]],answer:ANS[1]},
+  {types:TY,digits:DIG[3],nums:['שלמים'],sign:['חיוביים'],counts:CNT,ops:[...LV_OPS[0],'אחוזים',...LV_OPS[4]],answer:ANS[1]}];
+/* the crossword's own topics, per level: fractions and percentages from Hard, and powers at Very hard; the other options come from PRE */
+const XT={'שברים':'nums','אחוזים':'ops','חזקות':'ops'},XPRE=[[],[],[],['שברים','אחוזים'],['שברים','אחוזים','חזקות']];
+const preset=(l,round,pics,mode)=>{const p=JSON.parse(JSON.stringify(PRE[l]));
+  if(mode===MODE[1])Object.entries(XT).forEach(([x,id])=>{p[id]=p[id].filter(y=>y!==x);if(XPRE[l].includes(x))p[id].push(x)});p.round=RND.includes(round)?round:'10';p.pics=PIC.includes(pics)?pics:PIC[0];return p};
 /* settings saved before the tracks were merged: the old track and level map to the level that now holds them */
 const OLDL={a:[0,0,1,1,1],b:[2,2,2,2,3],c:[3,3,3,4,4]};
 const fixM=s=>{if(s&&s.sel){if(s.t!==undefined){s.l=(OLDL[s.t]||[])[s.l]??0;s.sel=preset(s.l,s.sel.round,s.sel.pics);delete s.t}
-  s.mode=MODE.includes(s.mode)?s.mode:MODE.includes(s.sel.mode)?s.sel.mode:MODE[0];delete s.sel.mode;if(!PIC.includes(s.sel.pics))s.sel.pics=PIC[0];if(s.l>=XL&&s.mode===MODE[1])s.mode=MODE[0]}return s};
+  s.mode=MODE.includes(s.mode)?s.mode:MODE.includes(s.sel.mode)?s.sel.mode:MODE[0];delete s.sel.mode;if(!PIC.includes(s.sel.pics))s.sel.pics=PIC[0]}return s};
 const norm=sel=>JSON.stringify(GR.map(([id,,o,multi])=>multi?o.filter(x=>sel[id].includes(x)):sel[id]));
 const sets=s=>{const sg=s.sel.sign||[],nums=new Set(s.sel.nums||[]);if(sg.includes('שליליים'))nums.add('שליליים');
-  return{types:new Set(s.mode===PM?s.sel.types.filter(x=>x!==GEO):s.sel.types),counts:new Set(s.sel.counts),ops:new Set(s.sel.ops),nums,no:sg.includes('שליליים')&&!sg.includes('חיוביים'),tt:s.l===0,D:DIGN[s.sel.digits]||1,k:s.sel.answer===ANS[0]?3:s.sel.answer===ANS[1]?5:0}};
+  return{types:new Set(s.mode===PM?s.sel.types.filter(x=>x!==GEO):s.sel.types),counts:new Set(s.sel.counts),ops:new Set(s.sel.ops),nums,no:sg.includes('שליליים')&&!sg.includes('חיוביים'),tt:s.l===0,D:DIGN[s.sel.digits]||1,cap:DIGN[s.sel.digits]?10**DIGN[s.sel.digits]-1:1e9,k:s.sel.answer===ANS[0]?3:s.sel.answer===ANS[1]?5:0}};
 const elig=s=>{const S=sets(s);return G.filter(x=>S.types.has(x.type)&&x.need(S))};
 const valid=s=>!!(s&&PRE[s.l]&&s.sel&&GR.every(([id,,o,multi])=>multi?Array.isArray(s.sel[id])&&s.sel[id].every(x=>o.includes(x)):o.includes(s.sel[id])||id==='digits'&&s.sel[id]===''));
 const KEY='mathPractice.v1';
@@ -1773,8 +1780,8 @@ const cfgKey=()=>st.mode+norm(st.sel);
 /* ---- screens ---- */
 const goto=id=>{clr();['set','play','sum'].forEach(x=>{$(x).hidden=x!==id});window.scrollTo(0,0);if(id==='set')rSet()};
 const rSet=()=>{const L=LD();
-  $('mode').innerHTML=MODE.map(m=>`<button type="button" class="tb md" data-m="${m}" aria-pressed="${st.mode===m}"${m===MODE[1]&&st.l>=XL?' disabled':''}><b>${O(m)}</b></button>`).join('');
-  $('lvl').innerHTML=L.lv.map((n,i)=>`<button type="button" class="lv" data-l="${i}" aria-pressed="${st.l===i}" aria-label="${n}"${i>=XL&&st.mode===MODE[1]?' disabled':''}><span class="bars" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j<=i?'f':''}" style="height:${6+j*2.5}px"></i>`).join('')}</span><span>${n}</span></button>`).join('');
+  $('mode').innerHTML=MODE.map(m=>`<button type="button" class="tb md" data-m="${m}" aria-pressed="${st.mode===m}"><b>${O(m)}</b></button>`).join('');
+  $('lvl').innerHTML=L.lv.map((n,i)=>`<button type="button" class="lv" data-l="${i}" aria-pressed="${st.l===i}" aria-label="${n}"><span class="bars" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j<=i?'f':''}" style="height:${6+j*2.5}px"></i>`).join('')}</span><span>${n}</span></button>`).join('');
   /* every option the game mode can use is shown (see shown) */
   const xm=xwOn(),off=offOf(),vis=shown;
   $('groups').innerHTML=GR.map(([id,lab,all,multi])=>[id,lab,all.filter(o=>vis(id,o)),multi]).filter(g=>g[2].length).map(([id,lab,opts,multi])=>`<div class="grp${opts.every(o=>off.has(id+'|'+o))?' off':''}"><h3>${O(lab)}</h3><div class="chips">${opts.map(o=>{const on=multi?st.sel[id].includes(o):st.sel[id]===o;return`<button type="button" class="chip" data-g="${id}" data-o="${o}" aria-pressed="${on}"${off.has(id+'|'+o)?' disabled':''}>${O(o)}</button>`}).join('')}</div></div>`).join('');
@@ -1785,8 +1792,8 @@ $('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.id==='lgb'){$('lgm').hidden?openLg():closeLg(false);return}
   if(b.dataset.lang){setLang(b.dataset.lang);return}
   if(b.disabled)return;
-  if(b.dataset.m){st.mode=b.dataset.m;fsel=`[data-m="${st.mode}"]`}
-  else if(b.dataset.l){st.l=+b.dataset.l;st.sel=preset(st.l,st.sel.round,st.sel.pics);st.cut=[];fsel=`[data-l="${st.l}"]`}
+  if(b.dataset.m){const was=st.mode===MODE[1];st.mode=b.dataset.m;if(was!==(st.mode===MODE[1])){st.sel=preset(st.l,st.sel.round,st.sel.pics,st.mode);st.cut=[]}fsel=`[data-m="${st.mode}"]`}
+  else if(b.dataset.l){st.l=+b.dataset.l;st.sel=preset(st.l,st.sel.round,st.sel.pics,st.mode);st.cut=[];fsel=`[data-l="${st.l}"]`}
   else if(b.dataset.g){const id=b.dataset.g,o=b.dataset.o,gd=GR.find(x=>x[0]===id);
     if(gd[3]){const a=st.sel[id],i=a.indexOf(o),off=offOf();if(i>=0){if(gd[4]&&a.filter(x=>shown(id,x)&&!off.has(id+'|'+x)).length===1)return;a.splice(i,1)}else a.push(o)}else st.sel[id]=o;
     fsel=`[data-g="${id}"][data-o="${o}"]`}
@@ -1912,15 +1919,17 @@ const picLang=()=>{const pm=rd.pm;rd.lg=LG;gRender();head();$('fb').innerHTML=SM
 $('pbox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!rd||!rd.pm)return;if(b.id==='gb')gOpen($('guess').hidden);else if(b.dataset.p)gPick(+b.dataset.p)});
 
 /* ---- crossword ---- */
-const xwOn=()=>st.mode===MODE[1]&&st.l<XL;
-/* the options a game mode shows: crossword uses only digits, signs and the four operations; the picture mode counts pictures
+const xwOn=()=>st.mode===MODE[1];
+/* the options a game mode shows: crossword uses only digits, signs, fractions, the four operations, percentages and powers; the picture mode counts pictures
    instead of exercises and has no geometry */
 const shown=(id,o)=>xwOn()?(XU[id]||[]).includes(o):st.mode===PM?id!=='round'&&!(id==='types'&&o===GEO):id!=='pics';
 /* options that cannot change the round, given the other choices: shown faded, locked and unchecked (see prune) */
-const XU={digits:DIG,sign:SGN,ops:B4},CU=['פישוט ביטויים','חוקי חזקות','טריגונומטריה','נגזרות','אינטגרלים'],EQ=['משוואה בנעלם אחד','שתי משוואות בשני נעלמים','משוואה ריבועית'];
+const XU={digits:DIG,sign:SGN,nums:['שברים'],ops:[...B4,'אחוזים','חזקות']},CU=['פישוט ביטויים','חוקי חזקות','טריגונומטריה','נגזרות','אינטגרלים'],EQ=['משוואה בנעלם אחד','שתי משוואות בשני נעלמים','משוואה ריבועית'];
 const offOf=()=>{const s=st.sel,S=sets(st),T=S.types,off=new Set(),K=(id,x)=>id+'|'+x;
-  /* crossword: only digits, signs and the four operations are shown; digits size positive numbers only, and only negatives allow + and − alone */
-  if(xwOn()){if(S.nums.has('שליליים'))DIG.forEach(x=>off.add(K('digits',x)));if(S.no)['כפל','חילוק'].forEach(x=>off.add(K('ops',x)));return off}
+  /* crossword: digits size whole positive numbers only; only negatives allow + and − alone; fractions need one of the four operations
+     (percentage and power lines are whole numbers) */
+  if(xwOn()){const fr=S.nums.has('שברים')&&B4.some(x=>S.ops.has(x));if(S.nums.has('שליליים')||fr)DIG.forEach(x=>off.add(K('digits',x)));
+    if(S.no)['כפל','חילוק','אחוזים','חזקות'].forEach(x=>off.add(K('ops',x)));if(!B4.some(x=>S.ops.has(x)&&!off.has(K('ops',x))))off.add(K('nums','שברים'));return off}
   const b={types:T,counts:new Set(CNT),ops:new Set(),nums:new Set(),D:1,k:3};
   const gate=(id,x)=>G.some(g=>T.has(g.type)&&!g.need(b)&&g.need({...b,[id]:new Set([x])}));
   const fade=(id,x,ok)=>{if(!ok)off.add(K(id,x))},act=id=>(s[id]||[]).filter(x=>!off.has(K(id,x)));
@@ -1933,13 +1942,14 @@ const offOf=()=>{const s=st.sel,S=sets(st),T=S.types,off=new Set(),K=(id,x)=>id+
   const smp=simple({nums:A,ops}),md=!smp&&sg.includes('שליליים')&&!sg.includes('חיוביים')&&b4&&!ops.has('חיבור')&&!ops.has('חיסור');
   CNT.forEach(c=>fade('counts',c,(ex&&b4&&!(md&&c%2===0))||(smp&&T.has('בעיות')&&WA.some(w=>''+w.n===c&&w.ops.every(x=>ops.has(x))))||(ex&&CU.some(x=>ops.has(x)))));
   fade('ops',P,(ex&&b4&&act('counts').some(c=>+c>=3))||(T.has('משוואות')&&ops.has(EQ[0])));
-  /* digits size the whole numbers of family-a questions only */
-  const S2={...S,ops,nums:A,counts:new Set(act('counts'))};DIG.forEach(x=>fade('digits',x,G.some(g=>g.tr==='a'&&T.has(g.type)&&g.need(S2))));
+  /* digits size the whole numbers of family-a questions, and cap whole numbers and numerators in family-b exercises */
+  const S2={...S,ops,nums:A,counts:new Set(act('counts'))},dg=G.some(g=>g.tr==='a'&&T.has(g.type)&&g.need(S2))||(ex&&GB.need(S2)&&bCap(S2));
+  DIG.forEach(x=>fade('digits',x,dg));
   return off};
 /* a shown option that turns faded is unchecked; once it can change the round again it comes back as the level has it.
    Unchecking can fade other options and bring others back, so this runs until nothing changes. A group that needs a choice
    (digits, signs, counts) and has none of its live options checked gets the level's live options. Hidden options are left alone */
-const prune=()=>{const s=st.sel,p=PRE[st.l],cut=new Set(Array.isArray(st.cut)?st.cut:[]),vis=shown;
+const prune=()=>{const s=st.sel,p=preset(st.l,'','',st.mode),cut=new Set(Array.isArray(st.cut)?st.cut:[]),vis=shown;
   for(let n=0;n<12;n++){const off=offOf();let ch=false;
     const on=(id,o,multi)=>multi?s[id].includes(o):s[id]===o,lv=(id,o,multi)=>multi?p[id].includes(o):p[id]===o,set=(id,o,multi,v)=>{if(on(id,o,multi)===v)return;ch=true;
       if(multi){if(v)s[id].push(o);else s[id].splice(s[id].indexOf(o),1)}else s[id]=v?o:''};
@@ -1950,14 +1960,19 @@ const prune=()=>{const s=st.sel,p=PRE[st.l],cut=new Set(Array.isArray(st.cut)?st
     if(!ch)break}
   st.cut=[...cut]};
 const canGo=()=>xwOn()?xCfg(sets(st)).ops.length>0:elig(st).length>0;
-const xf=v=>v<0?MI+(-v):''+v;
+const xf=k=>{const p=k.endsWith('%'),[n,d]=(p?k.slice(0,-1):k).split('/').map(Number),a=Math.abs(n);return(n<0?MI:'')+(d?fr(a,d):''+a)+(p?'%':'')};
+const xa=k=>k.replace('-',MI);
 let supp=false,dg=null,asr=0;
 const xMode=on=>{$('play').classList.toggle('xwm',on);$('sheet').classList.toggle('xwm',on);$('ans').classList.toggle('xwm',on);
   ['qt','qm','qf','tools','choices','free'].forEach(id=>{$(id).hidden=on});['xw','xhint','xbank'].forEach(id=>{$(id).hidden=!on});$('xask').hidden=true;if(on)['hintb','hint','sol','notes','pbox','gfb'].forEach(id=>{$(id).hidden=true})};
 const sizeXW=()=>{const X=rd&&rd.xw;if(!X||$('play').hidden)return;
   const s=Math.max(24,Math.min(60,Math.floor(($('sheet').clientWidth-4)/X.W))),g=$('xw').style,fz=n=>Math.max(10,Math.min(s*.5,(s-8)/(.6*n)))+'px';
   g.setProperty('--w',X.W);g.setProperty('--cs',s+'px');g.setProperty('--cf',s*.5+'px');
-  $('xw').querySelectorAll('.xq.n,.xb').forEach(e=>{const t=e.children.length?[...e.children]:[e];e.style.fontSize=fz(Math.max(1,...t.map(c=>c.textContent.length)))})};
+  /* a checked square stacks the wrong value over the right one: with fractions, the font also has to fit the height */
+  $('xw').querySelectorAll('.xq.n,.xb').forEach(e=>{const bad=e.classList.contains('bad'),t=bad?[...e.children]:[e];let f=fz(Math.max(1,...t.map(xLen)));
+    if(bad&&e.querySelector('.fr'))f=`min(${f},${(s-6)/t.reduce((h,c)=>h+(c.querySelector('.fr')?1.7:1.05)*(c.tagName==='S'?.6:1),0)}px)`;e.style.fontSize=f})};
+/* how many characters wide a value is: a fraction is as wide as its longer part, in smaller digits */
+const xLen=e=>{const f=e.querySelector('.fr'),x=e.textContent;if(!f)return x.length;const[t,b]=f.children;return(x.startsWith(MI)?1:0)+(x.endsWith('%')?1:0)+.72*Math.max(t.textContent.length,b.textContent.length)+.4};
 const xCols=S=>{const P=xCfg(S),av=Math.min(560,innerWidth)-20,cm=Math.max(32,Math.ceil(.6*12.5*P.L+8));let c=Math.floor(av/cm);if(c%2===0)c--;return Math.max(7,Math.min(13,c))};
 const renderXW=fs=>{const X=rd.xw,placed=new Set(X.pl.filter(t=>t!=null));
   $('xw').setAttribute('aria-label',O(MODE[1]));
@@ -1965,13 +1980,13 @@ const renderXW=fs=>{const X=rd.xw,placed=new Set(X.pl.filter(t=>t!=null));
     if(!c)return'<span></span>';
     if(c.k==='x')return'<span class="xq xx"></span>';
     if(c.k==='n')return`<span class="xq n">${xf(c.v)}</span>`;
-    if(c.k==='o')return`<span class="xq o">${c.s}</span>`;
+    if(c.k==='o')return`<span class="xq o">${c.s==='%'?UI('xwOf'):c.s}</span>`;
     const t=X.pl[c.b],v=t==null?null:X.tiles[t],a=X.bl[c.b];
     if(X.done){const good=v===a;
-      if(t==null)return`<button type="button" class="xb bad" data-b="${c.b}" disabled aria-label="${UI('xwBlank')}, ${UI('bad')} ${xf(a)}"><b>${xf(a)}</b></button>`;
-      return`<button type="button" class="xb ${good?'ok':'bad'}" data-b="${c.b}" disabled aria-label="${xf(v)}, ${good?UI('ok'):UI('bad')+' '+xf(a)}">${good?xf(v):`<s>${xf(v)}</s><b>${xf(a)}</b>`}</button>`}
+      if(t==null)return`<button type="button" class="xb bad" data-b="${c.b}" disabled aria-label="${UI('xwBlank')}, ${UI('bad')} ${xa(a)}"><b>${xf(a)}</b></button>`;
+      return`<button type="button" class="xb ${good?'ok':'bad'}" data-b="${c.b}" disabled aria-label="${xa(v)}, ${good?UI('ok'):UI('bad')+' '+xa(a)}">${good?xf(v):`<s>${xf(v)}</s><b>${xf(a)}</b>`}</button>`}
     return t==null?`<button type="button" class="xb${X.sel!=null?' can':''}" data-b="${c.b}" aria-label="${UI('xwBlank')}"></button>`
-      :`<button type="button" class="xb has" data-b="${c.b}" aria-label="${UI('xwBack')(xf(v))}">${xf(v)}</button>`}).join('');
+      :`<button type="button" class="xb has" data-b="${c.b}" aria-label="${UI('xwBack')(xa(v))}">${xf(v)}</button>`}).join('');
   $('xbank').setAttribute('aria-label',UI('xwBk'));
   $('xbank').innerHTML=X.tiles.map((v,t)=>placed.has(t)?`<span class="tl gone" aria-hidden="true">${xf(v)}</span>`:`<button type="button" class="tl" data-t="${t}" aria-pressed="${X.sel===t}">${xf(v)}</button>`).join('');
   xUI();head();sizeXW();
@@ -2013,7 +2028,7 @@ const xScroll=()=>{if(!dg||!dg.on)return;const m=56,v=dg.y<m?-(m-dg.y)/4:dg.y>in
 document.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;dg.x=e.clientX;dg.y=e.clientY;
   if(!dg.on){if(Math.hypot(dg.x-dg.x0,dg.y-dg.y0)<7)return;dg.on=true;const X=rd.xw,src=dg.el.querySelector('.tl')||dg.el,r=src.getBoundingClientRect(),gh=document.createElement('div');
     X.sel=null;$('xbank').querySelectorAll('[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));$('xw').querySelectorAll('.can').forEach(b=>b.classList.remove('can'));
-    gh.className='tl ghost';gh.setAttribute('aria-hidden','true');gh.textContent=xf(X.tiles[dg.t]);
+    gh.className='tl ghost';gh.setAttribute('aria-hidden','true');gh.innerHTML=xf(X.tiles[dg.t]);
     Object.assign(gh.style,{width:r.width+'px',height:r.height+'px',fontSize:getComputedStyle(src).fontSize});document.body.appendChild(gh);
     dg.gh=gh;dg.w=r.width;dg.h=r.height;dg.el.classList.add('src');asr=requestAnimationFrame(xScroll)}
   e.preventDefault();xMove()},{passive:false});
@@ -2025,37 +2040,65 @@ document.addEventListener('pointerup',e=>{if(dg&&e.pointerId===dg.id)xEnd(true)}
 document.addEventListener('pointercancel',e=>{if(dg&&e.pointerId===dg.id)xEnd(false)});
 
 /* crossword generator: random interlocking lines "a op b = c" on a lattice of number cells */
-const xCfg=S=>{const ops=opsOf(S);
-  if(S.nums.has('שליליים')){const neg=S.nums.has('שליליים'),no=!!S.no;return{ops:no?ops.filter(o=>o==='+'||o==='−'):ops,lim:12,cap:S.tt?99:200,tt:S.tt,neg,no,L:neg?4:3,sm:()=>R(1,12),dv:()=>R(2,12)}}
+/* lines are "a op b = c"; % is "a% of b" and ^ is "a to the power b". Fractions keep whole numbers small, as negatives do */
+const xCfg=S=>{const ops=opsOf(S);if(S.ops.has('אחוזים'))ops.push('%');if(S.ops.has('חזקות'))ops.push('^');
+  const neg=S.nums.has('שליליים'),no=!!S.no,fr=S.nums.has('שברים')&&ops.some(o=>'+−×÷'.includes(o));
+  if(neg||fr)return{ops:no?ops.filter(o=>o==='+'||o==='−'):ops,lim:12,cap:S.tt?99:200,tt:S.tt,neg,no,fr,L:neg?4:3,sm:()=>R(1,12),dv:()=>R(2,12)};
   /* Very easy: no number in the grid, results included, goes past the digits setting (two digits at least) */
-  const D=S.D,cap=S.tt?Math.max(99,10**D-1):[0,99,999,9999,99999][D];return{ops,lim:10**D-1,cap,tt:S.tt,neg:false,L:(''+cap).length,sm:()=>rdD(D),dv:()=>Math.max(2,rdD(Math.min(D,2)))}};
+  const D=S.D,cap=S.tt?Math.max(99,10**D-1):[0,99,999,9999,99999][D];return{ops,lim:10**D-1,cap,tt:S.tt,neg:false,fr:false,L:Math.max((''+cap).length,ops.includes('%')?3:0),sm:()=>rdD(D),dv:()=>Math.max(2,rdD(Math.min(D,2)))}};
+/* fractions are kept as plain numbers, snapped to the nearest fraction with a denominator up to XMD */
+const XMD=12,xFr=x=>{for(let d=1;d<=XMD;d++){const n=Math.round(x*d);if(Math.abs(x*d-n)<1e-7)return[n,d]}return null};
+const xSnap=x=>{if(!Number.isFinite(x))return NaN;const f=xFr(x);return f?f[0]/f[1]:NaN};
+const xRoot=(c,b)=>{if(!(c>=1)||!Number.isInteger(b)||b<1)return NaN;const r=Math.round(c**(1/b));return r**b===c?r:NaN};
+const xLog=(c,a)=>{if(!Number.isInteger(a)||a<2||!Number.isInteger(c))return NaN;let e=0,p=1;while(p<c){p*=a;e++}return p===c?e:NaN};
 const xSign=(P,v)=>P.no||(P.neg&&coin(.4))?-v:v;
 const xDiv=n=>{n=Math.abs(n);const d=[];for(let i=2;i*2<=n;i++)if(n%i===0)d.push(i);return d.length?pick(d):null};
 const xCalc=(o,i,[a,b,c])=>{
+  if(o==='%')return i===2?a*b/100:i===0?100*c/b:100*c/a;
+  if(o==='^')return i===2?a**b:i===0?xRoot(c,b):xLog(c,a);
   if(i===2)return o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:a/b;
   if(i===0)return o==='+'?c-b:o==='−'?c+b:o==='×'?c/b:b*c;
   return o==='+'?c-a:o==='−'?a-c:o==='×'?c/a:a/c};
-const xOk=(o,v,fx,P,rl)=>{
-  for(let i=0;i<3;i++){const x=v[i];if(!Number.isInteger(x)||!x||Math.abs(x)>P.cap||(!P.neg&&x<0)||(P.no&&x>0))return false;
-    if(i<2&&fx[i]==null&&!rl&&Math.abs(x)>P.lim)return false}
-  if(o==='×'&&(Math.abs(v[0])<2||Math.abs(v[1])<2))return false;
+const xC=(P,o,i,v)=>{const x=xCalc(o,i,v);return P.fr?xSnap(x):x};
+const xOk=(o,v,fx,P,rl,cx)=>{const w=o==='%'||o==='^'||(cx&&!cx.fr);
+  for(let i=0;i<3;i++){const x=v[i];if(!Number.isFinite(x)||!x||Math.abs(x)>P.cap||(!P.neg&&x<0)||(P.no&&x>0))return false;
+    /* a fraction: denominator up to XMD, numerator up to 2 digits; percentage and power lines, and some others, are whole numbers */
+    if(!Number.isInteger(x)){if(!P.fr||w)return false;const f=xFr(x);if(!f||Math.abs(f[0])>99)return false;
+      /* a new fraction in a square two lines share is rare, so fractions don't spread over the whole grid */
+      if(cx&&fx[i]==null&&cx.sc[i]&&!cx.fs)return false}
+    if(i<2&&fx[i]==null&&!rl&&Math.abs(x)>(o==='%'?(i?P.cap:100):P.lim))return false}
+  /* percentages: 5% to 95% in steps of 5; powers: a whole base from 2, exponent 2 to 6 */
+  if(o==='%')return v[0]>0&&v[0]<100&&v[0]%5===0;
+  if(o==='^')return v[0]>=2&&v[1]>=2&&v[1]<=6;
+  if(o==='×'&&(Math.abs(v[0])===1||Math.abs(v[1])===1))return false;
   /* Very easy: times table, as in the exercises */
   if(P.tt&&(o==='×'&&Math.abs(v[0])>9&&Math.abs(v[1])>9||o==='÷'&&Math.abs(v[1])>9))return false;
-  if(o==='÷'&&(Math.abs(v[1])<2||Math.abs(v[2])<2))return false;
+  if(o==='÷'&&(Math.abs(v[1])===1||Math.abs(v[2])===1))return false;
   return true};
-const xVals=(P,res)=>{const top=res?P.cap:P.lim;let a;
-  if(top<=999){a=[];for(let x=1;x<=top;x++){if(!P.no)a.push(x);if(P.neg)a.push(-x)}}
+/* fractions offered as operands: denominators 2 to 9, below 2 */
+const XFR=[];for(let d=2;d<=9;d++)for(let n=1;n<2*d;n++)if(gcd(n,d)===1)XFR.push(n/d);
+const xVals=(P,res,o,si,cx)=>{
+  if(o==='%'&&si===0){const a=[];for(let p=5;p<100;p+=5)a.push(p);return shuffle(a)}
+  if(o==='^'&&si===1)return shuffle([2,2,3,3,4,5,6]);
+  const top=res||o==='%'?P.cap:o==='^'?Math.min(P.lim,30):P.lim;let a;
+  if(top<=999){a=[];for(let x=1;x<=top;x++){if(!P.no)a.push(x);if(P.neg&&o!=='^')a.push(-x)}}
   else{a=[];for(let i=0;i<160;i++)a.push(xSign(P,res&&coin()?R(1,top):P.sm()))}
+  /* a line that may hold fractions mostly starts from one */
+  if(cx&&cx.fr&&!res&&o!=='%'&&o!=='^'&&coin(.7)){const f=[];XFR.forEach(x=>{if(!P.no)f.push(x);if(P.neg)f.push(-x)});return shuffle(f).concat(shuffle(a))}
   return shuffle(a)};
+/* the operations a line can take: a percentage sits only in a square no other line uses, and an exponent is never the blank */
+const xOps=(P,cx)=>{const a=shuffle(P.ops.filter(o=>!(o==='%'&&cx.s0)&&!(o==='^'&&cx.bi===1))),
+  /* percentages and powers are tried first fairly often, or they would be rare */
+  f=a.filter(o=>o==='%'?coin(.7):o==='^'&&coin(.5));return[...f,...a.filter(o=>!f.includes(o))]};
 /* up to m random ways to complete one line, given its known numbers */
-const xSols=(fx,P,rl,m)=>{const fr=[0,1,2].filter(i=>fx[i]==null),out=[];
-  if(fr.length===3){for(let t=0;t<30&&out.length<m;t++){const f=fx.slice();f[R(0,1)]=xSign(P,P.sm());out.push(...xSols2(f,P,rl,fx,1))}return out}
-  if(fr.length===1){for(const o of shuffle(P.ops.slice())){const v=fx.slice();v[fr[0]]=xCalc(o,fr[0],v);if(xOk(o,v,fx,P,rl))out.push({o,v})}return out}
-  return xSols2(fx,P,rl,fx,m)};
-const xSols2=(f,P,rl,fx,m)=>{const fr=[0,1,2].filter(i=>f[i]==null),out=[];
+const xSols=(fx,P,rl,m,cx)=>{const fr=[0,1,2].filter(i=>fx[i]==null),out=[];
+  if(fr.length===3){for(let t=0;t<30&&out.length<m;t++){const f=fx.slice();f[R(0,1)]=xSign(P,P.sm());out.push(...xSols2(f,P,rl,fx,1,cx))}return out}
+  if(fr.length===1){for(const o of xOps(P,cx)){const v=fx.slice();v[fr[0]]=xC(P,o,fr[0],v);if(xOk(o,v,fx,P,rl,cx))out.push({o,v})}return out}
+  return xSols2(fx,P,rl,fx,m,cx)};
+const xSols2=(f,P,rl,fx,m,cx)=>{const fr=[0,1,2].filter(i=>f[i]==null),out=[];
   const sis=shuffle(fr.slice()).sort((p,q)=>(p===2)-(q===2));
-  for(const o of shuffle(P.ops.slice())){for(const si of sis){const ci=fr.find(i=>i!==si);
-      for(const x of xVals(P,si===2)){const v=f.slice();v[si]=x;v[ci]=xCalc(o,ci,v);if(xOk(o,v,fx,P,rl)){out.push({o,v});if(out.length>=m)return out}}}
+  for(const o of xOps(P,cx)){for(const si of sis){const ci=fr.find(i=>i!==si);
+      for(const x of xVals(P,si===2,o,si,cx)){const v=f.slice();v[si]=x;v[ci]=xC(P,o,ci,v);if(xOk(o,v,fx,P,rl,cx)){out.push({o,v});if(out.length>=m)return out}}}
     if(out.length&&coin(.5))return out}
   return out};
 /* shape: lines never touch end to end, cross only at number cells, and can be filled in an order where each line has at most 2 known numbers */
@@ -2085,26 +2128,29 @@ const xBlanks=(es,ns)=>{const key=([r,c])=>r+','+c,own={};es.forEach((e,j)=>ns(e
     for(const p of cand){const k=key(p);if(own[k].some(x=>cnt(x)>0))continue;B.add(k);if(rec(q+1))return true;B.delete(k)}
     return false};
   return rec(0)?B:null};
-const xFill=(sh,P,rl)=>{const{es,ns,nb}=sh,key=([r,c])=>r+","+c;
+const xFill=(sh,P,rl,B)=>{const{es,ns,nb}=sh,key=([r,c])=>r+","+c,cnt={};es.forEach(e=>ns(e).forEach(p=>{const k=key(p);cnt[k]=(cnt[k]||0)+1}));
   const left=new Set(es.map((_,j)=>j)),ord=[];while(left.size){const j=[...left].find(x=>[...nb(x)].filter(y=>left.has(y)).length<=2);left.delete(j);ord.unshift(j)}
   const val={},ops=[];let bud=300;
-  const rec=q=>{if(q===ord.length)return true;if(--bud<0)return false;const j=ord[q],n=ns(es[j]).map(key),fx=n.map(k=>val[k]??null);
-    for(const s of xSols(fx,P,rl,4)){n.forEach((k,i)=>{if(fx[i]==null)val[k]=s.v[i]});ops[j]=s.o;if(rec(q+1))return true;n.forEach((k,i)=>{if(fx[i]==null)delete val[k]});if(bud<0)return false}
+  const rec=q=>{if(q===ord.length)return true;if(--bud<0)return false;const j=ord[q],n=ns(es[j]).map(key),fx=n.map(k=>val[k]??null),cx={s0:cnt[n[0]]>1,bi:n.findIndex(k=>B.has(k)),fr:P.fr&&(fx.some(x=>x!=null&&!Number.isInteger(x))||coin(.8)),sc:n.map(k=>cnt[k]>1),fs:coin(.3)};
+    for(const s of xSols(fx,P,rl,4,cx)){n.forEach((k,i)=>{if(fx[i]==null)val[k]=s.v[i]});ops[j]=s.o;if(rec(q+1))return true;n.forEach((k,i)=>{if(fx[i]==null)delete val[k]});if(bud<0)return false}
     return false};
   return rec(0)?{val,ops}:null};
-const makeXW=(S,cols)=>{const P=xCfg(S),NC=(cols+1)>>1,NR=NC+3,goal=Math.round(NC*NR*.4);
+const makeXW=(S,cols)=>{const P=xCfg(S),NC=(cols+1)>>1,NR=NC+3,goal=Math.round(NC*NR*.4),need=P.ops.filter(o=>o==='%'||o==='^');
   let best=null;const t0=Date.now();
   for(const g of [goal,Math.round(goal*.7),Math.round(goal*.45),4]){
     for(let t=0;t<30&&!best;t++){if((g===goal&&Date.now()-t0>150)||(g>4&&Date.now()-t0>400))break;const sh=xShape(NC,NR,g);if(sh.es.length<Math.max(3,Math.round(g*.7)))continue;
-      const B=xBlanks(sh.es,sh.ns);if(!B)continue;const f=xFill(sh,P,false)||xFill(sh,P,true);if(f)best={sh,B,f}}
+      const B=xBlanks(sh.es,sh.ns);if(!B)continue;const f=xFill(sh,P,false,B)||xFill(sh,P,true,B);
+      /* a grid shows each picked percentage or power at least once, when there is time to try again */
+      if(f&&(Date.now()-t0>120||need.every(o=>f.ops.includes(o))))best={sh,B,f}}
     if(best)break}
   if(!best){const one=[{d:"h",R:0,C:0}],sh={es:one,ns:e=>[0,1,2].map(i=>[e.R,e.C+i]),nb:()=>new Set()};
-    best={sh,B:new Set(["0,2"]),f:xFill(sh,P,true)||xFill(sh,{...P,ops:["+"]},true)}}
-  const{sh:{es,ns},B,f:{val,ops}}=best,key=([r,c])=>r+','+c;
+    const B=new Set(["0,2"]);best={sh,B,f:xFill(sh,P,true,B)||xFill(sh,{...P,ops:["+"]},true,B)}}
+  const{sh:{es,ns},B,f:{val,ops}}=best,key=([r,c])=>r+','+c,pc=new Set();es.forEach((e,j)=>{if(ops[j]==='%')pc.add(key(ns(e)[0]))});
+  const xk=k=>{const f=xFr(val[k])||[val[k],1];return(f[1]===1?''+f[0]:f[0]+'/'+f[1])+(pc.has(k)?'%':'')};
   let r0=99,c0=99,r1=0,c1=0;es.forEach(e=>ns(e).forEach(([r,c])=>{r0=Math.min(r0,r);c0=Math.min(c0,c);r1=Math.max(r1,r);c1=Math.max(c1,c)}));
   const W=2*(c1-c0)+1,H=2*(r1-r0)+1,cells=Array(W*H).fill(null),bi={},bl=[];
   es.forEach((e,j)=>ns(e).forEach((p,i)=>{const r=2*(p[0]-r0),c=2*(p[1]-c0),k=key(p);
-    if(B.has(k)){if(bi[k]==null){bi[k]=bl.length;bl.push(val[k])}cells[r*W+c]={k:'b',b:bi[k]}}else cells[r*W+c]={k:'n',v:val[k]};
+    if(B.has(k)){if(bi[k]==null){bi[k]=bl.length;bl.push(xk(k))}cells[r*W+c]={k:'b',b:bi[k]}}else cells[r*W+c]={k:'n',v:xk(k)};
     if(i<2){const rr=e.d==='v'?r+1:r,cc=e.d==='h'?c+1:c;cells[rr*W+cc]={k:'o',s:i===0?ops[j]:'='}}}));
   for(let r=1;r<H;r+=2)for(let c=1;c<W;c+=2)if(cells[(r-1)*W+c]&&cells[(r+1)*W+c]&&cells[r*W+c-1]&&cells[r*W+c+1])cells[r*W+c]={k:'x'};
   return{W,H,cells,bl,tiles:shuffle(bl.map((_,i)=>i)).map(i=>bl[i]),pl:bl.map(()=>null),sel:null,done:false}};
