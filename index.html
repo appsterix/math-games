@@ -2056,9 +2056,9 @@ const rSet=()=>{const L=LD(),mc=$('mode'),ml=mc.scrollLeft,tv=tvOn();
   /* the games row is a carousel: keep its place when the settings redraw, and bring the chosen game fully into view */
   mc.scrollLeft=ml;const mo=mc.querySelector('[aria-pressed="true"]');if(mo&&mc.clientWidth){const a=mo.getBoundingClientRect(),c=mc.getBoundingClientRect();if(a.left<c.left-1||a.right>c.right+1)mc.scrollBy({left:a.left<c.left?a.left-c.left:a.right-c.right})}
   requestAnimationFrame(mcUp);$('lvl').hidden=$('my').hidden=tv;myRow();
-  $('lvl').innerHTML=L.lv.map((n0,i)=>{const n=esc(lvName('l'+i,defName('l'+i)));return`<button type="button" class="lv" data-l="${i}" data-k="l${i}" aria-pressed="${st.l===i&&!myOn()}" aria-label="${n}">${icoHtml('l'+i,`<span class="bars" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j<=i?'f':''}" style="height:${6+j*2.5}px"></i>`).join('')}</span>`)}<span>${n}</span></button>`}).join('');
+  $('lvl').innerHTML=L.lv.map((n0,i)=>{const n=esc(lvName('l'+i,defName('l'+i)));return`<button type="button" class="lv" data-l="${i}" data-k="l${i}" aria-pressed="${st.l===i&&!myOn()&&!st.fresh}" aria-label="${n}">${icoHtml('l'+i,`<span class="bars" aria-hidden="true">${[0,1,2,3,4].map(j=>`<i class="${j<=i?'f':''}" style="height:${6+j*2.5}px"></i>`).join('')}</span>`)}<span>${n}</span></button>`}).join('');
   /* every option the game mode can use is shown (see shown) */
-  const xm=xwOn(),off=offOf(),vis=shown;
+  const xm=xwOn(),off=offOf(),vis=shown;document.querySelector('#set .opts').hidden=!!st.fresh;
   $('groups').innerHTML=GR.map(([id,lab,all,multi])=>[id,lab,all.filter(o=>vis(id,o)),multi]).filter(g=>g[2].length).map(([id,lab,opts,multi])=>`<div class="grp${opts.every(o=>off.has(id+'|'+o))?' off':''}"><h3>${O(tv&&id==='round'?'שאלות בסבב':lab)}</h3><div class="chips">${opts.map(o=>{const on=multi?st.sel[id].includes(o):st.sel[id]===o;return`<button type="button" class="chip" data-g="${id}" data-o="${o}" aria-pressed="${on}"${off.has(id+'|'+o)?' disabled':''}>${O(o)}</button>`}).join('')}</div></div>`).join('');
   const ok=canGo();$('go').disabled=!ok;$('warn').hidden=ok;$('warn').textContent=xm?UI('xwWarn'):UI('warn');
   $('resume').hidden=!(rd&&!rd.over&&rd.cfg===cfgKey());
@@ -2068,7 +2068,7 @@ $('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.lang){setLang(b.dataset.lang);return}
   if(b.disabled)return;
   if(b.dataset.m){const was=st.mode===MODE[1];st.mode=b.dataset.m;if(was!==(st.mode===MODE[1])){st.sel=lvPre(st.sel.round,st.sel.pics);st.cut=[]}fsel=`[data-m="${st.mode}"]`}
-  else if(b.dataset.l){if(st.my)st.my.p=null;st.l=+b.dataset.l;if(st.my&&st.my.dflt){st.my.r=st.l+1;st.my.ed={}}st.sel=lvPre(st.sel.round,st.sel.pics);st.cut=[];fsel=`[data-l="${st.l}"]`}
+  else if(b.dataset.l){delete st.fresh;if(st.my)st.my.p=null;st.l=+b.dataset.l;if(st.my&&st.my.dflt){st.my.r=st.l+1;st.my.ed={}}st.sel=lvPre(st.sel.round,st.sel.pics);st.cut=[];fsel=`[data-l="${st.l}"]`}
   else if(b.dataset.g){if(myOn())delete st.my.dflt;const id=b.dataset.g,o=b.dataset.o,gd=GR.find(x=>x[0]===id);
     if(gd[3]){const a=st.sel[id],i=a.indexOf(o),off=offOf();if(i>=0){if(gd[4]&&a.filter(x=>shown(id,x)&&!off.has(id+'|'+x)).length===1)return;a.splice(i,1)}else a.push(o)}else st.sel[id]=o;
     fsel=`[data-g="${id}"][data-o="${o}"]`}
@@ -2705,7 +2705,7 @@ const lvKey=()=>st.l+'|'+gKey();
 const lvPre=(round,pics)=>{const on=myOn(),m=ob(on?st.my.ed:st.led),e=m&&(on?m[myKey()]||(!myTpOf(myI())&&m[st.my.p+'|'+gKey()]):m[lvKey()]);
   return e?{...JSON.parse(JSON.stringify(e)),round,pics}:on?myBase(myI(),round,pics,st.mode):lvBase(st.l,round,pics,st.mode)};
 const myKeep=()=>{const c=JSON.parse(JSON.stringify(st.sel));if(myOn()){st.my.ed=st.my.ed||{};st.my.ed[myKey()]=c}else{if(!st.led||typeof st.led!=='object')st.led={};st.led[lvKey()]=c}};
-const myPick=i=>{const p=slotP(i);st.my.i=i;st.my.p=p;st.l=Math.floor(p)-1;st.sel=lvPre(st.sel.round,st.sel.pics);st.cut=[]};
+const myPick=i=>{delete st.fresh;const p=slotP(i);st.my.i=i;st.my.p=p;st.l=Math.floor(p)-1;st.sel=lvPre(st.sel.round,st.sel.pics);st.cut=[]};
 /* names and icons the player gave a level (long press): st.lvn[key][language] and st.lvi[key]; key l0..l4 for the levels, m0..m3 for "mine" */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ob=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:null;
@@ -2830,7 +2830,7 @@ $('lt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!
   else if(b.id==='ltk')ltAns(false);
   else if(b.id==='ltx'||b.id==='ltl')ltHome();
   else if(b.id==='lta'){const r=LT.res.r;if(!st.my||st.my.r!==r||st.my.man){st.my={r,p:null,ed:{}};myClearNames()}myPick(1);myOpen=true;prune();myKeep();save();ltHome()}});
-const boot=d=>{const sv=fixM(load());if(d)fixM(d.st);st=(d&&valid(d.st)&&d.st)||(valid(sv)&&sv)||{l:0,sel:preset(0,'10'),mode:MODE[0]};if(!st.my)st.my=myDefault();prune();
+const boot=d=>{const sv=fixM(load());if(d)fixM(d.st);st=(d&&valid(d.st)&&d.st)||(valid(sv)&&sv)||{l:0,sel:preset(0,'10'),mode:MODE[0],fresh:1};if(!st.my)st.my=myDefault();prune();
   LG=LANGS[st.lang]?st.lang:LANGS[sv&&sv.lang]?sv.lang:'he';st.lang=LG;applyLang();
   if(d&&d.rd&&!d.rd.over&&d.rd.cfg===cfgKey()&&d.rd.xw){rd={...d.rd,S:sets(st),gens:[],last:'',ans:d.rd.xw.done};goto('play');showXW();return}
   if(d&&d.rd&&!d.rd.over&&d.rd.cfg===cfgKey()&&Array.isArray(d.rd.tv)&&tvOn()){rd={...d.rd,S:{...sets(st),k:5},gens:[],last:''};goto('play');nq();return}
